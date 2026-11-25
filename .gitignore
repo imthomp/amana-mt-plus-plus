@@ -1,0 +1,15 @@
+# Large audit snapshots of data (4.9 GB); regenerate from the AmanaMT repo
+code_check/
+# Other students' proposals: reference only, never redistributed
+past_thesis_proposals/
+# Backups and LaTeX build files
+*.bak*
+*.bak_*
+proposal/*.aux
+proposal/*.log
+proposal/*.fls
+proposal/*.fdb_latexmk
+proposal/*.out
+proposal/*.blg
+proposal/*.synctex.gz
+__pycache__/

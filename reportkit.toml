@@ -1,0 +1,62 @@
+# reportkit (~/projects/reportkit) gates for the AmanaMT++ thesis proposal (proposal/).
+# The project's own scripts stay the generator: scripts/*.py -> results/proposal_stats.json
+# -> scripts/render_proposal_macros.py -> proposal/proposal_macros.tex. reportkit only checks.
+#   RK="env PYTHONPATH=$HOME/projects/reportkit/src python3 -m reportkit"; $RK prose; $RK lint; $RK pdf
+mode = "paper"
+files = ["proposal/main.tex"]
+exclude = ["proposal/proposal_macros.tex", "proposal/amanamt_macros.tex"]
+
+[structure]
+mains = ["proposal/main.tex"]
+
+[pdf]
+pdftotext = "/home/it238/.conda/envs/poppler/bin/pdftotext"   # poppler from conda-forge (env "poppler"); not on the cluster PATH
+
+[[pdf.documents]]
+name = "proposal"
+pdf = "proposal/main.pdf"
+
+[ssot.lint]
+profile = "distinctive"
+macros = ["proposal/proposal_macros.tex", "proposal/amanamt_macros.tex"]
+json = ["results/proposal_stats.json"]
+
+[checks]
+anon = {severity = "off", reason = "a signed thesis proposal; the author is meant to be named"}
+pagecheck = {severity = "off", reason = "no page budget for a BYU MS proposal; past lab proposals ran 5-9 pages"}
+limitations = {severity = "off", reason = "a thesis proposal, not an ARR submission; limitations are stated where they arise (year confound, WMT24 en-es only, WMT25 has no per-rater MQM)"}
+
+[hyphen]
+# Language-pair codes and established field vocabulary, plus this proposal's defined names.
+allow = ["zh-en", "en-de", "en-es", "ja-zh", "en-ko", "split-half", "z-scoring", "mt-metrics-eval",
+         "meta-evaluation", "year-aware", "cheap-label", "pooled-label", "translation-direction",
+         "tie-aware", "shared-task", "metric-reliability", "machine-translated", "label-quality",
+         "human-subjects", "human-reference", "human-label", "expert-labelled", "expert-label",
+         "error-span", "error-free", "control-task", "attention-check"]
+use_base = true
+
+[[keep]]
+check = "not-contrast"
+text = "MQM is the expert reference , not error-free ground truth, so every conclusion is stated as agreement with MQM."
+reason = "heads off reading MQM as ground truth, the misreading a committee is most likely to bring"
+
+[[keep]]
+check = "not-contrast"
+text = "Both diagnostics act on whole protocol M year slices, never on individual segments, and flagged slices are down-weighted or dropped."
+reason = "heads off the likely circularity objection that diagnostics cherry-pick segments"
+
+[[keep]]
+check = "not-contrast"
+text = "Stratify by protocol and year instead of pooling all human labels: compute M per cell."
+reason = "pooling is the RQ3 comparator; the contrast names what the step replaces"
+
+# Reviewed 2026-11-25: counts fixed by the design or cited from another paper.
+[[ssot.lint.adjudicate]]
+file = "proposal/main.tex"
+snippet = "in the four languages"
+why = "cited from Taguchi et al. (2025): the four languages that paper examined"
+
+[[ssot.lint.adjudicate]]
+file = "proposal/main.tex"
+snippet = "tune on the other three"
+why = "leave-one-year-out over the four development years WMT20--23 is the design"

@@ -1,0 +1,92 @@
+{
+ "lenient": {
+  "cells": 154,
+  "pass": 152,
+  "fail": [
+   "wmt22/sah-ru/wmt-appraise-z",
+   "wmt22/sah-ru/wmt-appraise"
+  ],
+  "mqm_cells": 17,
+  "mqm_tau_star_eligible": 13,
+  "mqm_not_tau_star_eligible": [
+   "wmt21.news/en-ru",
+   "wmt23/he-en",
+   "wmt25/en-ko_KR",
+   "wmt25/ja-zh_CN"
+  ],
+  "minimums_systems_segments_metrics_mqmraters": [
+   4,
+   50,
+   6,
+   2
+  ]
+ },
+ "recommended": {
+  "cells": 154,
+  "pass": 150,
+  "fail": [
+   "wmt22/en-liv/wmt-appraise",
+   "wmt22/liv-en/wmt-appraise",
+   "wmt22/sah-ru/wmt-appraise-z",
+   "wmt22/sah-ru/wmt-appraise"
+  ],
+  "mqm_cells": 17,
+  "mqm_tau_star_eligible": 13,
+  "mqm_not_tau_star_eligible": [
+   "wmt21.news/en-ru",
+   "wmt23/he-en",
+   "wmt25/en-ko_KR",
+   "wmt25/ja-zh_CN"
+  ],
+  "minimums_systems_segments_metrics_mqmraters": [
+   6,
+   100,
+   8,
+   4
+  ]
+ },
+ "strict": {
+  "cells": 154,
+  "pass": 131,
+  "fail": [
+   "wmt20/en-de/mqm",
+   "wmt20/en-de/psqm",
+   "wmt20/km-en/wmt-raw",
+   "wmt20/km-en/wmt-z",
+   "wmt20/ps-en/wmt-raw",
+   "wmt20/ps-en/wmt-z",
+   "wmt22/cs-en/wmt-z",
+   "wmt22/cs-en/wmt",
+   "wmt22/en-cs/wmt-appraise-z",
+   "wmt22/en-cs/wmt-appraise",
+   "wmt22/en-liv/wmt-appraise",
+   "wmt22/liv-en/wmt-appraise",
+   "wmt22/sah-ru/wmt-appraise-z",
+   "wmt22/sah-ru/wmt-appraise",
+   "wmt25/en-ar_EG/esa-merged",
+   "wmt25/en-bho_IN/esa-merged",
+   "wmt25/en-et_EE/esa-merged",
+   "wmt25/en-ja_JP/esa-merged",
+   "wmt25/en-ko_KR/mqm",
+   "wmt25/en-mas_KE/esa-merged",
+   "wmt25/en-uk_UA/esa-merged",
+   "wmt25/en-zh_CN/esa-merged",
+   "wmt25/ja-zh_CN/mqm"
+  ],
+  "mqm_cells": 17,
+  "mqm_tau_star_eligible": 12,
+  "mqm_not_tau_star_eligible": [
+   "wmt20/en-de",
+   "wmt21.news/en-ru",
+   "wmt23/he-en",
+   "wmt25/en-ko_KR",
+   "wmt25/ja-zh_CN"
+  ],
+  "minimums_systems_segments_metrics_mqmraters": [
+   8,
+   200,
+   10,
+   4
+  ]
+ }
+}
