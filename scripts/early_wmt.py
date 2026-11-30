@@ -1,0 +1,192 @@
+"""Parse every WMT06-16 human judgment release into one long table, and count coverage.
+
+Output (one row per system judgment):
+  year, task, domain, lp, protocol, pool, annotator, item, group, system, is_ref, score, score_b
+  - protocol: af (adequacy=score, fluency=score_b, 1-5), rr (rank 1-5, lower is better),
+    constituent-rr, constituent-accept, edit (action string: EDIT/OK/BAD/N/A),
+    edit-accept (1/0; WMT09 numeric, WMT10 YES/NO/UNK mapped to 1/0/blank).
+  - Scores are copied as released, not recoded. TO VERIFY against each findings paper before any
+    outcome is computed: WMT08 constituent-accept codes 1/2/3 (not yes/no), and the direction of
+    the WMT07 constituent-rr scale (its values skew to 5, the opposite of WMT08). Rank -1 = blank.
+  - pool: annotator pool only where the file itself says so (WMT10 "-public" = general MTurk
+    workers per its README; WMT13 judge IDs "researcher_N"/"turker_N"); otherwise "unspecified"
+    (to be checked against each year's findings paper, not guessed).
+  - item: source sentence index as given (constituent items for constituent protocols).
+  - group: one ranking/judgment screen (rows judged together).
+No translation or edit text is copied. Annotator IDs are the releases' own pseudonymous IDs.
+
+Coverage (counts only, no correlations): results/early_coverage.csv and
+results/early_coverage_summary.json, with SHA-256 of every parsed input file.
+
+WMT06 note: test2006 = 2,000 Europarl (in-domain) + 1,064 News Commentary (out-of-domain)
+sentences (Koehn & Monz 2006), so item id <= 2000 -> europarl, else news-commentary; the script
+asserts max id <= 3064. WMT06 fields: task ||| annotator ||| item ||| system ||| type ||| score
+||| seconds (the last is shared by all systems on a screen, so it is used as part of the group).
+
+Usage: python -I early_wmt.py <wmt_early_x dir> <output dir for the long table>
+"""
+import collections, csv, gzip, hashlib, json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+X, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+LANG = {"czech": "cs", "english": "en", "french": "fr", "german": "de", "spanish": "es",
+        "hungarian": "hu", "russian": "ru", "hindi": "hi", "urdu": "ur", "finnish": "fi",
+        "romanian": "ro", "turkish": "tr", "ces": "cs", "cze": "cs", "deu": "de", "eng": "en",
+        "fin": "fi", "fre": "fr", "rus": "ru", "ron": "ro", "tur": "tr", "all": "all",
+        "multisource": "multi", "haitian creole": "ht"}
+FIELDS = ["year", "task", "domain", "lp", "protocol", "pool", "annotator", "item", "group",
+          "system", "is_ref", "score", "score_b"]
+rows, inputs = [], []
+
+def lang(name):
+    return LANG[re.sub(r"\s*\(.*\)$", "", name).strip().lower()]
+
+def sysname(s):
+    """newstest2013.cs-en.cu-zeman.2710 -> cu-zeman.2710; newstest2015.online-E.0.en-de.txt -> online-E.
+    Submission numbers are kept: one team can submit several systems (WMT15 USAAR-gacha.3962 and
+    .4108 are ranked on the same screen). Only the placeholder 0 of online systems is dropped."""
+    parts = [p for p in s.split(".") if not (p.startswith("newstest") or p in ("txt", "0")
+             or re.fullmatch(r"[a-z]{2}-[a-z]{2}", p))]
+    return ".".join(parts) or s
+
+def is_ref(s):
+    return s.lower() in ("_ref", "ref", "reference", "human")
+
+def add(**kw):
+    kw.setdefault("score_b", ""); kw.setdefault("domain", ""); kw.setdefault("pool", "unspecified")
+    kw["is_ref"] = int(is_ref(kw["system"]))
+    rows.append(kw)
+
+def src(p):
+    inputs.append(p); return p
+
+# ---- WMT06: adequacy/fluency
+p = src(X / "wmt06" / "judgements-anonymized.txt")
+af = collections.defaultdict(dict)
+for line in open(p):
+    task, ann, item, system, typ, score, secs = line.rstrip("\n").split(" ||| ")
+    pair = task.split()[1]; s, t = pair.split("-")
+    af[(pair, ann, item, secs, system)][typ] = score
+maxid = 0
+for (pair, ann, item, secs, system), v in af.items():
+    s, t = pair.split("-"); maxid = max(maxid, int(item))
+    add(year=2006, task="shared", domain="europarl" if int(item) <= 2000 else "news-commentary",
+        lp=f"{lang(s)}-{lang(t)}", protocol="af", annotator=ann, item=item,
+        group=f"{ann}:{item}:{secs}", system=system, score=v.get("ADEQUACY", ""),
+        score_b=v.get("FLUENCY", ""))
+assert maxid <= 3064, maxid
+
+# ---- WMT07-09: TASK/TYPE files
+TYPE = {"NIST": "af", "RANK": "rr", "CONSTITUENT": "constituent-rr",
+        "CONSTITUENT_ACCEPT": "constituent-accept", "EDIT": "edit", "EDIT_ACCEPT": "edit-accept"}
+for year, rel, delim in ((2007, "wmt07/judgements", ","),
+                         (2008, "wmt08/wmt08-human-judgments.csv", ","),
+                         (2009, "wmt09/wmt09-human-judgments.csv", "\t")):
+    p = src(X / rel)
+    for i, r in enumerate(csv.DictReader(open(p, newline=""), delimiter=delim)):
+        words = r["TASK"].split()
+        s, t = words[1].split("-"); domain = " ".join(words[2:]).lower().replace(" ", "-")
+        proto = TYPE[r["TYPE"]]
+        gid = r.get("JUDGEMENT_ID") or f"{year}:{i}"
+        for k in range(5):
+            system = (r.get(f"SYSTEM_{k}") or "").strip()
+            if not system:
+                continue
+            a, b = r.get(f"SCORE_{k}_A", ""), r.get(f"SCORE_{k}_B", "")
+            add(year=year, task="shared", domain=domain, lp=f"{lang(s)}-{lang(t)}",
+                protocol=proto, annotator=r["ANNOTATOR_ID"], item=r["ITEM_ID"], group=gid,
+                system=system, score=a, score_b=b if proto == "af" else "")
+
+# ---- WMT10-14: five-way rank files (srclang,trglang,...,system{1..5}Id, system{1..5}rank)
+RNK = [(2010, "wmt10/data_RNK.csv", "news", None),
+       (2010, "wmt10/data_RNK-public.csv", "news", "crowd-mturk"),
+       (2011, "wmt11/wmt11-maneval-indivsystems.RNK_results.csv", "news", None),
+       (2011, "wmt11/wmt11-maneval-combosystems.RNK_results.csv", "system-combination", None),
+       (2011, "wmt11/wmt11-maneval-HC-indivsystems.RNK_results.csv", "featured-haitian", None),
+       (2011, "wmt11/wmt11-maneval-HC-combosystems.RNK_results.csv", "featured-haitian-combination", None),
+       (2011, "wmt11/wmt11-maneval-tunablemetrics.RNK_results.csv", "tunable-metrics", None),
+       (2012, "wmt12/manual-eval-judgments-2012/wmt12.RNK_results.csv", "news", None),
+       (2013, "wmt13/wmt13-manual-evaluation/wmt13-judgments.csv", "news", None),
+       (2014, "wmt14/wmt14-manual-evaluation/wmt14-judgments-anonymized.csv", "news", None)]
+for year, rel, task, pool in RNK:
+    p = src(X / rel)
+    for i, r in enumerate(csv.DictReader(open(p, newline=""))):
+        dom = re.search(r"\((.*)\)", r["srclang"]); dom = dom.group(1).lower() if dom else ""
+        jp = pool or ("researcher" if r["judgeId"].startswith("researcher_") else
+                      "crowd-mturk" if r["judgeId"].startswith("turker_") else "unspecified")
+        for k in range(1, 6):
+            system = r.get(f"system{k}Id", "")
+            if not system:
+                continue
+            add(year=year, task=task, domain=dom, lp=f"{lang(r['srclang'])}-{lang(r['trglang'])}",
+                protocol="rr", pool=jp, annotator=r["judgeId"], item=r["srcIndex"],
+                group=f"{Path(rel).name}:{i}", system=sysname(system), score=r[f"system{k}rank"])
+
+# ---- WMT10 editing and acceptability of edits
+p = src(X / "wmt10" / "data_EDT.tsv")
+edit_key = {}
+for r in csv.DictReader(open(p, newline=""), delimiter="\t"):
+    lp = f"{lang(r['srclang'])}-{lang(r['trglang'])}"
+    edit_key[r["editId"]] = lp
+    add(year=2010, task="news", lp=lp, protocol="edit", annotator=r["editorId"],
+        item=r["srcIndex"], group=f"edit:{r['editId']}", system=r["system1Id"],
+        score=r["system1actionStr"])
+p = src(X / "wmt10" / "data_ACC.csv")
+for i, r in enumerate(csv.DictReader(open(p, newline=""))):
+    add(year=2010, task="news", lp=f"{lang(r['srclang'])}-{lang(r['trglang'])}",
+        protocol="edit-accept", annotator=r["judgeId"], item=r["srcIndex"], group=f"acc:{i}",
+        system=r["systemId"], score={"YES": "1", "NO": "0"}.get(r["judgment"], ""))
+
+# ---- WMT15-16: pairwise expansions of five-way rankings; regroup by (judge, rankingID)
+for year in (2015, 2016):
+    for p in sorted((X / f"wmt{year % 100}" / f"wmt{year % 100}-master" / "data").glob(f"wmt{year % 100}.*-*.csv")):
+        src(p)
+        groups = collections.defaultdict(dict)
+        for r in csv.DictReader(open(p, newline="")):
+            g = groups[(r["judgeID"], r["rankingID"], r["srcIndex"], r["srclang"], r["trglang"])]
+            for k in (1, 2):
+                name, rank = sysname(r[f"system{k}Id"]), r[f"system{k}rank"]
+                assert g.get(name, rank) == rank, (p, r)  # a system has one rank per screen
+                g[name] = rank
+        for (judge, rid, item, s, t), g in groups.items():
+            for name, rank in g.items():
+                add(year=year, task="news", lp=f"{lang(s)}-{lang(t)}", protocol="rr",
+                    annotator=judge, item=item, group=f"{judge}:{rid}", system=name, score=rank)
+
+# ---- write the long table (outside the repo; large)
+OUT.mkdir(parents=True, exist_ok=True)
+out = OUT / "early_judgments.csv.gz"
+with gzip.open(out, "wt", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=FIELDS); w.writeheader(); w.writerows(rows)
+
+# ---- coverage per year x task x domain x lp x protocol x pool (counts only)
+cells = collections.defaultdict(lambda: dict(systems=set(), items=set(), annotators=set(),
+                                             groups=set(), judgments=0))
+for r in rows:
+    c = cells[(r["year"], r["task"], r["domain"], r["lp"], r["protocol"], r["pool"])]
+    if not r["is_ref"]:
+        c["systems"].add(r["system"])
+    c["items"].add(r["item"]); c["annotators"].add(r["annotator"]); c["groups"].add(r["group"])
+    c["judgments"] += 1
+cov = [dict(year=k[0], task=k[1], domain=k[2], lp=k[3], protocol=k[4], pool=k[5],
+            n_systems=len(v["systems"]), n_source_items=len(v["items"]),
+            n_annotators=len(v["annotators"]), n_screens=len(v["groups"]),
+            n_system_judgments=v["judgments"]) for k, v in sorted(cells.items())]
+with open(ROOT / "results" / "early_coverage.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(cov[0])); w.writeheader(); w.writerows(cov)
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+summ = {"long_table": str(out), "long_table_sha256": sha(out), "n_rows": len(rows),
+        "inputs_sha256": {str(p.relative_to(X)): sha(p) for p in inputs},
+        "by_year_protocol": collections.Counter(f'{r["year"]}/{r["protocol"]}' for r in rows),
+        "pools": collections.Counter(f'{r["year"]}/{r["pool"]}' for r in rows),
+        "n_cells": len(cov)}
+(ROOT / "results" / "early_coverage_summary.json").write_text(json.dumps(summ, indent=1, sort_keys=True))
+print(json.dumps({k: v for k, v in summ.items() if k != "inputs_sha256"}, indent=1, sort_keys=True))
