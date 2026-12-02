@@ -75,18 +75,24 @@ def rows_of(p, year):
             yield (f[0], lp_norm(f[1]), f[2], f[3], "", f[4], num(f[5]))
 
 # ---- pass 1: per file, which (metric, lp, testset) keys it holds
+# File list: METRIC_FILELIST (one path per line, e.g. from `find -type f`) avoids a slow
+# Python walk of ~30k files on network storage; otherwise walk the tree.
+import os
+if os.environ.get("METRIC_FILELIST"):
+    allfiles = sorted(Path(l.strip()) for l in open(os.environ["METRIC_FILELIST"]) if l.strip())
+else:
+    allfiles = sorted(p for p in X.rglob("*") if p.is_file())
 cands = []
-for top in sorted(X.iterdir()):
-    year = year_of(top.name)
+for p in allfiles:
+    rel = p.relative_to(X)
+    year = year_of(rel.parts[0])
     if ONLY and year not in ONLY:
         continue
-    for p in sorted(top.rglob("*")):
-        rel = p.relative_to(X)
-        if not p.is_file() or p.name.startswith("._") or not NAME.search(p.name) or EXCL.search(str(rel)):
-            continue
-        if year == 2010 and "metricScores/complete" not in str(rel):
-            continue
-        cands.append((year, p, rel))
+    if p.name.startswith("._") or not NAME.search(p.name) or EXCL.search(str(rel)):
+        continue
+    if year == 2010 and "metricScores/complete" not in str(rel):
+        continue
+    cands.append((year, p, rel))
 
 holders = collections.defaultdict(list)   # (year, metric, lp, ts) -> [(priority, rel, nrows)]
 for year, p, rel in cands:

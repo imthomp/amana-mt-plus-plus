@@ -7,7 +7,11 @@
 # Metric-score inventory WMT09-19 (no human labels touched). Measured on the login node: WMT09+12
 # in 123 s; WMT17-19 packages are far larger, so this limit is an estimate, not measured+25%.
 # Record the real elapsed time here after the first run. Partition unspecified (ORC rules).
+# First attempt (15961965) stalled walking ~29k files from the compute node (43 CPU-s in 13 min,
+# <4 MB read); the file list is now built on the login node (`find <metrics_pkg_x> -type f`,
+# ~10 s) and passed in via METRIC_FILELIST.
 set -euo pipefail
 cd ~/projects/amanamt-followup
 PY=~/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python
+export METRIC_FILELIST=~/nobackup/archive/amanamt_bench/metric_pkg_files.txt
 $PY -I scripts/metric_scores.py ~/nobackup/archive/wmt_raw/metrics_pkg_x ~/nobackup/archive/amanamt_bench
