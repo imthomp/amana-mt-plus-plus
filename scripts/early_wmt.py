@@ -5,9 +5,18 @@ Output (one row per system judgment):
   - protocol: af (adequacy=score, fluency=score_b, 1-5), rr (rank 1-5, lower is better),
     constituent-rr, constituent-accept, edit (action string: EDIT/OK/BAD/N/A),
     edit-accept (1/0; WMT09 numeric, WMT10 YES/NO/UNK mapped to 1/0/blank).
-  - Scores are copied as released, not recoded. TO VERIFY against each findings paper before any
-    outcome is computed: WMT08 constituent-accept codes 1/2/3 (not yes/no), and the direction of
-    the WMT07 constituent-rr scale (its values skew to 5, the opposite of WMT08). Rank -1 = blank.
+  - Scores are copied as released, not recoded. Rank -1 = blank. Scale directions VERIFIED
+    2026-12-02 (any outcome must orient them):
+      * WMT07 rr and constituent-rr: HIGHER = BETTER (5 = best). Per-system mean rank correlates
+        positively with mean adequacy (5 = "All") in every pair; constituent-rr agrees with rr.
+      * WMT08 onward rr / constituent-rr: 1 = best (WMT08 ranks correlate negatively with the share
+        of acceptable constituents).
+      * WMT08 constituent-accept: 1 = Yes, 2 = No, 3 = Not Sure. Per-system share of 1 among {1, 2}
+        reproduces Table 6 of Callison-Burch et al. (2008) exactly (de-en Europarl, es-en Europarl,
+        en-de News checked); the paper excludes Not Sure.
+      * WMT06/07 af: adequacy 5 = All ... 1 = None; fluency 5 = best.
+      * WMT06 domain split (item <= 2000 Europarl, else News Commentary) matches Koehn & Monz
+        (2006) Fig. 1: 2,000 in-domain + 1,064 out-of-domain sentences.
   - pool: annotator pool only where the file itself says so (WMT10 "-public" = general MTurk
     workers per its README; WMT13 judge IDs "researcher_N"/"turker_N"); otherwise "unspecified"
     (to be checked against each year's findings paper, not guessed).

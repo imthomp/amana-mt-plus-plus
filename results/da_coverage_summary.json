@@ -127,8 +127,8 @@
   "~/nobackup/archive/wmt_raw/da_tcd_x/newstest2019-humaneval/newstest2019-humaneval/turkle-sntlevel-humaneval-newstest2019/analysis/ad-zhen-good-stnd-redup.csv": "20015f3eef3364fd3f8d40ed20f213d392435962efea0e5d1c4fc2919f2569ce"
  },
  "long_table": "/home/it238/nobackup/archive/amanamt_bench/da_judgments.csv.gz",
- "long_table_sha256": "02a97c81d36a1e345f9a8792202f62d9ed2a5bfff7bcd0cf78bb6f48b892b40a",
- "n_cells": 104,
+ "long_table_sha256": "b92077c60b6ee09dd247b0ab930e96ff76aeaf2f47c287706849ac7e90e8ccb5",
+ "n_cells": 113,
  "n_rows": 2073116,
  "types": {
   "BAD_REF": 176450,

@@ -11,10 +11,14 @@ Sources (under <da root>, each archive extracted into its own directory):
   - WMT17: segment-level campaign (anon-proc-hits-seg-*), system-level MTurk and Appraise
     (researchers) campaigns; the "combined" directory is the union of the last two and is flagged
     as a view (primary=0).
-  - WMT18: one analysis directory mixing MTurk and two researcher (Appraise) campaigns, not tagged
-    per row -> pool "unspecified" (to separate using the findings paper, not guessed).
+  - WMT18: one analysis directory mixing MTurk and researcher (Appraise) judgments. Pool per row:
+    HITId "NA" = Appraise (researcher), an MTurk HIT id = crowd. Checked 2026-12-02: MTurk rows
+    occur only in the into-English pairs plus en-ru and en-zh, exactly the crowd-evaluated pairs in
+    the WMT18 findings (Bojar et al. 2018, sec. 3); totals are close to, not identical with, the
+    paper's (researcher 101,189 / crowd 201,300 assessments).
   - WMT19: Appraise document-level (researchers), MTurk document- and sentence-level, Turkle
-    sentence-level (pool to verify).
+    sentence-level (researchers: participants' annotations, WMT19 findings sec. 3; row total
+    matches the paper's "Total Turkle" exactly).
 Per-annotator files: (ad|fl)-<sl><tl>-good-stnd[-redup].csv[.gz] = judgments of workers who passed
 quality control, score = per-worker z (README). The -redup variant (re-expanded duplicate outputs;
 WMT18 README: "the basis of overall scores for systems") is used when present.
@@ -55,10 +59,11 @@ def campaign_of(year, path):
         if "sys-appraise" in s: return "sys-appraise", "sys", "researcher", 1
         if "sys-combined" in s: return "sys-combined", "sys", "mixed", 0
     if year == 2018:
-        return "main", "sys", "unspecified", 1
+        return "main", "sys", None, 1  # pool set per row below
     if year == 2019:
         name = [p for p in path.parts if "humaneval-newstest2019" in p][0].replace("-humaneval-newstest2019", "")
-        pool = {"appraise": "researcher", "mturk": "crowd-mturk"}.get(name.split("-")[0], "unspecified")
+        # Turkle: shared-task participants' annotations (WMT19 findings, Barrault et al. 2019, sec. 3)
+        pool = {"appraise": "researcher", "mturk": "crowd-mturk", "turkle": "researcher"}.get(name.split("-")[0], "unspecified")
         return name, ("doc" if "doclevel" in name else "sys"), pool, 1
     raise ValueError(path)
 
@@ -85,7 +90,8 @@ for (year, parent, kind, sl, tl), p in sorted(files.items()):
         (dict(zip(head.split(), line.split())) for line in list(fh)[1:] if line.strip())
     for r in reader:
         rows.append(dict(year=year, campaign=camp, level=level, lp=f"{sl}-{tl}", protocol=proto,
-                         pool=pool, primary=primary, annotator=anon(year, camp, r["WorkerId"]),
+                         pool=pool or ("researcher" if r["HITId"] == "NA" else "crowd-mturk"),
+                         primary=primary, annotator=anon(year, camp, r["WorkerId"]),
                          item=r["sid"], group=r["HITId"], system=r["sys_id"], type=r["type"],
                          score=r["score"], time=r["time"]))
 
