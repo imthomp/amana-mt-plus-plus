@@ -29,7 +29,7 @@ X, OUT = Path(sys.argv[1]), Path(sys.argv[2]) / "metric_scores"
 ONLY = {int(y) for y in sys.argv[3].split(",")} if len(sys.argv) > 3 else None  # testing: some years
 LANG = {"czech": "cs", "english": "en", "french": "fr", "german": "de", "spanish": "es", "cz": "cs"}
 NAME = re.compile(r"(seg|segment|sentence-level)", re.I)
-EXCL = re.compile(r"(system-outputs|/sgm/|/plain/|references|/sources/|/tables/|\.tau$|hybrid|"
+EXCL = re.compile(r"(/results/out/|winners|correl|system-outputs|/sgm/|/plain/|references|/sources/|/tables/|\.tau$|hybrid|"
                   r"-old/|remainder-for-testsuites|rank|\.(R|sh|py|pl|perl|tex|pdf|md|txt\.bak)$|readme)",
                   re.I)
 
@@ -44,9 +44,14 @@ def priority(rel):
     if "as-received" in s: return 0
     return 1
 
+SKIPPED = collections.Counter()   # rows whose pair field is not "<xx>-<yy>" (counted, not parsed)
+
 def lp_norm(lp):
-    a, b = lp.lower().split("-")
-    return f"{LANG.get(a, a)}-{LANG.get(b, b)}"
+    parts = lp.lower().split("-")
+    if len(parts) != 2:
+        return None
+    a, b = (LANG.get(x, x) for x in parts)   # maps WMT10 file-name languages ("german") too
+    return f"{a}-{b}" if re.fullmatch(r"[a-z]{2,3}", a) and re.fullmatch(r"[a-z]{2,3}", b) else None
 
 def isint(x):
     return re.fullmatch(r"-?\d+", x) is not None
@@ -62,7 +67,13 @@ def opener(p):
         else open(p, encoding="utf-8", errors="replace")
 
 def rows_of(p, year):
-    """Yield (metric, lp, testset, system, doc, seg, score) from one file."""
+    """Yield (metric, lp, testset, system, doc, seg, score) from one file (bad pair fields skipped)."""
+    for r in _rows_of(p, year):
+        if r[1] is None:
+            SKIPPED[str(p.relative_to(X))] += 1; continue
+        yield r
+
+def _rows_of(p, year):
     w10 = re.match(r"(.+?)-(.+?)-(.+)-seg\.scr$", p.name) if year == 2010 else None
     for line in opener(p):
         f = line.rstrip("\n").split("\t") if "\t" in line else line.split()
@@ -146,6 +157,7 @@ summ = {"files_scanned": len(cands), "files_used": len(use), "keys": len(inv),
                                                and r["testset"].startswith("newstest")})
                                     for y in sorted({r["year"] for r in inv})},
         "testsets": collections.Counter(re.sub(r"\d{4}", "YYYY", r["testset"]) for r in inv),
-        "no_segment_scores": ["wmt08 (outputs only; metrics must be re-run)"]}
+        "no_segment_scores": ["wmt08 (outputs only; metrics must be re-run)"],
+        "rows_skipped_bad_pair_field": dict(SKIPPED)}
 (ROOT / "results" / "metric_inventory_summary.json").write_text(json.dumps(summ, indent=1, sort_keys=True))
 print(json.dumps({k: v for k, v in summ.items() if k != "newstest_pairs_per_year"}, indent=1, sort_keys=True))
