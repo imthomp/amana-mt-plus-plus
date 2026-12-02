@@ -1,0 +1,2 @@
+year,lp,a,b,stat,n_systems,n_source_segments,n_items,n_metrics,tau_b,ci_lo,ci_hi,n_boot
+2019,zh-en,mturk-doclevel/crowd-mturk,turkle-sntlevel/researcher,spearman_flat,15,2000,19991,18,0.9608,0.8824,0.9869,1000

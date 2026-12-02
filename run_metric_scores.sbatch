@@ -7,6 +7,7 @@
 # Metric-score inventory WMT09-19 (no human labels touched). Measured on the login node: WMT09+12
 # in 123 s; WMT17-19 packages are far larger, so this limit is an estimate, not measured+25%.
 # Record the real elapsed time here after the first run. Partition unspecified (ORC rules).
+# 4th attempt 15962423 failed at 13:09 in WMT19 (plain-text files named .gz; opener now checks the gzip signature; all 182 .gz candidates verified).
 # 3rd attempt 15962385 cancelled at once (pair check would have dropped WMT10 name-based pairs; fixed).
 # 2nd attempt 15962269 failed at 4:40 in WMT17 (analysis file with a non-pair field; now excluded/skipped).
 # First attempt (15961965) stalled walking ~29k files from the compute node (43 CPU-s in 13 min,

@@ -63,7 +63,11 @@ def num(x):
         return None
 
 def opener(p):
-    return io.TextIOWrapper(gzip.open(p), encoding="utf-8", errors="replace") if p.suffix == ".gz" \
+    """Decide by the gzip signature, not the extension: some WMT19 as-received files are plain
+    text named *.gz."""
+    with open(p, "rb") as fh:
+        gz = fh.read(2) == b"\x1f\x8b"
+    return io.TextIOWrapper(gzip.open(p), encoding="utf-8", errors="replace") if gz \
         else open(p, encoding="utf-8", errors="replace")
 
 def rows_of(p, year):
