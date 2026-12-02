@@ -1,12 +1,14 @@
 #!/bin/bash
 #SBATCH --job-name=AM_metinv
-#SBATCH --time=02:00:00
+#SBATCH --time=00:41:00
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=8G
 #SBATCH --output=results/logs/AM_metinv_%j.out
 # Metric-score inventory WMT09-19 (no human labels touched). Measured on the login node: WMT09+12
 # in 123 s; WMT17-19 packages are far larger, so this limit is an estimate, not measured+25%.
 # Record the real elapsed time here after the first run. Partition unspecified (ORC rules).
+# 6th run 15963958 COMPLETED in 34:30, nothing skipped (final).
+# 5th run 15962680 COMPLETED in 32:35 but skipped WMT11 Haitian Creole rows (htclean-en/htraw-en; now mapped to ht-en).
 # 4th attempt 15962423 failed at 13:09 in WMT19 (plain-text files named .gz; opener now checks the gzip signature; all 182 .gz candidates verified).
 # 3rd attempt 15962385 cancelled at once (pair check would have dropped WMT10 name-based pairs; fixed).
 # 2nd attempt 15962269 failed at 4:40 in WMT17 (analysis file with a non-pair field; now excluded/skipped).

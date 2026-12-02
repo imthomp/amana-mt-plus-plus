@@ -46,7 +46,11 @@ def priority(rel):
 
 SKIPPED = collections.Counter()   # rows whose pair field is not "<xx>-<yy>" (counted, not parsed)
 
+HT = re.compile(r"^ht(clean|raw)-en$", re.I)   # WMT11 featured task: Haitian Creole clean/raw SMS
+
 def lp_norm(lp):
+    if HT.match(lp):
+        return "ht-en"
     parts = lp.lower().split("-")
     if len(parts) != 2:
         return None
@@ -87,7 +91,9 @@ def _rows_of(p, year):
         elif year == 2019 and len(f) >= 7 and isint(f[5]) and num(f[6]) is not None:
             yield (f[0], lp_norm(f[1]), f[2], f[4], f[3], f[5], num(f[6]))
         elif len(f) >= 6 and isint(f[4]) and num(f[5]) is not None and "-" in f[1]:
-            yield (f[0], lp_norm(f[1]), f[2], f[3], "", f[4], num(f[5]))
+            m = HT.match(f[1])   # keep the clean/raw variant in the test-set name, as other WMT11 files do
+            ts = f"{f[2]}.ht{m.group(1).lower()}" if m else f[2]
+            yield (f[0], lp_norm(f[1]), ts, f[3], "", f[4], num(f[5]))
 
 # ---- pass 1: per file, which (metric, lp, testset) keys it holds
 # File list: METRIC_FILELIST (one path per line, e.g. from `find -type f`) avoids a slow
