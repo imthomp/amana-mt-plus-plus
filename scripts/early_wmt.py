@@ -17,7 +17,7 @@ Output (one row per system judgment):
       * WMT06/07 af: adequacy 5 = All ... 1 = None; fluency 5 = best.
       * WMT06 domain split (item <= 2000 Europarl, else News Commentary) matches Koehn & Monz
         (2006) Fig. 1: 2,000 in-domain + 1,064 out-of-domain sentences.
-  - pool: annotator pool only where the file itself says so (WMT10 "-public" = general MTurk
+  - pool: row-level evidence first, else YEAR_POOL from the findings papers (WMT10 "-public" = general MTurk
     workers per its README; WMT13 judge IDs "researcher_N"/"turker_N"); otherwise "unspecified"
     (to be checked against each year's findings paper, not guessed).
   - item: source sentence index as given (constituent items for constituent protocols).
@@ -48,6 +48,21 @@ FIELDS = ["year", "task", "domain", "lp", "protocol", "pool", "annotator", "item
           "system", "is_ref", "score", "score_b"]
 rows, inputs = [], []
 
+# Annotator pool per year where the findings paper states it (checked 2026-12-02; papers in
+# ~/nobackup/archive/wmt_raw/findings/). Row-level evidence (WMT10 file split, WMT13 judge IDs)
+# takes precedence. "researcher-mostly": participants and volunteers plus "a small number of paid
+# annotators recruited by the participating sites". "mixed-unseparable": researchers and MTurk
+# Turkers in one file with no per-row marker. WMT10 editing/acceptability: not stated -> unspecified.
+YEAR_POOL = {2006: "researcher",          # Koehn & Monz 2006: participants and other volunteers
+             2007: "researcher",          # Callison-Burch et al. 2007: participants, volunteers
+             2008: "researcher-mostly",   # 2008 findings: participants, volunteers, few paid
+             2009: "researcher-mostly",   # 2009 findings: same wording
+             2011: "researcher-mostly",   # 2011 findings: same wording
+             2012: "mixed-unseparable",   # 2012 findings: researchers + MTurk Turkers
+             2014: "researcher",          # 2014 findings: "entirely from researchers"
+             2015: "researcher",          # 2016 findings: WMT14-16 researchers only
+             2016: "researcher"}
+
 def lang(name):
     return LANG[re.sub(r"\s*\(.*\)$", "", name).strip().lower()]
 
@@ -63,7 +78,9 @@ def is_ref(s):
     return s.lower() in ("_ref", "ref", "reference", "human")
 
 def add(**kw):
-    kw.setdefault("score_b", ""); kw.setdefault("domain", ""); kw.setdefault("pool", "unspecified")
+    kw.setdefault("score_b", ""); kw.setdefault("domain", "")
+    if kw.get("pool", "unspecified") == "unspecified":
+        kw["pool"] = YEAR_POOL.get((kw["year"], kw["protocol"]), YEAR_POOL.get(kw["year"], "unspecified"))
     kw["is_ref"] = int(is_ref(kw["system"]))
     rows.append(kw)
 
@@ -108,7 +125,7 @@ for year, rel, delim in ((2007, "wmt07/judgements", ","),
                 system=system, score=a, score_b=b if proto == "af" else "")
 
 # ---- WMT10-14: five-way rank files (srclang,trglang,...,system{1..5}Id, system{1..5}rank)
-RNK = [(2010, "wmt10/data_RNK.csv", "news", None),
+RNK = [(2010, "wmt10/data_RNK.csv", "news", "researcher"),
        (2010, "wmt10/data_RNK-public.csv", "news", "crowd-mturk"),
        (2011, "wmt11/wmt11-maneval-indivsystems.RNK_results.csv", "news", None),
        (2011, "wmt11/wmt11-maneval-combosystems.RNK_results.csv", "system-combination", None),

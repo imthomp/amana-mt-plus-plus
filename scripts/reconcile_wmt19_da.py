@@ -9,7 +9,7 @@ reproduces mtme is chosen per cell and reported.
 For each lp x campaign: mean per-annotator z per (system, line) from SYSTEM rows, compared with
 mtme wmt-z at the same (system, line): coverage, Pearson r, share with |diff| < 1e-6.
 Output: results/wmt19_da_reconcile.csv
-Usage: python -I reconcile_wmt19_da.py <da_judgments.csv.gz> <mt-metrics-eval-v2 root>
+Usage: python -I reconcile_wmt19_da.py <da_judgments.csv.gz> <mt-metrics-eval-v2 root> [row types, default SYSTEM]
 """
 import collections, csv, gzip, sys
 from pathlib import Path
@@ -18,6 +18,11 @@ sys.path.insert(0, str(Path(__file__).parent)); from _mtme import read_seg
 
 ROOT = Path(__file__).resolve().parents[1]
 DA, MT = Path(sys.argv[1]), Path(sys.argv[2]) / "wmt19"
+# Row types averaged per (system, line). REPEAT rows are the same output judged again (quality
+# control); testing whether the official segment means include them.
+TYPES = set((sys.argv[3] if len(sys.argv) > 3 else "SYSTEM").split(","))
+OUTCSV = ROOT / "results" / ("wmt19_da_reconcile.csv" if TYPES == {"SYSTEM"} else
+                             f"wmt19_da_reconcile_{'_'.join(sorted(TYPES)).lower()}.csv")
 
 docmap = {}
 def line_of(lp, item):
@@ -35,7 +40,7 @@ sums = collections.defaultdict(lambda: collections.defaultdict(list))
 unmapped = collections.Counter()
 with gzip.open(DA, "rt", newline="") as f:
     for r in csv.DictReader(f):
-        if r["year"] != "2019" or r["type"] != "SYSTEM":
+        if r["year"] != "2019" or r["type"] not in TYPES:
             continue
         ln = line_of(r["lp"], r["item"])
         if ln is None:
@@ -65,5 +70,5 @@ for (lp, camp), cells in sorted(sums.items()):
                      pearson=round(float(np.corrcoef(a, b)[0, 1]), 4) if len(a) > 2 else "",
                      share_equal=round(float((np.abs(a - b) < 1e-6).mean()), 4) if len(a) else ""))
     print(rows[-1], flush=True)
-with open(ROOT / "results" / "wmt19_da_reconcile.csv", "w", newline="") as f:
+with open(OUTCSV, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

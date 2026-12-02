@@ -61,22 +61,23 @@
   "wmt16/wmt16-master/data/wmt16.tur-eng.csv": "80a8ef35c5c49a5ad3c5542fdba60a9d7512ca77ec23c4882073b7ad752452cd"
  },
  "long_table": "/home/it238/nobackup/archive/amanamt_bench/early_judgments.csv.gz",
- "long_table_sha256": "0b4cf3c45f2df85f0db2e4f56cf408fa2cc6ef4061ea0a50145e2c925ebc9429",
+ "long_table_sha256": "305442a432e8d5ad337562afc3139a73923bd35458698d29d475ed9d65e2f5f3",
  "n_cells": 246,
  "n_rows": 1642497,
  "pools": {
-  "2006/unspecified": 18893,
-  "2007/unspecified": 63352,
-  "2008/unspecified": 72773,
-  "2009/unspecified": 71612,
+  "2006/researcher": 18893,
+  "2007/researcher": 63352,
+  "2008/researcher-mostly": 72773,
+  "2009/researcher-mostly": 71612,
   "2010/crowd-mturk": 55635,
-  "2010/unspecified": 52585,
-  "2011/unspecified": 68685,
-  "2012/unspecified": 61695,
+  "2010/researcher": 38460,
+  "2010/unspecified": 14125,
+  "2011/researcher-mostly": 68685,
+  "2012/mixed-unseparable": 61695,
   "2013/crowd-mturk": 433950,
   "2013/researcher": 197170,
-  "2014/unspecified": 171210,
-  "2015/unspecified": 178341,
-  "2016/unspecified": 196596
+  "2014/researcher": 171210,
+  "2015/researcher": 178341,
+  "2016/researcher": 196596
  }
 }
