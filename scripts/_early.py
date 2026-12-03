@@ -22,6 +22,9 @@ ANCHOR = re.compile(r"^(BLEU|bleu|sentBLEU|Meteor|METEOR|meteor|chrF|CHRF)", re.
 #     in every WMT15 cell and its official WMT15 correlations are near zero; kept as designed
 #     (orientation is never chosen from behaviour) and noted as anomalous.
 #   TerrorCat - was only "conflicting" because a case-insensitive ^TER prefix flipped it.
+#   depcheck - "1 - RDER", RDER = share of nodes post-edited by Depfix (Bojar et al. 2016, WMT16
+#     metrics paper W16-2302, sec. 2.4.4). Released values are fractions (mean .72, 4.4% exactly 1),
+#     consistent with 1 - RDER. Anchor conflict (rho -.29, en-cs only) noted as anomalous, not flipped.
 LOWER_BETTER = re.compile(r"^(TER|TERp(_A)?|WER|PER|CDER|CharacTER|ITER|total-BS)$|^wcd\d|ErrCats$", re.I)
 # Not metrics of translation quality to rank: oracle built from human judgments (circular),
 # random baselines, and a leaked header row.
