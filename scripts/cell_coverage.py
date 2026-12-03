@@ -1,5 +1,5 @@
 """Coverage (not outcomes) of every protocol x year x pair cell in mt-metrics-eval, and which
-cells pass each candidate set of minimums in notes/frozen_rules_DRAFT.md. Reads only counts of
+cells pass each candidate set of minimums in notes/analysis_rules.md. Reads only counts of
 systems, source segments, raters and metric files; computes no correlation. Writes
 results/cell_coverage.csv and results/cell_coverage_summary.json (summary over primary rows).
 WMT06-16 judgments are covered by early_wmt.py (results/early_coverage.csv).
