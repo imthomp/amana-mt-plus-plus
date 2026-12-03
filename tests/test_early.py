@@ -5,8 +5,8 @@ from _early import canonicalize_systems, LOWER_BETTER, EXCLUDE, ANCHOR, name_map
 
 # Every metric name in results/metric_inventory.csv that contains ter/wer/per/cder/err (2026-12-02).
 LOWER = ["BlockErrCats", "CharacTER", "CHARACTER", "EnXErrCats", "ITER", "TER", "TERp", "TERp_A",
-         "WordBlockErrCats", "XEnErrCats", "wcd6p4er"]
-HIGHER = ["TerrorCat", "meteor-next-hter", "MTeRater", "MTeRater-Plus", "i_letter_BLEU",
+         "WordBlockErrCats", "XEnErrCats", "wcd6p4er", "total-BS"]
+HIGHER = ["TerrorCat", "mp4ibm1", "usaar-zwickel-cosine2meteor", "usaar-zwickel-cosine", "BS-like", "meteor-next-hter", "MTeRater", "MTeRater-Plus", "i_letter_BLEU",
           "i_letter_recall", "BLEU", "Meteor", "chrF", "posF", "AMBER", "SIMPBLEU"]
 
 def test_lower_better_declared():

@@ -10,7 +10,19 @@ ANCHOR = re.compile(r"^(BLEU|bleu|sentBLEU|Meteor|METEOR|meteor|chrF|CHRF)", re.
 # metrics-task papers (column orientation_conflicts); nothing is flipped on correlation.
 # Whole names, not prefixes: a case-insensitive "^TER" prefix also matched TerrorCat (bug fixed
 # 2026-12-02). Covers TER, TERp, TERp_A, CharacTER/CHARACTER, ITER, wcd6p4er, *ErrCats.
-LOWER_BETTER = re.compile(r"^(TER|TERp(_A)?|WER|PER|CDER|CharacTER|ITER)$|^wcd\d|ErrCats$", re.I)
+# total-BS: "a simple sum" of the lengths of "bad segments" (word subsequences present only in
+# the hypothesis or the reference), i.e. an error count (Stanojevic et al. 2015, WMT15 metrics task
+# paper, sec. 2.2.2; Mark Fishel's metric, no own paper). Checked 2026-12-02.
+# Checked and kept higher-is-better despite a label-free anchor conflict:
+#   mp4ibm1 - IBM1 probability of morpheme + POS-4gram scores (Popovic et al. 2011, W11-2109,
+#     eq. 3, sec. 3); released as log-probabilities (<= 0). The anchor conflict is sentence
+#     length (unnormalized log-probability pooled over segments), which cancels within an item.
+#   usaar-zwickel-cosine2meteor - Bayesian ridge regression from cosine similarity onto METEOR
+#     (Vela and Tan 2015, W15-3051, sec. 3.3): a predicted METEOR. It anti-correlates with Meteor
+#     in every WMT15 cell and its official WMT15 correlations are near zero; kept as designed
+#     (orientation is never chosen from behaviour) and noted as anomalous.
+#   TerrorCat - was only "conflicting" because a case-insensitive ^TER prefix flipped it.
+LOWER_BETTER = re.compile(r"^(TER|TERp(_A)?|WER|PER|CDER|CharacTER|ITER|total-BS)$|^wcd\d|ErrCats$", re.I)
 # Not metrics of translation quality to rank: oracle built from human judgments (circular),
 # random baselines, and a leaked header row.
 EXCLUDE = re.compile(r"^(Oracle|random\d*|metric)$", re.I)
