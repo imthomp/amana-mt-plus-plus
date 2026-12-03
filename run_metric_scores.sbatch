@@ -7,6 +7,7 @@
 # Metric-score inventory WMT09-19 (no human labels touched). Measured on the login node: WMT09+12
 # in 123 s; WMT17-19 packages are far larger, so this limit is an estimate, not measured+25%.
 # Record the real elapsed time here after the first run. Partition unspecified (ORC rules).
+# 7th run (2026-12-02): rebuild after the "rank" exclusion fix (WMT10 SVM_rank/meteor-next-rank, WMT11 meteor-1.3-rank were dropped).
 # 6th run 15963958 COMPLETED in 34:30, nothing skipped (final).
 # 5th run 15962680 COMPLETED in 32:35 but skipped WMT11 Haitian Creole rows (htclean-en/htraw-en; now mapped to ht-en).
 # 4th attempt 15962423 failed at 13:09 in WMT19 (plain-text files named .gz; opener now checks the gzip signature; all 182 .gz candidates verified).
