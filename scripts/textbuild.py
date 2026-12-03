@@ -90,7 +90,9 @@ def src_ref(year, ts, lp):
         "ref": [r / "references" / f"{ts}-{s}{t}-ref.{t}",
                 r / "references" / f"{ts}-{t}{s}-ref.{t}", r / "references" / f"{ts}-ref.{t}.sgm",
                 r / "references" / f"{ts}-ref.{rev.get(t, t)}.sgm", r / "ref" / f"{ts}.{rev.get(t, t)}.ref.xml",
-                r / "ref" / f"{ts}.{t}.ref.xml"]}
+                r / "ref" / f"{ts}.{t}.ref.xml",
+                # WMT10 newssyscombtest2010: one reference file per pair, e.g. <ts>.en-cz.ref.xml
+                r / "ref" / f"{ts}.{rev.get(s, s)}-{rev.get(t, t)}.ref.xml"]}
     out = {}
     for k, ps in cands.items():
         hit = [p for p in ps if p.exists()]
@@ -182,6 +184,16 @@ for year in YEARS:
 
 od = B / "text"; od.mkdir(exist_ok=True)
 tx = pd.DataFrame([(k, *v) for k, v in texts.items()], columns=["key", "src", "hyp", "ref", "src_lang", "tgt_lang"])
+# Audit: every judged text must carry its source and reference (a missing file pattern once dropped
+# all 31,873 WMT10 syscomb references silently; reference-based metrics would then return null).
+for col in ("src", "ref", "hyp"):
+    n_missing = int((tx[col].isna() | (tx[col] == "")).sum())
+    summary[f"n_texts_missing_{col}"] = n_missing
+    if col != "hyp" and n_missing:
+        missing_keys = set(tx.key[tx[col].isna() | (tx[col] == "")])
+        by = pd.DataFrame(judged, columns=["year", "testset", "lp", "system", "out_system", "line", "key"])
+        print(by[by.key.isin(missing_keys)].groupby(["year", "testset", "lp"]).size().to_string())
+        raise SystemExit(f"{n_missing} texts have no {col}; fix the file lookup in src_ref()")
 tx.to_parquet(od / "texts.parquet.tmp", index=False); (od / "texts.parquet.tmp").replace(od / "texts.parquet")
 jd = pd.DataFrame(judged, columns=["year", "testset", "lp", "system", "out_system", "line", "key"])
 jd.to_parquet(od / "judged.parquet.tmp", index=False); (od / "judged.parquet.tmp").replace(od / "judged.parquet")
