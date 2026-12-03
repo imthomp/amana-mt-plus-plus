@@ -70,7 +70,7 @@ def sysname(s):
     """newstest2013.cs-en.cu-zeman.2710 -> cu-zeman.2710; newstest2015.online-E.0.en-de.txt -> online-E.
     Submission numbers are kept: one team can submit several systems (WMT15 USAAR-gacha.3962 and
     .4108 are ranked on the same screen). Only the placeholder 0 of online systems is dropped."""
-    parts = [p for p in s.split(".") if not (p.startswith("newstest") or p in ("txt", "0")
+    parts = [p for p in s.split(".") if not (p.startswith(("newstest", "newsdiscusstest")) or p in ("txt", "0")
              or re.fullmatch(r"[a-z]{2}-[a-z]{2}", p))]
     return ".".join(parts) or s
 
@@ -168,8 +168,10 @@ for i, r in enumerate(csv.DictReader(open(p, newline=""))):
 for year in (2015, 2016):
     for p in sorted((X / f"wmt{year % 100}" / f"wmt{year % 100}-master" / "data").glob(f"wmt{year % 100}.*-*.csv")):
         src(p)
-        groups = collections.defaultdict(dict)
+        groups = collections.defaultdict(dict); dom = ""
         for r in csv.DictReader(open(p, newline="")):
+            if r["system1Id"].startswith("newsdiscusstest"):
+                dom = "news-discussion"   # WMT15 en-fr/fr-en were evaluated on newsdiscusstest2015
             g = groups[(r["judgeID"], r["rankingID"], r["srcIndex"], r["srclang"], r["trglang"])]
             for k in (1, 2):
                 name, rank = sysname(r[f"system{k}Id"]), r[f"system{k}rank"]
@@ -177,7 +179,7 @@ for year in (2015, 2016):
                 g[name] = rank
         for (judge, rid, item, s, t), g in groups.items():
             for name, rank in g.items():
-                add(year=year, task="news", lp=f"{lang(s)}-{lang(t)}", protocol="rr",
+                add(year=year, task="news", domain=dom, lp=f"{lang(s)}-{lang(t)}", protocol="rr",
                     annotator=judge, item=item, group=f"{judge}:{rid}", system=name, score=rank)
 
 # ---- write the long table (outside the repo; large)

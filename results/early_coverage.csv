@@ -228,11 +228,11 @@ year,task,domain,lp,protocol,pool,n_systems,n_source_items,n_annotators,n_screen
 2015,news,,en-cs,rr,researcher,15,1396,22,5943,40654
 2015,news,,en-de,rr,researcher,16,1190,15,2997,18436
 2015,news,,en-fi,rr,researcher,10,913,5,2465,13716
-2015,news,,en-fr,rr,researcher,7,983,15,2547,14411
 2015,news,,en-ru,rr,researcher,10,1363,15,3508,19860
 2015,news,,fi-en,rr,researcher,14,874,46,1751,10855
-2015,news,,fr-en,rr,researcher,7,904,49,2150,12287
 2015,news,,ru-en,rr,researcher,13,1278,45,2407,14924
+2015,news,news-discussion,en-fr,rr,researcher,7,983,15,2547,14411
+2015,news,news-discussion,fr-en,rr,researcher,7,904,49,2150,12287
 2016,news,,cs-en,rr,researcher,12,921,73,5510,38823
 2016,news,,de-en,rr,researcher,10,759,35,1341,7887
 2016,news,,en-cs,rr,researcher,20,860,32,7927,55681

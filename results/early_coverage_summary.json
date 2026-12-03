@@ -61,7 +61,7 @@
   "wmt16/wmt16-master/data/wmt16.tur-eng.csv": "80a8ef35c5c49a5ad3c5542fdba60a9d7512ca77ec23c4882073b7ad752452cd"
  },
  "long_table": "/home/it238/nobackup/archive/amanamt_bench/early_judgments.csv.gz",
- "long_table_sha256": "305442a432e8d5ad337562afc3139a73923bd35458698d29d475ed9d65e2f5f3",
+ "long_table_sha256": "1700ba0dd3784a0b1ac4092e3b4aeee053ffb6e5d87c798a26c46b34664a353f",
  "n_cells": 246,
  "n_rows": 1642497,
  "pools": {
