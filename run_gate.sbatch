@@ -1,9 +1,9 @@
 #!/bin/bash
 #SBATCH --job-name=AM_gate
-#SBATCH --time=00:30:00
+#SBATCH --time=01:30:00
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=4
-#SBATCH --mem=48G
+#SBATCH --mem=96G
 #SBATCH --partition=dw,dwmatrix
 #SBATCH --qos=matrix
 #SBATCH --gres=gpu:a100:1
@@ -13,7 +13,9 @@
 # segment scores (r >= .99) and system ranking before any full run. Arg 1 = comma-separated metrics.
 # Partition required: the default partition has no GPUs; dw/dwmatrix = lab A100s (qos matrix).
 # gpu:a100 is a real requirement: torch 2.6+cu124 has no B200 (sm_100) kernels. dw-2-4 fails CUDA init.
-# Sizing: first run = 3 metrics (COMET-22, MetricX-24-L, BLEURT-20), limit is a generous first guess.
+# Sized from AM_gate 15989668 (COMET-22 + BLEURT-20: 2:46, ~1 min per small metric, 5.5 GB RSS).
+# Full gate (20 metrics) adds unmeasured XXL loads (~43 GB fp32): 1:30 limit; results are written after
+# every metric, so a timeout loses nothing. 96G RAM because checkpoints load through CPU memory.
 set -euo pipefail
 cd ~/projects/amana-mt/amana-mt-plus-plus
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false

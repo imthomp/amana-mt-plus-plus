@@ -1,0 +1,98 @@
+{
+ "COMET-22": {
+  "pass": true,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "mtme": "COMET-refA",
+    "n": 1950,
+    "n_null": 0,
+    "n_systems": 13,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00367,
+    "rank_identical": true,
+    "seconds": 71,
+    "pass": true
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "mtme": "COMET-refA",
+    "n": 2400,
+    "n_null": 0,
+    "n_systems": 16,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00195,
+    "rank_identical": true,
+    "seconds": 17,
+    "pass": true
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "mtme": "COMET-22-refA",
+    "n": 3900,
+    "n_null": 0,
+    "n_systems": 26,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00666,
+    "rank_identical": true,
+    "seconds": 34,
+    "pass": true
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "Unbabel/wmt22-comet-da"
+ },
+ "MetricX-24-L": {
+  "pass": false,
+  "checks": [
+   {
+    "error": "ImportError: cannot import name 'runtime_version' from 'google.protobuf' (/home/it238/tools/mtscore/.venv/lib/python3.11/site-packages/google/protobuf/__init__.py)",
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "google/metricx-24-hybrid-large-v2p6-bfloat16"
+ },
+ "BLEURT-20": {
+  "pass": true,
+  "checks": [
+   {
+    "year": "wmt22",
+    "lp": "en-de",
+    "mtme": "BLEURT-20-refA",
+    "n": 2250,
+    "n_null": 0,
+    "n_systems": 15,
+    "pearson": 0.99995,
+    "max_abs_diff": 0.01775,
+    "rank_identical": true,
+    "seconds": 16,
+    "pass": true
+   },
+   {
+    "year": "wmt22",
+    "lp": "zh-en",
+    "mtme": "BLEURT-20-refA",
+    "n": 2700,
+    "n_null": 0,
+    "n_systems": 18,
+    "pearson": 0.99993,
+    "max_abs_diff": 0.02444,
+    "rank_identical": true,
+    "seconds": 16,
+    "pass": true
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "lucadiliello/BLEURT-20"
+ }
+}
