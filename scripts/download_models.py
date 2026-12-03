@@ -7,7 +7,7 @@ Usage: python -I download_models.py
 """
 import json, sys, time
 from pathlib import Path
-from huggingface_hub import snapshot_download, HfApi
+from huggingface_hub import snapshot_download
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = {   # repo -> allow_patterns (None = all minus ignore)
@@ -26,13 +26,13 @@ IGNORE = ["*.h5", "*.msgpack", "*.gguf", "*.onnx", "original/*"]
 
 out = ROOT / "results" / "model_manifest.json"
 man = json.loads(out.read_text()) if out.exists() else {}
-api = HfApi()
 for repo, allow in MODELS.items():
     t0 = time.time()
     try:
-        sha = api.model_info(repo).sha
-        path = snapshot_download(repo, revision=sha, allow_patterns=allow, ignore_patterns=None if allow else IGNORE,
-                                 max_workers=4)
+        # download by branch, then record the commit: a revision-pinned download writes no refs/main,
+        # so offline loading by name fails on compute nodes (gate job 15988904)
+        path = snapshot_download(repo, allow_patterns=allow, ignore_patterns=None if allow else IGNORE, max_workers=4)
+        sha = Path(path).name
         size = sum(p.stat().st_size for p in Path(path).rglob("*") if p.is_file())
         man[repo] = {"revision": sha, "bytes": size, "allow_patterns": allow,
                      "downloaded": time.strftime("%Y-%m-%d")}
