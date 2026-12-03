@@ -1,0 +1,12 @@
+{
+ "2012": {
+  "judged_items": 48860,
+  "mapped": 46715
+ },
+ "n_texts": 44717,
+ "n_judged_rows": 46715,
+ "n_unmapped_rows": 4,
+ "n_verify": 0,
+ "n_verify_offset0_not_best": 0,
+ "texts_sha256": "1379eb115831d9fa556db9857b59be635386ba97723832cf2032b351ab8bf762"
+}
