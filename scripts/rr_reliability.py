@@ -16,8 +16,8 @@ outputs. Systems without metric scores are dropped (results/join_check_early.csv
 Split-half: annotators randomly halved (NSPLIT); tau_b between halves' metric vectors.
 Cross-pool (researcher vs crowd-mturk, same year/task/domain/lp): tau_b between full vectors,
 bootstrap over source items (B_CROSS).
-Writes results/rr_split_half.csv, results/rr_cross_pool.csv.
-Usage: python -I rr_reliability.py <early_judgments.csv.gz> <metric_scores dir> [nsplit] [b_cross] [years]
+Writes results/rr_split_half<tag>.csv, results/rr_cross_pool<tag>.csv (after every year).
+Usage: python -I rr_reliability.py <early_judgments.csv.gz> <metric_scores dir> [nsplit] [b_cross] [years] [output tag]
 """
 import collections, csv, gzip, itertools, re, sys
 from pathlib import Path
@@ -36,6 +36,14 @@ rng = np.random.default_rng(SEED)
 
 
 split_rows, cross_rows = [], []
+OUT_TAG = sys.argv[6] if len(sys.argv) > 6 else ""   # e.g. "_timing" for a sizing run
+
+def write_outputs():
+    """Rewrite both CSVs (after every year, so a timed-out job keeps finished years)."""
+    for name, rows in (("rr_split_half", split_rows), ("rr_cross_pool", cross_rows)):
+        if rows:
+            with open(ROOT / "results" / f"{name}{OUT_TAG}.csv", "w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 for year in YEARS:
     # human preference pairs per cell
     screens = collections.defaultdict(list)
@@ -135,11 +143,11 @@ for year in YEARS:
             bs.append(kendalltau(a, b).statistic)
         cross_rows.append(dict(year=year, task=task, domain=dom, lp=lp, testset=ts, stat=STAT, n_metrics=len(common),
                                n_pairs_researcher=len(D1), n_pairs_crowd=len(D2), tau_b=round(float(point), 4),
-                               ci_lo=round(float(np.nanquantile(bs, .025)), 4), ci_hi=round(float(np.nanquantile(bs, .975)), 4),
+                               ci_lo=round(float(np.nanquantile(bs, .025)), 4) if bs else "",
+                               ci_hi=round(float(np.nanquantile(bs, .975)), 4) if bs else "",
                                n_boot=B_CROSS))
         print(cross_rows[-1], flush=True)
+    write_outputs()
+    print(f"year {year} done", flush=True)
 
-for name, rows in (("rr_split_half.csv", split_rows), ("rr_cross_pool.csv", cross_rows)):
-    if rows:
-        with open(ROOT / "results" / name, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+write_outputs()
