@@ -1,0 +1,16 @@
+{
+ "checks_failed": [],
+ "failures": {},
+ "info": {
+  "error_rate_like_names_kept_higher_better": [
+   "MTeRater",
+   "MTeRater-Plus",
+   "TerrorCat",
+   "i_letter_BLEU",
+   "i_letter_recall",
+   "meteor-next-hter"
+  ]
+ },
+ "n_metric_keys": 1966,
+ "n_metric_names": 176
+}
