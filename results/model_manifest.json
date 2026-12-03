@@ -18,7 +18,10 @@
   "revision": "2e7ffc84fb67d99cf92506611766463bb9230cfb"
  },
  "Unbabel/wmt22-unite-da": {
-  "error": "GatedRepoError: 403 Client Error. (Request ID: Root=1-6b10fe92-696d81af7baff28413d7e7e3;9cc7583a-016e-4a30-8bc2-c10bbf6e4109)\n\nCannot access gated repo for url https://huggingface.co/Unbabel/wmt22-unite-da/resolve/35af4df1796053e5808ee099278efa2b4afb8682/.gitattributes.\nAccess to model Unbabel/wmt22"
+  "allow_patterns": null,
+  "bytes": 2260741153,
+  "downloaded": "2026-12-02",
+  "revision": "35af4df1796053e5808ee099278efa2b4afb8682"
  },
  "google/gemma-4-12B-it": {
   "allow_patterns": null,
