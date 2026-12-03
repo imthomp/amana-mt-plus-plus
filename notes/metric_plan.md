@@ -1,55 +1,47 @@
-# Fixed modern metric set + open LLM judge: run plan (DRAFT 2026-12-02, awaiting Isaac)
+# Metric plan for AmanaMT++ (approved by Isaac 2026-12-02; advisor not yet consulted)
 
-Nothing here is queued. Every GPU job below waits for Isaac's approval of §2, §4 and §7.
+Scope: every WMT human evaluation 2006–2026, done right where AmanaMT v1/v2 went wrong.
 
-## 1. Why
-- The frozen-rules draft compares label sources by τ_b over **one fixed common metric set**, and precision grows with the set's size (rules draft §3: `PowerMDEEnEs` vs `PowerMDEEnEsSubset`).
-- WMT06–18 have only contemporaneous (mostly lexical, pre-neural) submitted metrics; WMT19–25 mtme sets have submitted metrics that differ from year to year. So no metric set is common across eras unless it is run.
-- LLM judges are core (Isaac, 2026-11-30; WMT26 metrics findings rank unsupervised LLM judges 1–16). They must be run on WMT06–25; WMT26 reuses the organizers' predictions (`wmt/wmt26-mteval-data`, drop imputed nulls).
+## Decisions (Isaac, 2026-12-02: "i like your decision suggestions")
+1. Lexical metrics (BLEU, chrF, chrF++, TER) are **ranked in Layer A** (each year's submitted metrics) and **not ranked in Layer B** (fixed set), where they are the D2 reference diagnostic.
+2. LLM judge stage 1 decoding: **greedy** (deterministic, cheaper). Check which setting WMT26's Gemma baselines used and state it.
+3. Downloads approved (~197 GB, `scripts/download_models.py`; exact revisions in `results/model_manifest.json`).
 
-## 2. Proposed set (one entry per family × mode, largest size that fits the budget)
-| # | Metric | Mode | Model (cached?) |
-|---|---|---|---|
-| 1 | COMET-22 | ref | Unbabel/wmt22-comet-da (cached) |
-| 2 | CometKiwi-22 | QE | Unbabel/wmt22-cometkiwi-da (cached) |
-| 3 | CometKiwi-23-XL | QE | Unbabel/wmt23-cometkiwi-da-xl (cached) |
-| 4 | xCOMET-XL | ref | Unbabel/XCOMET-XL (cached) |
-| 5 | xCOMET-XL | QE | same model, no reference |
-| 6 | MetricX-24-hybrid-XL | ref | google/metricx-24-hybrid-xl-v2p6-bfloat16 (cached) |
-| 7 | MetricX-24-hybrid-XL | QE | same model, no reference |
-| 8 | BLEURT-20 | ref | not cached; PyTorch port needed (check it reproduces the TF scores on a sample) |
-| 9 | Gemma 4 31B IT, GEMBA-ESA | ref | google/gemma-4-31B-it (not cached, ~62 GB) |
-| 10 | Gemma 4 31B IT, GEMBA-ESA | QE | same |
-| 11 | Gemma 4 12B IT, GEMBA-ESA | ref | google/gemma-4-12B-it (not cached) |
-| 12 | Gemma 4 12B IT, GEMBA-ESA | QE | same |
+## Layer A: each year's submitted metrics (free)
+WMT08–16 metrics-task results (`metric_scores.py`), WMT17–18 metrics packages, mtme WMT19–25, WMT26 organizers' predictions (`wmt/wmt26-mteval-data`; drop imputed nulls). Used for within-year analyses (the primary design for pre-MQM years) and for "was metric X trustworthy in its own era".
 
-- **D2 diagnostic set (not ranked):** BLEU, chrF, TER via sacrebleu with fixed, recorded signatures (rules draft: conditional D2, with/without ablation).
-- **Extensions, not core:** XXL sizes (xCOMET-XXL, CometKiwi-23-XXL, MetricX-24-XXL: cached) as a size series; a frontier judge on a subsample.
-- **Why these:** all are public, deterministic or seedable, cover ref-based and QE, and match WMT26's evaluated families, so results line up with the WMT26 findings.
+## Layer B: fixed set run on every judged output WMT06–26 (31)
+| Family | Metrics | n |
+|---|---|---|
+| Lexical (D2, not ranked) | BLEU (SentencePiece tokenization for ja/zh/th/lo/my), chrF, chrF++, TER; sacrebleu signatures recorded | 4 |
+| Embedding | BERTScore (mDeBERTa-v3-base, as v2), BLEURT-20 (lucadiliello/BLEURT-20 PyTorch port) | 2 |
+| COMET | COMET-20, COMET-20-QE, COMET-22, UniTE (wmt22-unite-da), CometKiwi-22, CometKiwi-23 XL, CometKiwi-23 XXL | 7 |
+| xCOMET | XL, XXL × (ref, QE) | 4 |
+| MetricX | MetricX-23 XL (ref, QE); MetricX-24 hybrid Large, XL, XXL × (ref, QE) | 8 |
+| LLM judges (WMT26 two-stage GEMBA-ESA, verbatim) | Gemma 4 31B IT, Gemma 4 12B IT, Qwen3.6-35B-A3B × (ref, QE) | 6 |
+Optional: WMT23-era sentinel metrics (Perrella et al.) if a checkpoint is found.
+Scored units: judged outputs WMT06–19 (≤ ~1.72M keys before text dedup), all mtme outputs WMT20–25, WMT26 outputs. No WMT24–26 human labels are read by scoring jobs (audited).
 
-## 3. Training-data overlap (blocks a clean RQ1 in some years)
-Trained metrics saw WMT human labels from particular years. A metric trained on crowd DA of year *y* may agree with crowd DA in year *y* for that reason alone. Rule proposal: a per metric × year flag `trained_on_labels`; RQ1 is reported on the full set and, as a sensitivity, without flagged metrics in flagged years. The LLM judges and lexical metrics are unflagged. **Training years must be read from each metric's paper/model card before the flag table is written; not yet verified.**
+## Fixes for v1/v2 errors
+| v1/v2 | AmanaMT++ |
+|---|---|
+| MetricX-24 input formatting bug | **Reproduction gate:** for every metric mtme already scored (COMET-22, CometKiwi, xCOMET, MetricX-23/24, BLEURT-20), our WMT22–23 scores must match mtme's within tolerance before a full run |
+| BLEURT English-only port | BLEURT-20, also gated against mtme |
+| GEMBA degenerate scores (Llama-8B, ad-hoc prompt) | WMT26 protocol verbatim, larger models; exclusion rule fixed in advance (parse-failure rate, score degeneracy); failures counted, never imputed |
+| BLEU tokenization for ja/th/lo/my | SentencePiece tokenization there; signatures recorded |
+| Training overlap checked after the fact | per metric × year `trained_on_labels` flag (start from v2's table); RQ1 sensitivity without flagged metrics |
+| Min-max "Ensemble" as a metric | dropped |
+| One checkpoint per family, sizes mixed | size series kept; one-per-family sensitivity so near-duplicates cannot drive a conclusion |
+| Orientation assumed | declared per metric and audited (`_early.py`, `audit_bench.py`) |
 
-## 4. What gets scored
-- **WMT06–19 (statmt releases):** only **judged** outputs: upper bound ≈1.72M (year, pair, system, segment) keys from `early_judgments` + `da_judgments` (count by `scripts/` code at build time; RR and DA overlap in 2015–16 and will dedupe). Score each unique (source, reference, output) text once and join back by hash.
-- **WMT20–25 (mtme):** every output in every mtme set (needed for the common set; mtme submitted scores are kept as a cross-check of our runs where the same metric exists, e.g. COMET-22, MetricX-24).
-- **WMT24–26 human labels are not read by any of these jobs** (they score outputs only). An audit asserts the scoring scripts never open a human-score path for those years.
-- **Gaps:** WMT06 outputs are not staged (only judgments): fetch from statmt.org or leave WMT06 adequacy/fluency out of metric comparisons. Constituent-level protocols (WMT07–08) judge phrases, not sentences: proposed **descriptive only, not metric-scored**. Haitian Creole (WMT11 featured task): check language support of each model; unsupported → scored but flagged.
+## Jobs (each sized from a measured run + ≤25%)
+1. Shared scoring tool in `~/tools/` (one interface per metric; dedup cache keyed by text hash; tests for orientation and the mtme reproduction gate). Also usable by mtsurvey (issue #6).
+2. AM_textbuild (CPU): text table of judged keys (source/reference/output, SHA-256, dedup).
+3. AM_metrictime / AM_judgetime (GPU): ~2,000 deduped items per model.
+4. Full runs as per-year arrays; audit after each.
 
-## 5. Judge protocol
-- Verbatim WMT26 two-stage GEMBA-ESA (`wmt-conference/wmt26-mteval/instructions/baseline-prompts.md`, findings App. E): stage 1 error spans, stage 2 0–100 score conditioned on spans; ref and QE templates.
-- **Stage 1 decoding: greedy** (the protocol allows CoT at T 0.6 or greedy). Greedy is deterministic and far cheaper; the WMT26 Gemma baselines' setting should be checked so scores stay comparable.
-- vLLM, fixed seed, recorded versions. Parse failures stay null and are counted; never imputed (WMT26 imputed system means).
-- Stage 1 spans are kept: they make RQ2's judge-span extension free.
-
-## 6. Jobs (in order; each sized from a measured run + ≤25%)
-1. **AM_textbuild (CPU):** build the text table: per key, source/reference/output from the statmt and mtme releases, SHA-256 per text, dedupe; tests that each output line matches the judged system's file and that reference systems are excluded.
-2. **Downloads (login node):** Gemma 4 31B IT and 12B IT, BLEURT-20 port, into the HF cache; checksums recorded.
-3. **AM_metrictime / AM_judgetime (GPU, small):** ~2,000 deduped items per model to measure throughput and memory.
-4. **Full runs** as job arrays by year (neural metrics, then judges), outputs per year under `~/nobackup/archive/amanamt_bench/modern_scores/`, rewritten atomically; audit after each (coverage = every judged key has a score or a logged reason; score ranges; no NaN; mtme cross-check).
-
-## 7. Decisions for Isaac
-1. Approve the 12-entry set (or change it). In particular: count ref and QE modes of one model as separate metrics (more entries, but correlated)?
-2. Judge stage 1: greedy (recommended) or WMT26's CoT sampling?
-3. Constituent protocols descriptive only; WMT06 outputs fetched or WMT06 dropped from metric comparisons?
-4. OK to download Gemma 4 31B/12B (~86 GB in the HF cache)?
+## Open
+- Constituent-level protocols (WMT07–08): descriptive only, not metric-scored.
+- WMT06 system outputs not staged: fetch from statmt.org, or WMT06 adequacy/fluency stays out of metric comparisons.
+- Haitian Creole (WMT11): check each model's language coverage; score but flag if unsupported.
+- mtsurvey applied section (after the WMT24 final test): metric-choice sensitivity of model rankings in its 30 languages.
