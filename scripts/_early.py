@@ -32,6 +32,8 @@ EXCLUDE = re.compile(r"^(Oracle|random\d*|metric)$", re.I)
 
 
 def testset(year, task, domain):
+    if year == 2010 and task == "news":
+        return "newssyscombtest2010"   # WMT10 metric scores; joins by (document, segment), see seg_of
     if domain == "news-discussion": return f"newsdiscusstest{year}"   # WMT15 en-fr / fr-en
     if task in ("news", "shared"): return f"newstest{year}"
     if task == "system-combination": return f"newssyscombtest{year}"
@@ -92,6 +94,29 @@ def canonicalize_systems(mets):
     if not canon:
         return mets
     return {m: {(canon.get(s, s), g): v for (s, g), v in d.items()} for m, d in mets.items()}
+
+def annotator_hash(year, raw):
+    """Salted SHA-256 prefix of a released annotator ID. Some early releases use real Amazon MTurk
+    worker IDs (WMT10), which can be linked to public profiles; raw IDs are never written."""
+    import hashlib
+    return hashlib.sha256(f"amanamt++-early|{year}|{raw}".encode()).hexdigest()[:12]
+
+def load_segmap(path):
+    """WMT10: {lp: {(document, segment): srcIndex}} written by early_wmt.py from the judgment files
+    (README: srcIndex <-> (docid, segid) is one-to-one)."""
+    import csv
+    m = {}
+    for r in csv.DictReader(open(path, newline="")):
+        m.setdefault(r["lp"], {})[(r["doc"], r["seg"])] = int(r["item"])
+    return m
+
+def seg_of(year, r, segmap):
+    """Metric-score row -> item index comparable with the judgments' item field. WMT10 metric
+    files number segments within documents; every other year uses a global segment number.
+    Returns None for a WMT10 segment never judged."""
+    if year == 2010:
+        return segmap.get(r["lp"], {}).get((r["doc"], r["seg"]))
+    return int(r["seg"])
 
 def normalize_score(protocol, value):
     """Normalize released missing-value markers without changing valid scale values."""

@@ -69,3 +69,18 @@ def test_canonicalize_merges_case_variants_across_metrics():   # WMT16 DTED "onl
 def test_canonicalize_keeps_variants_one_metric_distinguishes():
     mets = {"X": {("sysA", 1): 1.0, ("SYSA", 1): 2.0}, "Y": {("sysA", 1): 1.0}}
     assert canonicalize_systems(mets) == mets
+
+def test_wmt10_testset_and_segment_join(tmp_path):
+    assert _early.testset(2010, "news", "") == "newssyscombtest2010"
+    p = tmp_path / "wmt10_segmap.csv"
+    p.write_text("lp,item,doc,seg\nde-en,39,lidovky.cz/2009/12/10/75519,6\n")
+    m = _early.load_segmap(p)
+    row = {"lp": "de-en", "doc": "lidovky.cz/2009/12/10/75519", "seg": "6"}
+    assert _early.seg_of(2010, row, m) == 39
+    assert _early.seg_of(2010, {**row, "seg": "7"}, m) is None   # never judged
+    assert _early.seg_of(2013, {"lp": "de-en", "doc": "", "seg": "12"}, m) == 12
+
+def test_annotator_hash_hides_raw_ids():
+    h = _early.annotator_hash(2010, "A0FAKEWORKER01")
+    assert len(h) == 12 and all(c in "0123456789abcdef" for c in h) and "A23KO2" not in h
+    assert h == _early.annotator_hash(2010, "A0FAKEWORKER01") != _early.annotator_hash(2011, "A0FAKEWORKER01")

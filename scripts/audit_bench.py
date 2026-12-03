@@ -10,6 +10,7 @@ Checks
     E3 every judged RR system in a metric year joins to the metric scores of its test set via
        _early.name_mapper, except the declared KNOWN_HOLES (one system each; see join_check_early)
     E4 pools come from the documented set
+    E5 PRIVACY: every annotator is a 12-hex hash (WMT10 releases real MTurk worker IDs)
   da_judgments.csv.gz
     D1 PRIVACY: every annotator is a 12-hex hash or blank (no raw WorkerId, name or e-mail)
     D2 row types and primary flags from the documented set
@@ -28,12 +29,13 @@ from _early import testset, name_mapper, LOWER_BETTER, is_ref
 
 ROOT = Path(__file__).resolve().parents[1]
 B = Path(sys.argv[1])
-METRIC_YEARS = {2009, 2011, 2012, 2013, 2014, 2015, 2016}
+METRIC_YEARS = {2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016}
 # Judged systems without submitted metric scores (checked by hand in join_check_early.csv).
 KNOWN_HOLES = {"2011/uedin", "2011/blank", "2016/ParFDA.4542", "2016/ParFDA.4543"}
 KNOWN_HOLE_PREFIX = {"2009": "combo"}   # WMT09 multi-source combinations (multi-en)
 DECLARED_LOWER = {"BlockErrCats", "CharacTER", "CHARACTER", "EnXErrCats", "ITER", "TER", "TERp",
                   "TERp_A", "WordBlockErrCats", "XEnErrCats", "wcd6p4er", "total-BS"}
+HEX12 = re.compile(r"^[0-9a-f]{12}$")
 POOLS = {"researcher", "researcher-mostly", "mixed-unseparable", "crowd-mturk", "unspecified"}
 SCALE = {"rr": {"-1", "1", "2", "3", "4", "5"}, "constituent-rr": {"-1", "1", "2", "3", "4", "5"},
          "af": {"", "1", "2", "3", "4", "5"}, "constituent-accept": {"1", "2", "3"},
@@ -55,6 +57,8 @@ with gzip.open(B / "early_judgments.csv.gz", "rt", newline="") as f:
             bad("E1", f'{r["year"]}/{r["protocol"]}/{r["lp"]}: score {r["score"]!r}')
         if (r["is_ref"] == "1") != bool(is_ref(r["system"])) or (r["is_ref"] == "0" and REFLIKE.match(r["system"])):
             bad("E2", f'{r["year"]}: {r["system"]} is_ref={r["is_ref"]}')
+        if not HEX12.match(r["annotator"]):
+            bad("E5", f'{r["year"]}/{r["protocol"]}: annotator is not a hash (value withheld)')
         if r["pool"] not in POOLS:
             bad("E4", f'{r["year"]}: pool {r["pool"]}')
         if r["protocol"] == "rr" and r["is_ref"] == "0" and int(r["year"]) in METRIC_YEARS:

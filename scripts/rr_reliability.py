@@ -1,6 +1,6 @@
 """Split-half reliability of relative-ranking (RR) metric rankings, and researcher-vs-crowd
-agreement, for WMT09 and WMT11-16 (benchmark years; WMT06-08 have no metric scores; WMT10 needs
-its document/segment join, done separately).
+agreement, for WMT09-16 (benchmark years; WMT06-08 have no metric scores). WMT10 metric scores join
+by (document, segment) through <early_judgments dir>/wmt10_segmap.csv.
 
 Human preferences: from each ranking screen (group), every pair of non-reference systems whose
 ranks differ (rank -1 = blank, skipped; ties skipped, as in WMT DARR). Lower rank = better (all
@@ -24,15 +24,16 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import kendalltau, spearmanr
 sys.path.insert(0, str(Path(__file__).parent))
-from _early import testset, name_mapper, canonicalize_systems, ANCHOR, LOWER_BETTER, EXCLUDE, tau_like
+from _early import testset, name_mapper, canonicalize_systems, load_segmap, seg_of, ANCHOR, LOWER_BETTER, EXCLUDE, tau_like
 
 ROOT = Path(__file__).resolve().parents[1]
 EJ, MS = Path(sys.argv[1]), Path(sys.argv[2])
 NSPLIT = int(sys.argv[3]) if len(sys.argv) > 3 else 200
 B_CROSS = int(sys.argv[4]) if len(sys.argv) > 4 else 1000
-YEARS = [int(y) for y in sys.argv[5].split(",")] if len(sys.argv) > 5 else [2009, 2011, 2012, 2013, 2014, 2015, 2016]
+YEARS = [int(y) for y in sys.argv[5].split(",")] if len(sys.argv) > 5 else [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
 SEED, STAT = 20261202, "darr_kendall_ties_disc"
 rng = np.random.default_rng(SEED)
+SEGMAP = load_segmap(EJ.parent / "wmt10_segmap.csv") if 2010 in YEARS else {}
 
 
 split_rows, cross_rows = [], []
@@ -67,7 +68,9 @@ for year in YEARS:
     with gzip.open(MS / f"wmt{year % 100:02d}.csv.gz", "rt", newline="") as f:
         for r in csv.DictReader(f):
             if (r["lp"], r["testset"]) in need and r["score"] != "":
-                M[(r["lp"], r["testset"])].setdefault(r["metric"], {})[(r["system"], int(r["seg"]))] = float(r["score"])
+                g = seg_of(year, r, SEGMAP)
+                if g is not None:
+                    M[(r["lp"], r["testset"])].setdefault(r["metric"], {})[(r["system"], g)] = float(r["score"])
     full = {}
     for ck, pairs in sorted(cells.items()):
         task, dom, lp, pool, ts = ck
@@ -119,7 +122,7 @@ for year in YEARS:
         print(split_rows[-1], flush=True)
     # researcher vs crowd within the same year/task/domain/lp
     for (task, dom, lp, pool, ts), (k1, D1, i1, v1) in full.items():
-        if pool != "researcher":
+        if pool not in ("researcher", "researcher-mostly"):
             continue
         other = (task, dom, lp, "crowd-mturk", ts)
         if other not in full:

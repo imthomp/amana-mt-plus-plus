@@ -22,7 +22,8 @@ Output (one row per system judgment):
     (to be checked against each year's findings paper, not guessed).
   - item: source sentence index as given (constituent items for constituent protocols).
   - group: one ranking/judgment screen (rows judged together).
-No translation or edit text is copied. Annotator IDs are the releases' own pseudonymous IDs.
+No translation or edit text is copied. Annotator IDs are salted SHA-256 prefixes (_early.annotator_hash):
+WMT10 releases real MTurk worker IDs. Also writes <out>/wmt10_segmap.csv (lp, srcIndex, doc, seg).
 
 Coverage (counts only, no correlations): results/early_coverage.csv and
 results/early_coverage_summary.json, with SHA-256 of every parsed input file.
@@ -37,7 +38,7 @@ Usage: python -I early_wmt.py <wmt_early_x dir> <output dir for the long table>
 import collections, csv, gzip, hashlib, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from _early import sysname, is_ref, normalize_score
+from _early import sysname, is_ref, normalize_score, annotator_hash
 
 ROOT = Path(__file__).resolve().parents[1]
 X, OUT = Path(sys.argv[1]), Path(sys.argv[2])
@@ -75,6 +76,7 @@ def add(**kw):
     if kw.get("pool", "unspecified") == "unspecified":
         kw["pool"] = YEAR_POOL.get((kw["year"], kw["protocol"]), YEAR_POOL.get(kw["year"], "unspecified"))
     kw["is_ref"] = int(is_ref(kw["system"]))
+    kw["annotator"] = annotator_hash(kw["year"], kw["annotator"])   # pool already decided from the raw ID
     rows.append(kw)
 
 def src(p):
@@ -118,7 +120,10 @@ for year, rel, delim in ((2007, "wmt07/judgements", ","),
                 system=system, score=a, score_b=b if proto == "af" else "")
 
 # ---- WMT10-14: five-way rank files (srclang,trglang,...,system{1..5}Id, system{1..5}rank)
-RNK = [(2010, "wmt10/data_RNK.csv", "news", "researcher"),
+# WMT10 data_RNK = the official expert pool ("shared-task participants, interested volunteers, and a
+# small number of paid annotators", W10-1703 sec. 3), collected through an MTurk-hosted interface,
+# hence MTurk-format judge IDs; data_RNK-public = general paid Turkers (not used officially).
+RNK = [(2010, "wmt10/data_RNK.csv", "news", "researcher-mostly"),
        (2010, "wmt10/data_RNK-public.csv", "news", "crowd-mturk"),
        (2011, "wmt11/wmt11-maneval-indivsystems.RNK_results.csv", "news", None),
        (2011, "wmt11/wmt11-maneval-combosystems.RNK_results.csv", "system-combination", None),
@@ -128,6 +133,7 @@ RNK = [(2010, "wmt10/data_RNK.csv", "news", "researcher"),
        (2012, "wmt12/manual-eval-judgments-2012/wmt12.RNK_results.csv", "news", None),
        (2013, "wmt13/wmt13-manual-evaluation/wmt13-judgments.csv", "news", None),
        (2014, "wmt14/wmt14-manual-evaluation/wmt14-judgments-anonymized.csv", "news", None)]
+segmap = {}   # WMT10 (lp, srcIndex) -> (documentId, segmentId)
 for year, rel, task, pool in RNK:
     p = src(X / rel)
     for i, r in enumerate(csv.DictReader(open(p, newline=""))):
@@ -138,7 +144,10 @@ for year, rel, task, pool in RNK:
             system = r.get(f"system{k}Id", "")
             if not system:
                 continue
-            add(year=year, task=task, domain=dom, lp=f"{lang(r['srclang'])}-{lang(r['trglang'])}",
+            lp = f"{lang(r['srclang'])}-{lang(r['trglang'])}"
+            if year == 2010:
+                segmap[(lp, r["srcIndex"])] = (r["documentId"], r["segmentId"])
+            add(year=year, task=task, domain=dom, lp=lp,
                 protocol="rr", pool=jp, annotator=r["judgeId"], item=r["srcIndex"],
                 group=f"{Path(rel).name}:{i}", system=sysname(system), score=r[f"system{k}rank"])
 
@@ -177,9 +186,15 @@ for year in (2015, 2016):
 
 # ---- write the long table (outside the repo; large)
 OUT.mkdir(parents=True, exist_ok=True)
+with open(OUT / "wmt10_segmap.csv", "w", newline="") as f:
+    w = csv.writer(f); w.writerow(["lp", "item", "doc", "seg"])
+    for (lp, item), (doc, seg) in sorted(segmap.items()):
+        w.writerow([lp, item, doc, seg])
 out = OUT / "early_judgments.csv.gz"
-with gzip.open(out, "wt", newline="") as f:
+tmp = OUT / f".early_judgments.{__import__('os').getpid()}.tmp.gz"   # atomic: readers never see a partial table
+with gzip.open(tmp, "wt", newline="") as f:
     w = csv.DictWriter(f, fieldnames=FIELDS); w.writeheader(); w.writerows(rows)
+tmp.replace(out)
 
 # ---- coverage per year x task x domain x lp x protocol x pool (counts only)
 cells = collections.defaultdict(lambda: dict(systems=set(), items=set(), annotators=set(),
