@@ -1,0 +1,11 @@
+year,task,domain,lp,testset,stat,n_metrics,n_pairs_researcher,n_pairs_crowd,tau_b,ci_lo,ci_hi,n_boot
+2013,news,,cs-en,newstest2013,darr_kendall_ties_disc,9,17925,67544,0.9444,0.7778,1.0,1000
+2013,news,,de-en,newstest2013,darr_kendall_ties_disc,10,30915,97753,0.9556,0.8667,1.0,1000
+2013,news,,en-cs,newstest2013,darr_kendall_ties_disc,5,38049,64793,0.6,0.6,0.8,1000
+2013,news,,en-de,newstest2013,darr_kendall_ties_disc,6,39582,37704,0.8667,0.6,1.0,1000
+2013,news,,en-es,newstest2013,darr_kendall_ties_disc,6,12179,48285,0.8667,0.7333,1.0,1000
+2013,news,,en-fr,newstest2013,darr_kendall_ties_disc,6,26544,74239,0.8667,0.6,1.0,1000
+2013,news,,en-ru,newstest2013,darr_kendall_ties_disc,5,37258,50065,1.0,0.8,1.0,1000
+2013,news,,es-en,newstest2013,darr_kendall_ties_disc,10,23171,44661,0.9556,0.8667,1.0,1000
+2013,news,,fr-en,newstest2013,darr_kendall_ties_disc,10,27593,53148,0.9556,0.7333,1.0,1000
+2013,news,,ru-en,newstest2013,darr_kendall_ties_disc,9,25643,125779,0.8889,0.7778,1.0,1000
