@@ -23,6 +23,8 @@ import collections, csv, gzip, itertools, re, sys
 from pathlib import Path
 import numpy as np
 from scipy.stats import kendalltau, spearmanr
+sys.path.insert(0, str(Path(__file__).parent))
+from _early import testset, name_mapper, ANCHOR, LOWER_BETTER, EXCLUDE, tau_like
 
 ROOT = Path(__file__).resolve().parents[1]
 EJ, MS = Path(sys.argv[1]), Path(sys.argv[2])
@@ -30,31 +32,8 @@ NSPLIT = int(sys.argv[3]) if len(sys.argv) > 3 else 200
 B_CROSS = int(sys.argv[4]) if len(sys.argv) > 4 else 1000
 YEARS = [int(y) for y in sys.argv[5].split(",")] if len(sys.argv) > 5 else [2009, 2011, 2012, 2013, 2014, 2015, 2016]
 SEED, STAT = 20261202, "darr_kendall_ties_disc"
-ANCHOR = re.compile(r"^(BLEU|bleu|sentBLEU|Meteor|METEOR|meteor|chrF|CHRF)", re.I)
-# Orientation is DECLARED, not inferred: error-rate families are lower-is-better; all other
-# metrics higher-is-better. The anchor correlation only flags conflicts for checking against the
-# metrics-task papers (column orientation_conflicts); nothing is flipped on correlation.
-LOWER_BETTER = re.compile(r"^(TER|TERp|WER|PER|CDER|wcd|CharacTER|ITER)|ErrCats|BlockErr", re.I)
-# Not metrics of translation quality to rank: oracle built from human judgments (circular),
-# random baselines, and a leaked header row.
-EXCLUDE = re.compile(r"^(Oracle|random\d*|metric)$", re.I)
 rng = np.random.default_rng(SEED)
 
-def testset(year, task, domain):
-    if domain == "news-discussion": return f"newsdiscusstest{year}"
-    if task in ("news", "shared"): return f"newstest{year}"
-    if task == "system-combination": return f"newssyscombtest{year}"
-    if task.startswith("featured-haitian"): return f"HCsyscombtest{year}.ht{domain}"
-    return None
-
-def key(s):
-    return re.sub(r"[^a-z0-9]", "", s.lower())
-
-def tau_like(D, sel):
-    """D: pairs x metrics score differences (better - worse); sel: boolean over pairs."""
-    d = D[sel]
-    c = (d > 0).sum(0); n = len(d)
-    return (2 * c - n) / max(n, 1)   # (Conc - Disc) / (Conc + Disc), ties count as Disc
 
 split_rows, cross_rows = [], []
 for year in YEARS:
@@ -87,9 +66,7 @@ for year in YEARS:
         mets = M.get((lp, ts), {})
         if not mets:
             continue
-        msys = {s for d in mets.values() for s, _ in d}
-        by_key = {key(s): s for s in msys}
-        mapn = lambda s: s if s in msys else by_key.get(key(s))
+        mapn = name_mapper({s for d in mets.values() for s, _ in d})
         pairs = [(a, i, mapn(b), mapn(w)) for a, i, b, w in pairs if mapn(b) and mapn(w)]
         if len(pairs) < 100:
             continue

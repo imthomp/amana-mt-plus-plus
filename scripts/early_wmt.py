@@ -36,6 +36,8 @@ Usage: python -I early_wmt.py <wmt_early_x dir> <output dir for the long table>
 """
 import collections, csv, gzip, hashlib, json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from _early import sysname, is_ref
 
 ROOT = Path(__file__).resolve().parents[1]
 X, OUT = Path(sys.argv[1]), Path(sys.argv[2])
@@ -65,17 +67,6 @@ YEAR_POOL = {2006: "researcher",          # Koehn & Monz 2006: participants and 
 
 def lang(name):
     return LANG[re.sub(r"\s*\(.*\)$", "", name).strip().lower()]
-
-def sysname(s):
-    """newstest2013.cs-en.cu-zeman.2710 -> cu-zeman.2710; newstest2015.online-E.0.en-de.txt -> online-E.
-    Submission numbers are kept: one team can submit several systems (WMT15 USAAR-gacha.3962 and
-    .4108 are ranked on the same screen). Only the placeholder 0 of online systems is dropped."""
-    parts = [p for p in s.split(".") if not (p.startswith(("newstest", "newsdiscusstest")) or p in ("txt", "0")
-             or re.fullmatch(r"[a-z]{2}-[a-z]{2}", p))]
-    return ".".join(parts) or s
-
-def is_ref(s):
-    return s.lower() in ("_ref", "ref", "reference", "human")
 
 def add(**kw):
     kw.setdefault("score_b", ""); kw.setdefault("domain", "")

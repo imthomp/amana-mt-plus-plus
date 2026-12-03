@@ -1,0 +1,60 @@
+"""Shared helpers for joining early-year (WMT09-16) human judgments to submitted metric scores.
+Used by join_check_early.py and rr_reliability.py so the provenance check and the analysis use
+the same test-set and system-name rules."""
+import re
+import numpy as np
+
+ANCHOR = re.compile(r"^(BLEU|bleu|sentBLEU|Meteor|METEOR|meteor|chrF|CHRF)", re.I)
+# Orientation is DECLARED, not inferred: error-rate families are lower-is-better; all other
+# metrics higher-is-better. The anchor correlation only flags conflicts for checking against the
+# metrics-task papers (column orientation_conflicts); nothing is flipped on correlation.
+# Whole names, not prefixes: a case-insensitive "^TER" prefix also matched TerrorCat (bug fixed
+# 2026-12-02). Covers TER, TERp, TERp_A, CharacTER/CHARACTER, ITER, wcd6p4er, *ErrCats.
+LOWER_BETTER = re.compile(r"^(TER|TERp(_A)?|WER|PER|CDER|CharacTER|ITER)$|^wcd\d|ErrCats$", re.I)
+# Not metrics of translation quality to rank: oracle built from human judgments (circular),
+# random baselines, and a leaked header row.
+EXCLUDE = re.compile(r"^(Oracle|random\d*|metric)$", re.I)
+
+
+def testset(year, task, domain):
+    if domain == "news-discussion": return f"newsdiscusstest{year}"   # WMT15 en-fr / fr-en
+    if task in ("news", "shared"): return f"newstest{year}"
+    if task == "system-combination": return f"newssyscombtest{year}"
+    if task.startswith("featured-haitian"): return f"HCsyscombtest{year}.ht{domain}"
+    return None
+
+def key(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+def name_mapper(msys):
+    """Judged system name -> metric-file system name: exact, then case/punctuation-insensitive,
+    then without a trailing submission id (metric files name online systems "online-A.0", the
+    judgments "online-A"). A key shared by two metric-file systems is ambiguous and not used."""
+    def index(f):
+        d = {}
+        for s in msys:
+            d.setdefault(f(s), set()).add(s)
+        return {k: next(iter(v)) for k, v in d.items() if len(v) == 1}
+    by_key = index(key)
+    by_base = index(lambda s: key(re.sub(r"\.\d+$", "", s)))
+    def mapn(s):
+        if s in msys: return s
+        return by_key.get(key(s)) or by_base.get(key(re.sub(r"\.\d+$", "", s)))
+    return mapn
+
+def tau_like(D, sel):
+    """D: pairs x metrics score differences (better - worse); sel: boolean over pairs."""
+    d = D[sel]
+    c = (d > 0).sum(0); n = len(d)
+    return (2 * c - n) / max(n, 1)   # (Conc - Disc) / (Conc + Disc), ties count as Disc
+
+def sysname(s):
+    """newstest2013.cs-en.cu-zeman.2710 -> cu-zeman.2710; newstest2015.online-E.0.en-de.txt -> online-E.
+    Submission numbers are kept: one team can submit several systems (WMT15 USAAR-gacha.3962 and
+    .4108 are ranked on the same screen). Only the placeholder 0 of online systems is dropped."""
+    parts = [p for p in s.split(".") if not (p.startswith(("newstest", "newsdiscusstest")) or p in ("txt", "0")
+             or re.fullmatch(r"[a-z]{2}-[a-z]{2}", p))]
+    return ".".join(parts) or s
+
+def is_ref(s):
+    return s.lower() in ("_ref", "ref", "reference", "human")
