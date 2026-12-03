@@ -1,11 +1,11 @@
 #!/bin/bash
 #SBATCH --job-name=AM_early
-#SBATCH --time=00:20:00
+#SBATCH --time=00:01:35
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=8G
 #SBATCH --output=results/logs/AM_early_%j.out
 # Rebuild early_judgments.csv.gz (+ wmt10_segmap.csv) from the WMT06-16 releases. First run as a
-# job: limit is an estimate; record the measured time here and tighten to +25%. The table is
+# job: first run 15972107 took 1:16; limit = +25%.
 # written to a temp file and renamed, so concurrent readers never see a partial table.
 # Partition unspecified (ORC rules).
 set -euo pipefail
