@@ -11,6 +11,14 @@ year,task,lp,testset,n_judged_pairs,share_joined,item_offset,n_systems_judged,n_
 2009,shared,fr-en,newstest2009,2668,1.0,0,21,0,
 2009,shared,hu-en,newstest2009,959,1.0,0,6,0,
 2009,shared,multi-en,newstest2009,1435,0.0,0,3,3,bbn-combo|cmu-combo|rwth-combo
+2010,news,cs-en,newssyscombtest2010,2865,1.0,0,12,0,
+2010,news,de-en,newssyscombtest2010,4621,1.0,0,25,0,
+2010,news,en-cs,newssyscombtest2010,3869,1.0,0,17,0,
+2010,news,en-de,newssyscombtest2010,4387,1.0,0,18,0,
+2010,news,en-es,newssyscombtest2010,2501,1.0,0,16,0,
+2010,news,en-fr,newssyscombtest2010,3030,1.0,0,19,0,
+2010,news,es-en,newssyscombtest2010,4012,1.0,0,14,0,
+2010,news,fr-en,newssyscombtest2010,4261,1.0,0,24,0,
 2011,featured-haitian,ht-en,HCsyscombtest2011.htclean,1528,1.0,0,9,0,
 2011,featured-haitian,ht-en,HCsyscombtest2011.htraw,783,1.0,0,6,0,
 2011,featured-haitian-combination,ht-en,HCsyscombtest2011.htclean,360,0.75,0,4,1,blank

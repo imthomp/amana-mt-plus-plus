@@ -1,4 +1,12 @@
 year,task,domain,lp,testset,stat,n_metrics,n_pairs_researcher,n_pairs_crowd,tau_b,ci_lo,ci_hi,n_boot
+2010,news,,cs-en,newssyscombtest2010,darr_kendall_ties_disc,26,3575,17845,0.6163,0.4314,0.7172,1000
+2010,news,,de-en,newssyscombtest2010,darr_kendall_ties_disc,26,7585,19065,0.7354,0.5445,0.7908,1000
+2010,news,,en-cs,newssyscombtest2010,darr_kendall_ties_disc,18,9613,666,0.7344,0.459,0.8263,1000
+2010,news,,en-de,newssyscombtest2010,darr_kendall_ties_disc,16,10892,3055,0.7899,0.5332,0.8667,1000
+2010,news,,en-es,newssyscombtest2010,darr_kendall_ties_disc,16,3813,3152,0.5607,0.2594,0.7228,1000
+2010,news,,en-fr,newssyscombtest2010,darr_kendall_ties_disc,16,5904,1986,0.5654,0.1865,0.728,1000
+2010,news,,es-en,newssyscombtest2010,darr_kendall_ties_disc,26,7911,18005,0.6246,0.44,0.7273,1000
+2010,news,,fr-en,newssyscombtest2010,darr_kendall_ties_disc,26,5844,14022,0.6595,0.5418,0.76,1000
 2013,news,,cs-en,newstest2013,darr_kendall_ties_disc,9,17925,67544,0.9444,0.7778,1.0,1000
 2013,news,,de-en,newstest2013,darr_kendall_ties_disc,10,30915,97753,0.9556,0.8667,1.0,1000
 2013,news,,en-cs,newstest2013,darr_kendall_ties_disc,5,38049,64793,0.6,0.6,0.8,1000
