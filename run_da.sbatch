@@ -9,6 +9,6 @@
 # Upper bound (every draw costs as much as one split + one boot) 145 + 1.5 s x 1,000 = ~27.5 min;
 # limit = +25%. Outputs are rewritten after each year. Partition unspecified (ORC rules).
 set -euo pipefail
-cd ~/projects/amanamt-followup
-PY=~/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python
+cd ~/projects/amana-mt/amana-mt-plusplus
+PY=~/projects/amana-mt/amana-mt/.venv/bin/python
 $PY -I scripts/da_split_half.py ~/nobackup/archive/amanamt_bench 200 1000

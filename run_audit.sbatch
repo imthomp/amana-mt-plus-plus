@@ -8,8 +8,8 @@
 # First run 15968115: 12:16 (failed on E1/E3, since fixed); limit = +25%.
 # Record measured time here and tighten to +25%. Partition unspecified (ORC rules).
 set -euo pipefail
-cd ~/projects/amanamt-followup
-PY=~/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python
+cd ~/projects/amana-mt/amana-mt-plusplus
+PY=~/projects/amana-mt/amana-mt/.venv/bin/python
 B=~/nobackup/archive/amanamt_bench
 $PY -m pytest -q
 $PY -I scripts/join_check_early.py $B/early_judgments.csv.gz $B/metric_scores > /dev/null

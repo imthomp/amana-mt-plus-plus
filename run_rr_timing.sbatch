@@ -8,8 +8,8 @@
 # 2026-12-02 login test did WMT12+13 with 5 splits/5 boots in 93 s and 1.5 GB.
 # Pass 1: no resampling (load + cell build cost). Pass 2: 10 splits / 10 boots (per-draw slope).
 set -euo pipefail
-cd ~/projects/amanamt-followup
-PY=~/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/.venv/bin/python
+cd ~/projects/amana-mt/amana-mt-plusplus
+PY=~/projects/amana-mt/amana-mt/.venv/bin/python
 B=~/nobackup/archive/amanamt_bench
 Y=2009,2011,2012,2013,2014,2015,2016
 for args in "0 0" "10 10"; do

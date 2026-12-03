@@ -1,4 +1,4 @@
-# reportkit (~/projects/reportkit) gates for the AmanaMT++ thesis proposal (proposal/).
+# reportkit (~/tools/reportkit) gates for the AmanaMT++ thesis proposal (proposal/).
 # The project's own scripts stay the generator: scripts/*.py -> results/proposal_stats.json
 # -> scripts/render_proposal_macros.py -> proposal/proposal_macros.tex. reportkit only checks.
 #   RK="env PYTHONPATH=$HOME/projects/reportkit/src python3 -m reportkit"; $RK prose; $RK lint; $RK pdf
