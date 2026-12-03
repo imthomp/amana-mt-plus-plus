@@ -1,13 +1,13 @@
 #!/bin/bash
 #SBATCH --job-name=AM_textbuild
-#SBATCH --time=00:34:00
+#SBATCH --time=00:16:00
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=6G
 #SBATCH --output=results/logs/AM_textbuild_%j.out
 # CPU only: no --gres, so no GPU is allocated (Isaac 2026-12-03: must not hold a GPU others could use).
 # Text table for Layer B scoring (scripts/textbuild.py). Arg 1 = comma-separated years.
-# Sized from AM_textbuild 15987586 (WMT12 only: 1:10, 270 MB, 49k judged items); full WMT10-18 ~1.1M items -> ~27 min; limit +25%.
+# Sized from AM_textbuild 15988188 (WMT10-18 full: 12:37, MaxRSS see log); limit +25%.
 set -euo pipefail
 cd ~/projects/amana-mt/amana-mt-plus-plus
 [ -z "${CUDA_VISIBLE_DEVICES:-}" ] || { echo "unexpected GPU allocation"; exit 1; }

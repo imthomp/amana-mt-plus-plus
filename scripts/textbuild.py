@@ -83,10 +83,12 @@ def src_ref(year, ts, lp):
     r = OX / ROOTS[year]
     rev = {v: k for k, v in LANG.items()}
     cands = {
-        "src": [r / "sources" / f"{ts}-{s}{t}-src.{s}", r / "sources" / f"{ts}-src.{s}.sgm",
+        "src": [r / "sources" / f"{ts}-{s}{t}-src.{s}",
+                r / "sources" / f"{ts}-{t}{s}-src.{s}", r / "sources" / f"{ts}-src.{s}.sgm",
                 r / "sources" / f"{ts}-src.{rev.get(s, s)}.sgm", r / "src" / f"{ts}.{rev.get(s, s)}.src.xml",
                 r / "src" / f"{ts}.{s}.src.xml"],
-        "ref": [r / "references" / f"{ts}-{s}{t}-ref.{t}", r / "references" / f"{ts}-ref.{t}.sgm",
+        "ref": [r / "references" / f"{ts}-{s}{t}-ref.{t}",
+                r / "references" / f"{ts}-{t}{s}-ref.{t}", r / "references" / f"{ts}-ref.{t}.sgm",
                 r / "references" / f"{ts}-ref.{rev.get(t, t)}.sgm", r / "ref" / f"{ts}.{rev.get(t, t)}.ref.xml",
                 r / "ref" / f"{ts}.{t}.ref.xml"]}
     out = {}
