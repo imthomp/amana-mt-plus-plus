@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import kendalltau, spearmanr
 sys.path.insert(0, str(Path(__file__).parent))
-from _early import testset, name_mapper, ANCHOR, LOWER_BETTER, EXCLUDE, tau_like
+from _early import testset, name_mapper, canonicalize_systems, ANCHOR, LOWER_BETTER, EXCLUDE, tau_like
 
 ROOT = Path(__file__).resolve().parents[1]
 EJ, MS = Path(sys.argv[1]), Path(sys.argv[2])
@@ -63,7 +63,7 @@ for year in YEARS:
     full = {}
     for ck, pairs in sorted(cells.items()):
         task, dom, lp, pool, ts = ck
-        mets = M.get((lp, ts), {})
+        mets = canonicalize_systems(M.get((lp, ts), {}))
         if not mets:
             continue
         mapn = name_mapper({s for d in mets.values() for s, _ in d})

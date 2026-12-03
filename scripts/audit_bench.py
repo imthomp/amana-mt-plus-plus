@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 B = Path(sys.argv[1])
 METRIC_YEARS = {2009, 2011, 2012, 2013, 2014, 2015, 2016}
 # Judged systems without submitted metric scores (checked by hand in join_check_early.csv).
-KNOWN_HOLES = {"2011/uedin", "2011/blank", "2016/ParFDA"}
+KNOWN_HOLES = {"2011/uedin", "2011/blank", "2016/ParFDA.4542", "2016/ParFDA.4543"}
 KNOWN_HOLE_PREFIX = {"2009": "combo"}   # WMT09 multi-source combinations (multi-en)
 DECLARED_LOWER = {"BlockErrCats", "CharacTER", "CHARACTER", "EnXErrCats", "ITER", "TER", "TERp",
                   "TERp_A", "WordBlockErrCats", "XEnErrCats", "wcd6p4er"}

@@ -37,7 +37,7 @@ Usage: python -I early_wmt.py <wmt_early_x dir> <output dir for the long table>
 import collections, csv, gzip, hashlib, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from _early import sysname, is_ref
+from _early import sysname, is_ref, normalize_score
 
 ROOT = Path(__file__).resolve().parents[1]
 X, OUT = Path(sys.argv[1]), Path(sys.argv[2])
@@ -70,6 +70,8 @@ def lang(name):
 
 def add(**kw):
     kw.setdefault("score_b", ""); kw.setdefault("domain", "")
+    kw["score"] = normalize_score(kw["protocol"], kw["score"])
+    kw["score_b"] = normalize_score(kw["protocol"], kw["score_b"])
     if kw.get("pool", "unspecified") == "unspecified":
         kw["pool"] = YEAR_POOL.get((kw["year"], kw["protocol"]), YEAR_POOL.get(kw["year"], "unspecified"))
     kw["is_ref"] = int(is_ref(kw["system"]))

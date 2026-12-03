@@ -1,7 +1,7 @@
 """Rules for joining WMT09-16 judgments to submitted metric scores (_early.py)."""
 import numpy as np
 import _early
-from _early import LOWER_BETTER, EXCLUDE, ANCHOR, name_mapper, sysname, is_ref, tau_like
+from _early import canonicalize_systems, LOWER_BETTER, EXCLUDE, ANCHOR, name_mapper, normalize_score, sysname, is_ref, tau_like
 
 # Every metric name in results/metric_inventory.csv that contains ter/wer/per/cder/err (2026-12-02).
 LOWER = ["BlockErrCats", "CharacTER", "CHARACTER", "EnXErrCats", "ITER", "TER", "TERp", "TERp_A",
@@ -30,6 +30,17 @@ def test_name_mapper_ambiguous_base_unmapped():
     m = name_mapper({"uedin.1", "uedin.2"})
     assert m("uedin") is None and m("uedin.2") == "uedin.2"
 
+def test_name_mapper_prefers_exact_case_base_before_casefold():
+    m = name_mapper({"online-A.0", "online-a.0"})
+    assert m("online-A") == "online-A.0"
+    assert m("online-a") == "online-a.0"
+
+def test_normalize_af_missing_marker_only():
+    assert normalize_score("af", "-") == ""
+    assert normalize_score("af", "5") == "5"
+    assert normalize_score("rr", "-1") == "-1"
+    assert normalize_score("edit", "-") == "-"
+
 def test_sysname():
     assert sysname("newstest2013.cs-en.cu-zeman.2710") == "cu-zeman.2710"
     assert sysname("newstest2015.online-E.0.en-de.txt") == "online-E"
@@ -49,3 +60,12 @@ def test_testset():
     assert _early.testset(2013, "news", "") == "newstest2013"
     assert _early.testset(2011, "featured-haitian", "clean") == "HCsyscombtest2011.htclean"
     assert _early.testset(2011, "tunable-metrics", "") is None
+
+def test_canonicalize_merges_case_variants_across_metrics():   # WMT16 DTED "online-a.0"
+    mets = {"BEER": {("online-A.0", 1): .5}, "MPEDA": {("online-A.0", 1): .4}, "DTED": {("online-a.0", 1): .3}}
+    out = canonicalize_systems(mets)
+    assert out["DTED"] == {("online-A.0", 1): .3} and out["BEER"] == mets["BEER"]
+
+def test_canonicalize_keeps_variants_one_metric_distinguishes():
+    mets = {"X": {("sysA", 1): 1.0, ("SYSA", 1): 2.0}, "Y": {("sysA", 1): 1.0}}
+    assert canonicalize_systems(mets) == mets

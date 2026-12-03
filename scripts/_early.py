@@ -26,21 +26,61 @@ def testset(year, task, domain):
 def key(s):
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
+def case_key(s):
+    """Punctuation-insensitive key that preserves case for the first join attempt."""
+    return re.sub(r"[^A-Za-z0-9]", "", s)
+
 def name_mapper(msys):
     """Judged system name -> metric-file system name: exact, then case/punctuation-insensitive,
     then without a trailing submission id (metric files name online systems "online-A.0", the
-    judgments "online-A"). A key shared by two metric-file systems is ambiguous and not used."""
+    judgments "online-A"). Exact-case normalized matches precede case-insensitive matches so
+    metric files that spell the same online provider as both online-A and online-a do not make
+    the released human name online-A falsely ambiguous. A key shared by two metric-file systems
+    at the same matching stage is ambiguous and not used."""
     def index(f):
         d = {}
         for s in msys:
             d.setdefault(f(s), set()).add(s)
         return {k: next(iter(v)) for k, v in d.items() if len(v) == 1}
+    by_case_key = index(case_key)
+    by_case_base = index(lambda s: case_key(re.sub(r"\.\d+$", "", s)))
     by_key = index(key)
     by_base = index(lambda s: key(re.sub(r"\.\d+$", "", s)))
     def mapn(s):
         if s in msys: return s
-        return by_key.get(key(s)) or by_base.get(key(re.sub(r"\.\d+$", "", s)))
+        return (by_case_key.get(case_key(s))
+                or by_case_base.get(case_key(re.sub(r"\.\d+$", "", s)))
+                or by_key.get(key(s))
+                or by_base.get(key(re.sub(r"\.\d+$", "", s))))
     return mapn
+
+def canonicalize_systems(mets):
+    """mets: {metric: {(system, seg): score}} for one pair/test set. Metric files sometimes spell
+    one system differently (WMT16: DTED writes "online-a.0", the other metrics "online-A.0").
+    Spellings that differ only in case/punctuation are merged to the spelling most metrics use,
+    unless some single metric uses two of them (then they are distinct systems and kept apart).
+    Returns a new dict with merged system names."""
+    import collections
+    users = collections.defaultdict(lambda: collections.defaultdict(set))   # key -> spelling -> metrics
+    for m, d in mets.items():
+        for s in {s for s, _ in d}:
+            users[key(s)][s].add(m)
+    canon = {}
+    for k, sp in users.items():
+        if len(sp) < 2:
+            continue
+        ms = [m for v in sp.values() for m in v]
+        if len(ms) != len(set(ms)):
+            continue   # one metric scores two spellings: distinct systems
+        best = max(sorted(sp), key=lambda s: len(sp[s]))
+        canon.update({s: best for s in sp if s != best})
+    if not canon:
+        return mets
+    return {m: {(canon.get(s, s), g): v for (s, g), v in d.items()} for m, d in mets.items()}
+
+def normalize_score(protocol, value):
+    """Normalize released missing-value markers without changing valid scale values."""
+    return "" if protocol == "af" and value == "-" else value
 
 def tau_like(D, sel):
     """D: pairs x metrics score differences (better - worse); sel: boolean over pairs."""
