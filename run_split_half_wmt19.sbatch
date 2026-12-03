@@ -9,6 +9,6 @@
 # ~0.13 s per split-cell; 200 splits x 18 cells ~ 8 min, 1000 cross boots ~ 1-2 min; +25%.
 # Partition unspecified (ORC rules).
 set -euo pipefail
-cd ~/projects/amana-mt/amana-mt-plusplus
+cd ~/projects/amana-mt/amana-mt-plus-plus
 PY=~/projects/amana-mt/amana-mt/.venv/bin/python
 $PY -I scripts/split_half.py ~/nobackup/archive/amanamt_bench/da_judgments.csv.gz ~/nobackup/archive/mtme/mt-metrics-eval-v2 200 1000

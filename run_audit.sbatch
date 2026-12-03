@@ -8,7 +8,7 @@
 # First run 15968115: 12:16 (failed on E1/E3, since fixed); limit = +25%.
 # Record measured time here and tighten to +25%. Partition unspecified (ORC rules).
 set -euo pipefail
-cd ~/projects/amana-mt/amana-mt-plusplus
+cd ~/projects/amana-mt/amana-mt-plus-plus
 PY=~/projects/amana-mt/amana-mt/.venv/bin/python
 B=~/nobackup/archive/amanamt_bench
 $PY -m pytest -q

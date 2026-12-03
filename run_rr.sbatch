@@ -11,7 +11,7 @@
 # Upper bound 330 + 1.4 s x 1,200 draws = ~34 min; limit = +25%. Outputs are rewritten after each
 # year, so a timeout keeps finished years. Partition unspecified (ORC rules).
 set -euo pipefail
-cd ~/projects/amana-mt/amana-mt-plusplus
+cd ~/projects/amana-mt/amana-mt-plus-plus
 PY=~/projects/amana-mt/amana-mt/.venv/bin/python
 B=~/nobackup/archive/amanamt_bench
 $PY -I scripts/rr_reliability.py $B/early_judgments.csv.gz $B/metric_scores 200 1000

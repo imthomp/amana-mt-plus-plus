@@ -9,6 +9,6 @@
 # written to a temp file and renamed, so concurrent readers never see a partial table.
 # Partition unspecified (ORC rules).
 set -euo pipefail
-cd ~/projects/amana-mt/amana-mt-plusplus
+cd ~/projects/amana-mt/amana-mt-plus-plus
 PY=~/projects/amana-mt/amana-mt/.venv/bin/python
 $PY -I scripts/early_wmt.py ~/nobackup/archive/wmt_raw/wmt_early_x ~/nobackup/archive/amanamt_bench > /dev/null

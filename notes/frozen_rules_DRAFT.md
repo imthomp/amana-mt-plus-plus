@@ -87,7 +87,7 @@ Candidate minimums per protocol × year × pair cell. Coverage under each is gen
 - Input checksums: `results/data_sources_manifest.json`.
 
 ## 9. How to freeze (decision for Isaac)
-Update 2026-11-25: `~/projects/amana-mt/amana-mt-plusplus` is now a private git repo (`imthomp/amanamt-followup` on GitHub). Option 1 below therefore only needs the freeze commit, tagged e.g. `freeze-2026-12`, once the advisors agree. Original options:
+Update 2026-11-25: `~/projects/amana-mt/amana-mt-plus-plus` is now a private git repo (`imthomp/amana-mt-plus-plus` on GitHub). Option 1 below therefore only needs the freeze commit, tagged e.g. `freeze-2026-12`, once the advisors agree. Original options:
 1. **Recommended:** make it a private git repo (or move `proposal/`, `scripts/` and `notes/` into one), then commit this file plus the proposal as the "freeze" commit. Push it to a private GitHub repo so the timestamp is external.
 2. Add an OSF preregistration (embargoed) for an independent timestamp. This is public after the embargo, so it falls under the lab-workshop-before-public rule.
 3. Do both: git for working history, OSF for the external record.

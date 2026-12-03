@@ -4,9 +4,9 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=24G
 #SBATCH --time=01:30:00
-#SBATCH --output=/home/it238/projects/amana-mt/amana-mt-plusplus/results/logs/AM_pilots_%j.out
+#SBATCH --output=/home/it238/projects/amana-mt/amana-mt-plus-plus/results/logs/AM_pilots_%j.out
 set -euo pipefail
-cd /home/it238/projects/amana-mt/amana-mt-plusplus
+cd /home/it238/projects/amana-mt/amana-mt-plus-plus
 PY=/home/it238/projects/amana-mt/amana-mt/.venv/bin/python
 MT=/home/it238/nobackup/archive/mtme/mt-metrics-eval-v2
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1

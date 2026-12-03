@@ -18,7 +18,7 @@
 # <4 MB read); the file list is now built on the login node (`find <metrics_pkg_x> -type f`,
 # ~10 s) and passed in via METRIC_FILELIST.
 set -euo pipefail
-cd ~/projects/amana-mt/amana-mt-plusplus
+cd ~/projects/amana-mt/amana-mt-plus-plus
 PY=~/projects/amana-mt/amana-mt/.venv/bin/python
 export METRIC_FILELIST=~/nobackup/archive/amanamt_bench/metric_pkg_files.txt
 $PY -I scripts/metric_scores.py ~/nobackup/archive/wmt_raw/metrics_pkg_x ~/nobackup/archive/amanamt_bench

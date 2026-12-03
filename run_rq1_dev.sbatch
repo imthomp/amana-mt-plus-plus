@@ -8,6 +8,6 @@
 # node: 5 boots x 16 cells = 25 CPU-s incl. loading, i.e. ~2.5-3 s per replicate over all cells;
 # 1000 boots ~ 45-50 min (actual: 37:43, job 15885969); time = measured + 25%. Partition left unspecified (ORC rules).
 set -euo pipefail
-cd ~/projects/amana-mt/amana-mt-plusplus
+cd ~/projects/amana-mt/amana-mt-plus-plus
 PY=~/projects/amana-mt/amana-mt/.venv/bin/python
 $PY -I scripts/rq1_cells.py ~/nobackup/archive/wmt_raw ~/nobackup/archive/mtme/mt-metrics-eval-v2 1000

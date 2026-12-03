@@ -8,7 +8,7 @@
 # login node: 3 boots in 10.9 s incl. loading, ~2.6 s per replicate; 1000 ~ 44 min; +25%.
 # Partition left unspecified (ORC rules).
 set -euo pipefail
-cd ~/projects/amana-mt/amana-mt-plusplus
+cd ~/projects/amana-mt/amana-mt-plus-plus
 PY=~/projects/amana-mt/amana-mt/.venv/bin/python
 $PY -I scripts/pilot_crowd_ci.py ~/nobackup/archive/mtme/mt-metrics-eval-v2 1000
 $PY scripts/render_proposal_macros.py
