@@ -94,5 +94,320 @@
   "nseg": 150,
   "seed": 20261203,
   "model": "lucadiliello/BLEURT-20"
+ },
+ "COMET-20": {
+  "pass": true,
+  "checks": [
+   {
+    "year": "wmt22",
+    "lp": "en-de",
+    "mtme": "COMET-20-refA",
+    "n": 2250,
+    "n_null": 0,
+    "n_systems": 15,
+    "pearson": 0.99998,
+    "max_abs_diff": 0.01846,
+    "rank_identical": true,
+    "seconds": 55,
+    "pass": true
+   },
+   {
+    "year": "wmt22",
+    "lp": "zh-en",
+    "mtme": "COMET-20-refA",
+    "n": 2700,
+    "n_null": 0,
+    "n_systems": 18,
+    "pearson": 0.99999,
+    "max_abs_diff": 0.01817,
+    "rank_identical": true,
+    "seconds": 20,
+    "pass": true
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "Unbabel/wmt20-comet-da"
+ },
+ "COMET-20-QE": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt22",
+    "lp": "en-de",
+    "mtme": "COMET-QE-src",
+    "n": 2250,
+    "n_null": 0,
+    "n_systems": 15,
+    "pearson": 0.75002,
+    "max_abs_diff": 1.34641,
+    "rank_identical": false,
+    "seconds": 23,
+    "pass": false
+   },
+   {
+    "year": "wmt22",
+    "lp": "zh-en",
+    "mtme": "COMET-QE-src",
+    "n": 2700,
+    "n_null": 0,
+    "n_systems": 18,
+    "pearson": 0.70614,
+    "max_abs_diff": 1.81052,
+    "rank_identical": false,
+    "seconds": 14,
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "Unbabel/wmt20-comet-qe-da"
+ },
+ "UniTE": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt22",
+    "lp": "en-de",
+    "mtme": "UniTE-refA",
+    "n": 2250,
+    "n_null": 0,
+    "n_systems": 15,
+    "pearson": 0.80853,
+    "max_abs_diff": 1.40023,
+    "rank_identical": false,
+    "seconds": 36,
+    "pass": false
+   },
+   {
+    "year": "wmt22",
+    "lp": "zh-en",
+    "mtme": "UniTE-refA",
+    "n": 2700,
+    "n_null": 0,
+    "n_systems": 18,
+    "pearson": 0.83326,
+    "max_abs_diff": 2.41379,
+    "rank_identical": false,
+    "seconds": 36,
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "Unbabel/wmt22-unite-da"
+ },
+ "CometKiwi-22": {
+  "pass": true,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "mtme": "CometKiwi-src",
+    "n": 1950,
+    "n_null": 0,
+    "n_systems": 13,
+    "pearson": 1.0,
+    "max_abs_diff": 0.0021,
+    "rank_identical": true,
+    "seconds": 32,
+    "pass": true
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "mtme": "CometKiwi-src",
+    "n": 2400,
+    "n_null": 0,
+    "n_systems": 16,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00089,
+    "rank_identical": true,
+    "seconds": 10,
+    "pass": true
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "Unbabel/wmt22-cometkiwi-da"
+ },
+ "CometKiwi-23-XL": {
+  "pass": true,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "mtme": "CometKiwi-XL-src",
+    "n": 1950,
+    "n_null": 0,
+    "n_systems": 13,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00115,
+    "rank_identical": true,
+    "seconds": 212,
+    "pass": true
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "mtme": "CometKiwi-XL-src",
+    "n": 2400,
+    "n_null": 0,
+    "n_systems": 16,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00101,
+    "rank_identical": true,
+    "seconds": 76,
+    "pass": true
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "Unbabel/wmt23-cometkiwi-da-xl"
+ },
+ "CometKiwi-23-XXL": {
+  "pass": true,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "mtme": "CometKiwi-XXL-src",
+    "n": 1950,
+    "n_null": 0,
+    "n_systems": 13,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00089,
+    "rank_identical": true,
+    "seconds": 707,
+    "pass": true
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "mtme": "CometKiwi-XXL-src",
+    "n": 2400,
+    "n_null": 0,
+    "n_systems": 16,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00189,
+    "rank_identical": true,
+    "seconds": 242,
+    "pass": true
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "Unbabel/wmt23-cometkiwi-da-xxl"
+ },
+ "xCOMET-XL": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "mtme": "XCOMET-XL-refA",
+    "n": 1950,
+    "n_null": 0,
+    "n_systems": 13,
+    "pearson": 0.93214,
+    "max_abs_diff": 0.55171,
+    "rank_identical": false,
+    "seconds": 509,
+    "pass": false
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "mtme": "XCOMET-XL-refA",
+    "n": 2400,
+    "n_null": 0,
+    "n_systems": 16,
+    "pearson": 0.93609,
+    "max_abs_diff": 0.52969,
+    "rank_identical": false,
+    "seconds": 246,
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "Unbabel/XCOMET-XL"
+ },
+ "xCOMET-XXL": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "mtme": "XCOMET-XXL-refA",
+    "n": 1950,
+    "n_null": 0,
+    "n_systems": 13,
+    "pearson": 0.91968,
+    "max_abs_diff": 0.6817,
+    "rank_identical": false,
+    "seconds": 1749,
+    "pass": false
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "mtme": "XCOMET-XXL-refA",
+    "n": 2400,
+    "n_null": 0,
+    "n_systems": 16,
+    "pearson": 0.91038,
+    "max_abs_diff": 0.83028,
+    "rank_identical": false,
+    "seconds": 797,
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "Unbabel/XCOMET-XXL"
+ },
+ "xCOMET-XL-QE": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "mtme": "XCOMET-QE-src",
+    "n": 3900,
+    "n_null": 0,
+    "n_systems": 26,
+    "pearson": 0.9591,
+    "max_abs_diff": 0.49543,
+    "rank_identical": false,
+    "seconds": 237,
+    "pass": false
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "mtme": "XCOMET-QE-src",
+    "n": 3450,
+    "n_null": 0,
+    "n_systems": 23,
+    "pearson": 0.93707,
+    "max_abs_diff": 0.52087,
+    "rank_identical": false,
+    "seconds": 150,
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "Unbabel/XCOMET-XL"
  }
 }
