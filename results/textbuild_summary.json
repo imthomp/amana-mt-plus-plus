@@ -17,7 +17,7 @@
  },
  "2014": {
   "judged_items": 114113,
-  "mapped": 45704
+  "mapped": 114113
  },
  "2015": {
   "judged_items": 98383,
@@ -35,10 +35,10 @@
   "judged_items": 228409,
   "mapped": 228409
  },
- "n_texts": 1022333,
- "n_judged_rows": 1143735,
- "n_unmapped_rows": 92,
- "n_verify": 908,
+ "n_texts": 1085097,
+ "n_judged_rows": 1212144,
+ "n_unmapped_rows": 30,
+ "n_verify": 970,
  "n_verify_offset0_not_best": 0,
- "texts_sha256": "43fa87a908ddca50ea12af3624ae672520feaf3bf560f2a09a838b6d614b0f5a"
+ "texts_sha256": "4e65f8d216204721ed9523414576a9624f60f465ed8dc4909f6a37270b18d7a2"
 }
