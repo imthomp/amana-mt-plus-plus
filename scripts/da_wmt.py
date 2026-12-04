@@ -94,7 +94,7 @@ for (year, parent, kind, sl, tl), p in sorted(files.items()):
     fh = opener(p); head = fh.readline(); fh.seek(0)
     # most files are tab-separated; the WMT19 MTurk document-level files are space-separated
     reader = csv.DictReader(fh, delimiter="\t") if "\t" in head else \
-        (dict(zip(head.split(), line.split(), strict=False)) for line in list(fh)[1:] if line.strip())  # TODO(audit): verify field counts, then strict=True
+        (dict(zip(head.split(), line.split(), strict=True)) for line in list(fh)[1:] if line.strip())  # field counts audited 2026-12-04: 0 mismatches
     for r in reader:
         rows.append(dict(year=year, campaign=camp, level=level, lp=f"{sl}-{tl}", protocol=proto,
                          pool=pool or ("researcher" if r["HITId"] == "NA" else "crowd-mturk"),
