@@ -31,4 +31,4 @@ Isaac M. Thompson's MS thesis (advisor Eric K. Ringger): can cheap human labels 
 - WMT24–26 human labels stay unopened until the freeze tag.
 - Annotator IDs only as salted hashes; never print or copy raw WorkerIds.
 - No `/tmp`; scratch under `~/nobackup/archive/amanamt_bench/scratch_*`, deleted when done.
-- Slurm: follow `/apps/instructions_for_ai_agents/BYU_ORC_AGENTS.md`; GPU jobs need `--partition=dw,dwmatrix --qos=matrix --gres=gpu:a100:1 --exclude=dw-2-4`; CPU jobs hold no GPU; time limits = measured + ≤ 25%.
+- Slurm: follow `/apps/instructions_for_ai_agents/BYU_ORC_AGENTS.md`. GPU jobs default to `--partition=dw,dwmatrix --qos=matrix --gres=gpu:a100:1 --exclude=dw-2-4`. Before submitting, compare start times with `sbatch --test-only` against `--partition=cs2 --qos=cs --gres=gpu:h100:1` (command-line options override the script) and use whichever starts first. H100/H200 work; B200 does not (torch 2.6+cu124). `m13h`/`eng` H200 need qos `normal` and were days out on 2026-12-04. CPU jobs hold no GPU. Time limits = measured + ≤ 25%.
