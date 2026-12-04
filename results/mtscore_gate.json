@@ -82,7 +82,8 @@
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
-  "model": "google/metricx-24-hybrid-large-v2p6-bfloat16"
+  "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
+  "pass_via": ""
  },
  "BLEURT-20": {
   "pass": true,
@@ -155,7 +156,7 @@
   "model": "Unbabel/wmt20-comet-da"
  },
  "COMET-20-QE": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt20",
@@ -189,7 +190,8 @@
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
-  "model": "Unbabel/wmt20-comet-qe-da"
+  "model": "Unbabel/wmt20-comet-qe-da",
+  "pass_via": "OFFICIAL:COMET-20-QE"
  },
  "UniTE": {
   "pass": false,
@@ -226,7 +228,8 @@
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
-  "model": "Unbabel/wmt22-unite-da"
+  "model": "Unbabel/wmt22-unite-da",
+  "pass_via": ""
  },
  "CometKiwi-22": {
   "pass": true,
@@ -455,7 +458,8 @@
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
-  "model": "google/metricx-23-xl-v2p0"
+  "model": "google/metricx-23-xl-v2p0",
+  "pass_via": ""
  },
  "MetricX-24-XXL": {
   "pass": false,
@@ -492,7 +496,8 @@
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
-  "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16"
+  "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16",
+  "pass_via": ""
  },
  "MetricX-24-XXL-QE": {
   "pass": false,
@@ -529,7 +534,8 @@
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
-  "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16"
+  "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16",
+  "pass_via": ""
  },
  "MetricX-23-QE-XL": {
   "pass": false,
@@ -566,7 +572,8 @@
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
-  "model": "google/metricx-23-qe-xl-v2p0"
+  "model": "google/metricx-23-qe-xl-v2p0",
+  "pass_via": ""
  },
  "MetricX-24-L-QE": {
   "pass": false,
@@ -603,7 +610,8 @@
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
-  "model": "google/metricx-24-hybrid-large-v2p6-bfloat16"
+  "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
+  "pass_via": ""
  },
  "MetricX-24-XL": {
   "pass": false,
@@ -640,7 +648,8 @@
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
-  "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16"
+  "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16",
+  "pass_via": ""
  },
  "MetricX-24-XL-QE": {
   "pass": false,
@@ -677,7 +686,8 @@
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
-  "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16"
+  "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16",
+  "pass_via": ""
  },
  "BLEU": {
   "pass": true,
@@ -765,5 +775,221 @@
   "nseg": 150,
   "seed": 20261203,
   "model": "Unbabel/XCOMET-XXL"
+ },
+ "OFFICIAL:MetricX-24-L": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it23",
+    "pass": false
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it23",
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+ },
+ "OFFICIAL:MetricX-24-XXL": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/",
+    "pass": false
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/",
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16",
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+ },
+ "OFFICIAL:MetricX-24-XXL-QE": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/",
+    "pass": false
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/",
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16",
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+ },
+ "OFFICIAL:MetricX-24-L-QE": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it23",
+    "pass": false
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it23",
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+ },
+ "OFFICIAL:MetricX-24-XL": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/n",
+    "pass": false
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/n",
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16",
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+ },
+ "OFFICIAL:MetricX-24-XL-QE": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/n",
+    "pass": false
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/n",
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16",
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+ },
+ "OFFICIAL:MetricX-23-XL": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/home/it238/nobackup/archive/",
+    "pass": false
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/home/it238/nobackup/archive/",
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "model": "google/metricx-23-xl-v2p0",
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+ },
+ "OFFICIAL:MetricX-23-QE-XL": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-qe-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/home/it238/nobackup/archi",
+    "pass": false
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-qe-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/home/it238/nobackup/archi",
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "model": "google/metricx-23-qe-xl-v2p0",
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+ },
+ "OFFICIAL:UniTE": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt22",
+    "lp": "en-de",
+    "n": 2250,
+    "n_systems": 15,
+    "pearson": 0.99999,
+    "max_abs_diff": 0.00169,
+    "rank_identical": false,
+    "pass": false
+   },
+   {
+    "year": "wmt22",
+    "lp": "zh-en",
+    "n": 2700,
+    "n_systems": 18,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00142,
+    "rank_identical": true,
+    "pass": true
+   }
+  ],
+  "r_min": 0.99,
+  "model": "Unbabel/wmt22-unite-da",
+  "tool": "unbabel-comet comet-score (same library as our backend: input handling only)"
+ },
+ "OFFICIAL:COMET-20-QE": {
+  "pass": true,
+  "checks": [
+   {
+    "year": "wmt20",
+    "lp": "en-de",
+    "n": 2100,
+    "n_systems": 14,
+    "pearson": 0.99999,
+    "max_abs_diff": 0.03307,
+    "rank_identical": true,
+    "pass": true
+   },
+   {
+    "year": "wmt20",
+    "lp": "zh-en",
+    "n": 2400,
+    "n_systems": 16,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00852,
+    "rank_identical": true,
+    "pass": true
+   }
+  ],
+  "r_min": 0.99,
+  "model": "Unbabel/wmt20-comet-qe-da",
+  "tool": "unbabel-comet comet-score (same library as our backend: input handling only)"
  }
 }
