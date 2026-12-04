@@ -97,7 +97,26 @@ def src_ref(year, ts, lp):
     for k, ps in cands.items():
         hit = [p for p in ps if p.exists()]
         out[k] = read_text(hit[0]) if hit else None
-    return out["src"], out["ref"]
+        out[k + "_path"] = hit[0] if hit else None
+    return out["src"], out["ref"], out["src_path"]
+
+
+DOC = re.compile(r'<doc[^>]*docid="([^"]*)"[^>]*>(.*?)</doc>', re.S | re.I)
+SEGID = re.compile(r'<seg[^>]*id="?([^" >]+)"?[^>]*>', re.I)
+
+
+def doc_lines(p):
+    """{(docid, segid): 1-based global line} from an SGML/XML source, or {} for plain text.
+    Needed where submitted metric scores number segments within each document (WMT10)."""
+    if p is None or p.suffix not in (".sgm", ".xml"):
+        return {}
+    raw = p.read_bytes().decode("utf-8", errors="replace")
+    res, ln = {}, 0
+    for doc, body in DOC.findall(raw):
+        for sid in SEGID.findall(body):
+            ln += 1
+            res[(doc, sid)] = ln
+    return res
 
 
 def judged_keys(year):
@@ -135,13 +154,14 @@ for year in YEARS:
                     and r["seg"].isdigit() and not EXCLUDE.match(r["metric"]):
                 k = (r["lp"], r["testset"])
                 if vname.setdefault(k, r["metric"]) == r["metric"]:
-                    vm[(r["lp"], r["testset"], r["system"])][int(r["seg"])] = float(r["score"])
+                    vm[(r["lp"], r["testset"], r["system"])][(r.get("doc") or "", r["seg"])] = float(r["score"])
     n_ok = n_items = 0
     for (ts, lp), sysfiles in sorted(outs.items()):
         need = {k: v for k, v in jk.items() if k[0] == ts and k[1] == lp}
         if not need:
             continue
-        src, ref = src_ref(year, ts, lp)
+        src, ref, src_path = src_ref(year, ts, lp)
+        dl = doc_lines(src_path)
         mapn = name_mapper(set(sysfiles))
         tgt = lp.split("-")[1]
         for (_, _, sysj), items in need.items():
@@ -169,6 +189,16 @@ for year in YEARS:
             vmn = name_mapper({s for (l, t, s) in vm if l == lp and t in (ts, "testset")})
             vs = vmn(sysj)
             sub = vm.get((lp, ts, vs)) or vm.get((lp, "testset", vs)) if vs else None
+            if sub:   # (doc, seg) -> global 1-based line; doc-relative numbering where docs are given
+                segs_int = [int(sg) for _, sg in sub]
+                if len(set(segs_int)) == len(sub):          # globally numbered: seg is the line
+                    sub = dict(zip(segs_int, sub.values()))
+                else:                                       # numbered within documents (WMT10)
+                    glob_ = {dl[k]: v for k, v in sub.items() if k in dl}
+                    if len(glob_) < len(sub):
+                        raise SystemExit(f"{year} {ts} {lp} {sysj}: {len(sub) - len(glob_)} doc-relative "
+                                         "metric segments not found in the source documents")
+                    sub = glob_
             if sub and ref:
                 segs = sorted(sub)[:300]
                 row = dict(year=year, testset=ts, lp=lp, system=sysj, alias=osys if not mapn(sysj) else "", metric=vname.get((lp, ts)) or vname.get((lp, "testset")))

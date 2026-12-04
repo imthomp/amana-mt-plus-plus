@@ -51,8 +51,32 @@
   "pass": false,
   "checks": [
    {
-    "error": "ImportError: cannot import name 'runtime_version' from 'google.protobuf' (/home/it238/tools/mtscore/.venv/lib/python3.11/site-packages/google/protobuf/__init__.py)",
-    "pass": false
+    "year": "wmt24",
+    "lp": "en-de",
+    "mtme": "MetricX-24-Hybrid-refA",
+    "n": 3900,
+    "n_null": 0,
+    "n_systems": 26,
+    "pearson": 0.92109,
+    "max_abs_diff": 23.19705,
+    "rank_identical": false,
+    "seconds": 22,
+    "pass": false,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "mtme": "MetricX-24-Hybrid-refA",
+    "n": 3450,
+    "n_null": 0,
+    "n_systems": 23,
+    "pearson": 0.9326,
+    "max_abs_diff": 15.22162,
+    "rank_identical": false,
+    "seconds": 16,
+    "pass": false,
+    "batch_size": 16
    }
   ],
   "r_min": 0.99,
@@ -134,30 +158,32 @@
   "pass": false,
   "checks": [
    {
-    "year": "wmt22",
+    "year": "wmt20",
     "lp": "en-de",
     "mtme": "COMET-QE-src",
-    "n": 2250,
+    "n": 2100,
     "n_null": 0,
-    "n_systems": 15,
-    "pearson": 0.75002,
-    "max_abs_diff": 1.34641,
+    "n_systems": 14,
+    "pearson": 0.76388,
+    "max_abs_diff": 1.259,
     "rank_identical": false,
-    "seconds": 23,
-    "pass": false
+    "seconds": 26,
+    "pass": false,
+    "batch_size": 64
    },
    {
-    "year": "wmt22",
+    "year": "wmt20",
     "lp": "zh-en",
     "mtme": "COMET-QE-src",
-    "n": 2700,
+    "n": 2400,
     "n_null": 0,
-    "n_systems": 18,
-    "pearson": 0.70614,
-    "max_abs_diff": 1.81052,
+    "n_systems": 16,
+    "pearson": 0.84342,
+    "max_abs_diff": 1.18654,
     "rank_identical": false,
-    "seconds": 14,
-    "pass": false
+    "seconds": 12,
+    "pass": false,
+    "batch_size": 64
    }
   ],
   "r_min": 0.99,
@@ -178,8 +204,9 @@
     "pearson": 0.80853,
     "max_abs_diff": 1.40023,
     "rank_identical": false,
-    "seconds": 36,
-    "pass": false
+    "seconds": 35,
+    "pass": false,
+    "batch_size": 16
    },
    {
     "year": "wmt22",
@@ -192,7 +219,8 @@
     "max_abs_diff": 2.41379,
     "rank_identical": false,
     "seconds": 36,
-    "pass": false
+    "pass": false,
+    "batch_size": 16
    }
   ],
   "r_min": 0.99,
@@ -309,30 +337,32 @@
   "pass": false,
   "checks": [
    {
-    "year": "wmt23",
+    "year": "wmt24",
     "lp": "en-de",
-    "mtme": "XCOMET-XL-refA",
-    "n": 1950,
+    "mtme": "XCOMET-refA",
+    "n": 3900,
     "n_null": 0,
-    "n_systems": 13,
-    "pearson": 0.93214,
-    "max_abs_diff": 0.55171,
+    "n_systems": 26,
+    "pearson": 0.96919,
+    "max_abs_diff": 0.40513,
     "rank_identical": false,
-    "seconds": 509,
-    "pass": false
+    "seconds": 675,
+    "pass": false,
+    "batch_size": 64
    },
    {
-    "year": "wmt23",
-    "lp": "zh-en",
-    "mtme": "XCOMET-XL-refA",
-    "n": 2400,
+    "year": "wmt24",
+    "lp": "en-es",
+    "mtme": "XCOMET-refA",
+    "n": 3450,
     "n_null": 0,
-    "n_systems": 16,
-    "pearson": 0.93609,
-    "max_abs_diff": 0.52969,
+    "n_systems": 23,
+    "pearson": 0.94639,
+    "max_abs_diff": 0.49972,
     "rank_identical": false,
-    "seconds": 246,
-    "pass": false
+    "seconds": 500,
+    "pass": false,
+    "batch_size": 64
    }
   ],
   "r_min": 0.99,
@@ -344,29 +374,7 @@
   "pass": false,
   "checks": [
    {
-    "year": "wmt23",
-    "lp": "en-de",
-    "mtme": "XCOMET-XXL-refA",
-    "n": 1950,
-    "n_null": 0,
-    "n_systems": 13,
-    "pearson": 0.91968,
-    "max_abs_diff": 0.6817,
-    "rank_identical": false,
-    "seconds": 1749,
-    "pass": false
-   },
-   {
-    "year": "wmt23",
-    "lp": "zh-en",
-    "mtme": "XCOMET-XXL-refA",
-    "n": 2400,
-    "n_null": 0,
-    "n_systems": 16,
-    "pearson": 0.91038,
-    "max_abs_diff": 0.83028,
-    "rank_identical": false,
-    "seconds": 797,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 362.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 260.88 MiB is free. Including non-PyTorch memory, this process has 78.99 GiB memory in use. Of the allocated memory 73.52 GiB is allocated by PyTorch, and 4.98 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF",
     "pass": false
    }
   ],
@@ -386,10 +394,11 @@
     "n_null": 0,
     "n_systems": 26,
     "pearson": 0.9591,
-    "max_abs_diff": 0.49543,
+    "max_abs_diff": 0.49542,
     "rank_identical": false,
-    "seconds": 237,
-    "pass": false
+    "seconds": 185,
+    "pass": false,
+    "batch_size": 64
    },
    {
     "year": "wmt24",
@@ -401,13 +410,360 @@
     "pearson": 0.93707,
     "max_abs_diff": 0.52087,
     "rank_identical": false,
-    "seconds": 150,
-    "pass": false
+    "seconds": 158,
+    "pass": false,
+    "batch_size": 64
    }
   ],
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
   "model": "Unbabel/XCOMET-XL"
+ },
+ "MetricX-23-XL": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "mtme": "MetricX-23-refA",
+    "n": 1950,
+    "n_null": 0,
+    "n_systems": 13,
+    "pearson": 0.77425,
+    "max_abs_diff": 14.5246,
+    "rank_identical": false,
+    "seconds": 196,
+    "pass": false,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "mtme": "MetricX-23-refA",
+    "n": 2400,
+    "n_null": 0,
+    "n_systems": 16,
+    "pearson": 0.91162,
+    "max_abs_diff": 11.78403,
+    "rank_identical": false,
+    "seconds": 43,
+    "pass": false,
+    "batch_size": 16
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "google/metricx-23-xl-v2p0"
+ },
+ "MetricX-24-XXL": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "mtme": "MetricX-24-Hybrid-refA",
+    "n": 3900,
+    "n_null": 0,
+    "n_systems": 26,
+    "pearson": 0.97178,
+    "max_abs_diff": 17.69705,
+    "rank_identical": false,
+    "seconds": 236,
+    "pass": false,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "mtme": "MetricX-24-Hybrid-refA",
+    "n": 3450,
+    "n_null": 0,
+    "n_systems": 23,
+    "pearson": 0.97864,
+    "max_abs_diff": 12.56292,
+    "rank_identical": false,
+    "seconds": 56,
+    "pass": false,
+    "batch_size": 16
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16"
+ },
+ "MetricX-24-XXL-QE": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "mtme": "MetricX-24-Hybrid-QE-src",
+    "n": 3900,
+    "n_null": 0,
+    "n_systems": 26,
+    "pearson": 0.97238,
+    "max_abs_diff": 14.55222,
+    "rank_identical": false,
+    "seconds": 43,
+    "pass": false,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "mtme": "MetricX-24-Hybrid-QE-src",
+    "n": 3450,
+    "n_null": 0,
+    "n_systems": 23,
+    "pearson": 0.97205,
+    "max_abs_diff": 12.34987,
+    "rank_identical": false,
+    "seconds": 36,
+    "pass": false,
+    "batch_size": 16
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16"
+ },
+ "MetricX-23-QE-XL": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "mtme": "MetricX-23-QE-src",
+    "n": 1950,
+    "n_null": 0,
+    "n_systems": 13,
+    "pearson": 0.69567,
+    "max_abs_diff": 24.39711,
+    "rank_identical": false,
+    "seconds": 152,
+    "pass": false,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "mtme": "MetricX-23-QE-src",
+    "n": 2400,
+    "n_null": 0,
+    "n_systems": 16,
+    "pearson": 0.90075,
+    "max_abs_diff": 18.32164,
+    "rank_identical": false,
+    "seconds": 38,
+    "pass": false,
+    "batch_size": 16
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "google/metricx-23-qe-xl-v2p0"
+ },
+ "MetricX-24-L-QE": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "mtme": "MetricX-24-Hybrid-QE-src",
+    "n": 3900,
+    "n_null": 0,
+    "n_systems": 26,
+    "pearson": 0.90305,
+    "max_abs_diff": 23.61472,
+    "rank_identical": false,
+    "seconds": 16,
+    "pass": false,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "mtme": "MetricX-24-Hybrid-QE-src",
+    "n": 3450,
+    "n_null": 0,
+    "n_systems": 23,
+    "pearson": 0.90465,
+    "max_abs_diff": 15.89202,
+    "rank_identical": false,
+    "seconds": 14,
+    "pass": false,
+    "batch_size": 16
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "google/metricx-24-hybrid-large-v2p6-bfloat16"
+ },
+ "MetricX-24-XL": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "mtme": "MetricX-24-Hybrid-refA",
+    "n": 3900,
+    "n_null": 0,
+    "n_systems": 26,
+    "pearson": 0.93679,
+    "max_abs_diff": 17.69705,
+    "rank_identical": false,
+    "seconds": 67,
+    "pass": false,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "mtme": "MetricX-24-Hybrid-refA",
+    "n": 3450,
+    "n_null": 0,
+    "n_systems": 23,
+    "pearson": 0.93286,
+    "max_abs_diff": 15.75042,
+    "rank_identical": false,
+    "seconds": 24,
+    "pass": false,
+    "batch_size": 16
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16"
+ },
+ "MetricX-24-XL-QE": {
+  "pass": false,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "mtme": "MetricX-24-Hybrid-QE-src",
+    "n": 3900,
+    "n_null": 0,
+    "n_systems": 26,
+    "pearson": 0.93097,
+    "max_abs_diff": 17.38033,
+    "rank_identical": false,
+    "seconds": 20,
+    "pass": false,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "mtme": "MetricX-24-Hybrid-QE-src",
+    "n": 3450,
+    "n_null": 0,
+    "n_systems": 23,
+    "pearson": 0.90682,
+    "max_abs_diff": 14.94378,
+    "rank_identical": false,
+    "seconds": 18,
+    "pass": false,
+    "batch_size": 16
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16"
+ },
+ "BLEU": {
+  "pass": true,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "mtme": "BLEU-refA",
+    "n": 1950,
+    "n_null": 0,
+    "n_systems": 13,
+    "pearson": 1.0,
+    "max_abs_diff": 0.0,
+    "rank_identical": true,
+    "seconds": 1,
+    "pass": true,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "mtme": "BLEU-refA",
+    "n": 2400,
+    "n_null": 0,
+    "n_systems": 16,
+    "pearson": 1.0,
+    "max_abs_diff": 0.0,
+    "rank_identical": true,
+    "seconds": 0,
+    "pass": true,
+    "batch_size": 16
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": null
+ },
+ "chrF": {
+  "pass": true,
+  "checks": [
+   {
+    "year": "wmt23",
+    "lp": "en-de",
+    "mtme": "chrF-refA",
+    "n": 1950,
+    "n_null": 0,
+    "n_systems": 13,
+    "pearson": 1.0,
+    "max_abs_diff": 0.0,
+    "rank_identical": true,
+    "seconds": 2,
+    "pass": true,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt23",
+    "lp": "zh-en",
+    "mtme": "chrF-refA",
+    "n": 2400,
+    "n_null": 0,
+    "n_systems": 16,
+    "pearson": 1.0,
+    "max_abs_diff": 0.0,
+    "rank_identical": true,
+    "seconds": 1,
+    "pass": true,
+    "batch_size": 16
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": null
+ },
+ "xCOMET-XXL-QE": {
+  "pass": false,
+  "checks": [
+   {
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 480.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 246.88 MiB is free. Including non-PyTorch memory, this process has 79.00 GiB memory in use. Of the allocated memory 74.15 GiB is allocated by PyTorch, and 4.36 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF",
+    "pass": false
+   }
+  ],
+  "r_min": 0.99,
+  "nseg": 150,
+  "seed": 20261203,
+  "model": "Unbabel/XCOMET-XXL"
  }
 }

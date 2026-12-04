@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=AM_textbuild
-#SBATCH --time=00:16:00
+#SBATCH --time=00:19:00
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=6G

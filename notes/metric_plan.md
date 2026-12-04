@@ -19,6 +19,7 @@ WMT08–16 metrics-task results (`metric_scores.py`), WMT17–18 metrics package
 | xCOMET | XL, XXL × (ref, QE) | 4 |
 | MetricX | MetricX-23 XL (ref, QE); MetricX-24 hybrid Large, XL, XXL × (ref, QE) | 8 |
 | LLM judges (WMT26 two-stage GEMBA-ESA, verbatim) | Gemma 4 31B IT, Gemma 4 12B IT, Qwen3.6-35B-A3B × (ref, QE) | 6 |
+Extension (Isaac 2026-12-03: "keep the frontier model as an extension"): a frontier LLM judge on a subsample, same WMT26 GEMBA-ESA protocol; not part of the 31 and not in Layer B rankings; reuse WMT26's Gemini/GPT predictions where they exist; cost from the proposal's Claude estimate.
 Optional: WMT23-era sentinel metrics (Perrella et al.) if a checkpoint is found.
 Scored units: judged outputs WMT06–19 (≤ ~1.72M keys before text dedup), all mtme outputs WMT20–25, WMT26 outputs. No WMT24–26 human labels are read by scoring jobs (audited).
 

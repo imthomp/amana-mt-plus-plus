@@ -35,10 +35,13 @@
   "judged_items": 228409,
   "mapped": 228409
  },
- "n_texts": 1085097,
+ "n_texts_missing_src": 0,
+ "n_texts_missing_ref": 0,
+ "n_texts_missing_hyp": 5,
+ "n_texts": 1085101,
  "n_judged_rows": 1212144,
  "n_unmapped_rows": 30,
- "n_verify": 970,
- "n_verify_offset0_not_best": 0,
- "texts_sha256": "4e65f8d216204721ed9523414576a9624f60f465ed8dc4909f6a37270b18d7a2"
+ "n_verify": 1115,
+ "n_verify_offset0_not_best": 117,
+ "texts_sha256": "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
 }

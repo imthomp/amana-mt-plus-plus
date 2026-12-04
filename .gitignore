@@ -13,3 +13,7 @@ proposal/*.out
 proposal/*.blg
 proposal/*.synctex.gz
 __pycache__/
+# Pre-git backups kept locally (moved out of the tree 2026-12-03), test caches
+archive/
+.pytest_cache/
+.pytest_tmp/

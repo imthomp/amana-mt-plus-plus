@@ -5,7 +5,7 @@
 #SBATCH --mem=10G
 #SBATCH --output=results/logs/%x_%A_%a.out
 # Layer B full scoring with mtscore (only metrics that passed the reproduction gate, analysis rules §6a).
-# Usage: sbatch --time=H:MM:SS --array=0-(N-1) --job-name=AM_score_<metric> run_score.sbatch <metric> <N shards> <batch> <stage>
+# Usage: sbatch --time=H:MM:SS --array=0-(N-1) --job-name=AM_score_<metric> slurm/run_score.sbatch <metric> <N shards> <batch> <stage>
 # Time limit per metric is set on the command line from gate throughput (see results/score_sizing.csv), +25%.
 # CPU only (lexical metrics): no partition, no gres.
 # Parts are written per 20k-item chunk, so a requeued or timed-out shard resumes.
