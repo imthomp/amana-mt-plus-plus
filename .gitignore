@@ -17,3 +17,6 @@ __pycache__/
 archive/
 .pytest_cache/
 .pytest_tmp/
+# Core dumps (contain process memory and environment; never commit)
+core.*
+.venv/
