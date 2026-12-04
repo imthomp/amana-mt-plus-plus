@@ -1001,7 +1001,7 @@
   "model": null
  },
  "xCOMET-XXL-QE": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
@@ -1050,7 +1050,7 @@
   "nseg": 150,
   "seed": 20261203,
   "model": "Unbabel/XCOMET-XXL",
-  "pass_via": "ENSEMBLE:xCOMET-QE"
+  "pass_via": "OFFICIAL:xCOMET-XXL-QE"
  },
  "OFFICIAL:MetricX-24-L": {
   "pass": false,
@@ -1506,6 +1506,48 @@
     "tie_tol": [
      9.547e-05,
      9.547e-05
+    ],
+    "pass": true
+   }
+  ],
+  "r_min": 0.99,
+  "model": "Unbabel/XCOMET-XXL",
+  "tool": "unbabel-comet comet-score (same library as our backend: input handling only)"
+ },
+ "OFFICIAL:xCOMET-XXL-QE": {
+  "pass": true,
+  "checks": [
+   {
+    "year": "wmt24",
+    "lp": "en-de",
+    "n": 3900,
+    "n_systems": 26,
+    "pearson": 0.99998,
+    "max_abs_diff": 0.04483,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 1,
+    "tie_tol": [
+     9.786e-05,
+     9.783e-05
+    ],
+    "pass": true
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "n": 3450,
+    "n_systems": 23,
+    "pearson": 0.99999,
+    "max_abs_diff": 0.04272,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 0,
+    "tie_tol": [
+     9.419e-05,
+     9.43e-05
     ],
     "pass": true
    }
