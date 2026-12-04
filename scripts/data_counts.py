@@ -4,10 +4,15 @@ Sources: HF RicardoRei/wmt-da-human-evaluation (DA, WMT17-22); mt-metrics-eval v
 DA+SQM, ESA; source-based DA WMT22); WMT26 humeval annotations.json (cESA).
 Usage: python data_counts.py <mt-metrics-eval-v2 root> <annotations.json>
 """
-import json, sys, glob, collections
+import collections
+import glob
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
-sys.path.insert(0, str(Path(__file__).parent)); from _mtme import read_seg
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src")); from amanamt.mtme import read_seg
 
 ROOT = Path(__file__).resolve().parents[1]; MT = Path(sys.argv[1]); CESA = Path(sys.argv[2])
 st = {}
@@ -16,6 +21,7 @@ words = {17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twe
 
 # DA (HF release)
 from datasets import Dataset, concatenate_datasets
+
 shards = sorted(glob.glob(str(Path.home() / ".cache/huggingface/datasets/RicardoRei___wmt-da-human-evaluation/default/0.0.0/*/*.arrow")))
 df = concatenate_datasets([Dataset.from_file(s) for s in shards]).to_pandas()
 df = df[df["score"].notna()]
@@ -50,7 +56,7 @@ for pair, recs in d.items():
         ii = str(r.get("item_i", ""))
         if ii.startswith(("welcome", "rand")) or any("tutorial" in it.get("item_id", "tutorial") for it in r.get("item", [])):
             excluded += 1; continue
-        for it, ann in zip(r.get("item", []), r.get("annotation", [])):
+        for it, ann in zip(r.get("item", []), r.get("annotation", []), strict=False):  # TODO(audit): verify equal lengths, then strict=True
             for model, a in ann.items():
                 if a.get("score") is None: continue
                 n_scored += 1; n_spans += len(a.get("error_spans") or []); users.add(r["user_id"]); pairs.add(pair)

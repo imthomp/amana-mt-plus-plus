@@ -6,7 +6,9 @@ WMT19 item/system conventions, verified against mt-metrics-eval by reconcile_wmt
   - Turkle system names carry a ".<lp>" suffix
   - official segment score = mean over SYSTEM + REPEAT rows of the (system, line)
 """
-import collections, csv, gzip
+import collections
+import csv
+import gzip
 from pathlib import Path
 
 SEG_TYPES = {"SYSTEM", "REPEAT"}

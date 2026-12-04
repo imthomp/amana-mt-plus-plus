@@ -6,10 +6,14 @@ WMT06-16 judgments are covered by early_wmt.py (results/early_coverage.csv).
 
 Usage: python cell_coverage.py <mt-metrics-eval-v2 root>
 """
-import csv, json, sys
+import csv
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
-sys.path.insert(0, str(Path(__file__).parent)); from _mtme import read_seg, metric_files
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src")); from amanamt.mtme import read_seg, metric_files
 
 ROOT = Path(__file__).resolve().parents[1]; MT = Path(sys.argv[1])
 TESTSETS = ["wmt19", "wmt20", "wmt21.news", "wmt21.flores", "wmt21.tedtalks", "wmt22", "wmt23",

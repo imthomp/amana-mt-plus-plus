@@ -10,11 +10,15 @@ Writes results/pilot_crowd_ci.csv and merges PilotXr{Crowd,Src}FullTau{Lo,Hi}[Jo
 results/proposal_stats.json (existing keys untouched).
 Usage: python pilot_crowd_ci.py <mt-metrics-eval-v2 root> [n_boot]
 """
-import csv, json, sys
+import csv
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
-from scipy.stats import spearmanr, kendalltau
-sys.path.insert(0, str(Path(__file__).parent)); from _mtme import read_seg, metric_files
+from scipy.stats import kendalltau, spearmanr
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src")); from amanamt.mtme import read_seg, metric_files
 
 ROOT = Path(__file__).resolve().parents[1]; MT = Path(sys.argv[1]) / "wmt22"; LP = "zh-en"
 B = int(sys.argv[2]) if len(sys.argv) > 2 else 1000

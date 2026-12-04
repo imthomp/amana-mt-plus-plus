@@ -8,8 +8,10 @@ into results/proposal_stats.json (read-merge-write).  Selection rule, fixed here
 Percentiles are computed within zh-en over all outputs that have that score.
 Usage: python worked_example.py <mt-metrics-eval-v2 root>
 """
-import json, sys
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]

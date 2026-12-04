@@ -8,7 +8,7 @@ Checks
        constituent-accept: 1..3; edit-accept: 0/1/blank)
     E2 no system flagged non-reference has a reference-like name; every "_ref"-like one is flagged
     E3 every judged RR system in a metric year joins to the metric scores of its test set via
-       _early.name_mapper, except the declared KNOWN_HOLES (one system each; see join_check_early)
+       amanamt.early.name_mapper, except the declared KNOWN_HOLES (one system each; see join_check_early)
     E4 pools come from the documented set
     E5 PRIVACY: every annotator is a 12-hex hash (WMT10 releases real MTurk worker IDs)
   da_judgments.csv.gz
@@ -22,10 +22,16 @@ Checks
 Writes results/audit_bench.json.
 Usage: python -I audit_bench.py <amanamt_bench dir>
 """
-import collections, csv, gzip, json, re, sys
+import collections
+import csv
+import gzip
+import json
+import re
+import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
-from _early import testset, name_mapper, LOWER_BETTER, is_ref
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from amanamt.early import LOWER_BETTER, is_ref, name_mapper, testset
 
 ROOT = Path(__file__).resolve().parents[1]
 B = Path(sys.argv[1])

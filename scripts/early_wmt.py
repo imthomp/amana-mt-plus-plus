@@ -22,7 +22,7 @@ Output (one row per system judgment):
     (to be checked against each year's findings paper, not guessed).
   - item: source sentence index as given (constituent items for constituent protocols).
   - group: one ranking/judgment screen (rows judged together).
-No translation or edit text is copied. Annotator IDs are salted SHA-256 prefixes (_early.annotator_hash):
+No translation or edit text is copied. Annotator IDs are salted SHA-256 prefixes (amanamt.early.annotator_hash):
 WMT10 releases real MTurk worker IDs. Also writes <out>/wmt10_segmap.csv (lp, srcIndex, doc, seg).
 
 Coverage (counts only, no correlations): results/early_coverage.csv and
@@ -35,10 +35,17 @@ asserts max id <= 3064. WMT06 fields: task ||| annotator ||| item ||| system |||
 
 Usage: python -I early_wmt.py <wmt_early_x dir> <output dir for the long table>
 """
-import collections, csv, gzip, hashlib, json, re, sys
+import collections
+import csv
+import gzip
+import hashlib
+import json
+import re
+import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
-from _early import sysname, is_ref, normalize_score, annotator_hash
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from amanamt.early import annotator_hash, is_ref, normalize_score, sysname
 
 ROOT = Path(__file__).resolve().parents[1]
 X, OUT = Path(sys.argv[1]), Path(sys.argv[2])

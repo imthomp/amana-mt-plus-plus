@@ -2,7 +2,6 @@
 Used by join_check_early.py and rr_reliability.py so the provenance check and the analysis use
 the same test-set and system-name rules."""
 import re
-import numpy as np
 
 ANCHOR = re.compile(r"^(BLEU|bleu|sentBLEU|Meteor|METEOR|meteor|chrF|CHRF)", re.I)
 # Orientation is DECLARED, not inferred: error-rate families are lower-is-better; all other

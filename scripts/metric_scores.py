@@ -23,10 +23,17 @@ how many alternative files were skipped), results/metric_inventory_summary.json.
 No correlation with any human label is computed.
 Usage: python -I metric_scores.py <metrics_pkg_x dir> <output dir> [years,comma-separated: test only]
 """
-import collections, csv, gzip, io, json, re, sys
+import collections
+import csv
+import gzip
+import io
+import json
+import re
+import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
-from _metricfmt import LANG, NAME, EXCL, HT, year_of, priority, lp_norm, parse_lines
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from amanamt.metricfmt import EXCL, NAME, parse_lines, priority, year_of
 
 ROOT = Path(__file__).resolve().parents[1]
 X, OUT = Path(sys.argv[1]), Path(sys.argv[2]) / "metric_scores"
@@ -55,6 +62,7 @@ def _rows_of(p, year):
 # File list: METRIC_FILELIST (one path per line, e.g. from `find -type f`) avoids a slow
 # Python walk of ~30k files on network storage; otherwise walk the tree.
 import os
+
 if os.environ.get("METRIC_FILELIST"):
     allfiles = sorted(Path(l.strip()) for l in open(os.environ["METRIC_FILELIST"]) if l.strip())
 else:

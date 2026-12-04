@@ -1,7 +1,18 @@
-"""Rules for joining WMT09-16 judgments to submitted metric scores (_early.py)."""
+"""Rules for joining WMT09-16 judgments to submitted metric scores (src/amanamt/early.py)."""
 import numpy as np
-import _early
-from _early import canonicalize_systems, LOWER_BETTER, EXCLUDE, ANCHOR, name_mapper, normalize_score, sysname, is_ref, tau_like
+
+from amanamt import early as _early
+from amanamt.early import (
+    ANCHOR,
+    EXCLUDE,
+    LOWER_BETTER,
+    canonicalize_systems,
+    is_ref,
+    name_mapper,
+    normalize_score,
+    sysname,
+    tau_like,
+)
 
 # Every metric name in results/metric_inventory.csv that contains ter/wer/per/cder/err (2026-12-02).
 LOWER = ["BlockErrCats", "CharacTER", "CHARACTER", "EnXErrCats", "ITER", "TER", "TERp", "TERp_A",

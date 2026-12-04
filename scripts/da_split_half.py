@@ -6,8 +6,8 @@ Labels: per-annotator DA (da_wmt.py), primary rows, SYSTEM + REPEAT (WMT convent
 metric line number (offset 0, verified by verify_da_offsets.py); merged identical outputs
 ("sysA+sysB") credit every listed system. Human references excluded.
 Metrics: submitted segment scores (metric_scores.py) on newstest<year>; spelling variants merged
-(_early.canonicalize_systems); names joined with _early.name_mapper; orientation declared
-(_early.LOWER_BETTER), Oracle/random baselines excluded (_early.EXCLUDE). Common metric set per
+(amanamt.early.canonicalize_systems); names joined with amanamt.early.name_mapper; orientation declared
+(amanamt.early.LOWER_BETTER), Oracle/random baselines excluded (amanamt.early.EXCLUDE). Common metric set per
 cell: metrics scoring >= 98% of the cell's labelled (system, line) items; items then restricted to
 those every kept metric scores.
 STAT: flattened segment-level Spearman (as split_half.py / rq1_cells.py). The approved-but-not-
@@ -20,12 +20,17 @@ cells; bootstrap over source lines (B_CROSS).
 Writes results/da_split_half.csv, results/da_cross_pool.csv (rewritten after every year).
 Usage: python -I da_split_half.py <amanamt_bench dir> [nsplit] [b_cross] [years]
 """
-import collections, csv, gzip, sys
+import collections
+import csv
+import gzip
+import sys
 from pathlib import Path
+
 import numpy as np
-from scipy.stats import rankdata, kendalltau
-sys.path.insert(0, str(Path(__file__).parent))
-from _early import name_mapper, canonicalize_systems, LOWER_BETTER, EXCLUDE
+from scipy.stats import kendalltau, rankdata
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from amanamt.early import EXCLUDE, LOWER_BETTER, canonicalize_systems, name_mapper
 
 ROOT = Path(__file__).resolve().parents[1]
 B = Path(sys.argv[1])

@@ -19,12 +19,28 @@ bootstrap over source items (B_CROSS).
 Writes results/rr_split_half<tag>.csv, results/rr_cross_pool<tag>.csv (after every year).
 Usage: python -I rr_reliability.py <early_judgments.csv.gz> <metric_scores dir> [nsplit] [b_cross] [years] [output tag]
 """
-import collections, csv, gzip, itertools, re, sys
+import collections
+import csv
+import gzip
+import itertools
+import sys
 from pathlib import Path
+
 import numpy as np
 from scipy.stats import kendalltau, spearmanr
-sys.path.insert(0, str(Path(__file__).parent))
-from _early import testset, name_mapper, canonicalize_systems, load_segmap, seg_of, ANCHOR, LOWER_BETTER, EXCLUDE, tau_like
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from amanamt.early import (
+    ANCHOR,
+    EXCLUDE,
+    LOWER_BETTER,
+    canonicalize_systems,
+    load_segmap,
+    name_mapper,
+    seg_of,
+    tau_like,
+    testset,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 EJ, MS = Path(sys.argv[1]), Path(sys.argv[2])
@@ -96,7 +112,7 @@ for year in YEARS:
             if anchor is None or m == anchor:
                 continue
             xs = [(mets[m][x], mets[anchor][x]) for x in items if x in mets[m] and x in mets[anchor]]
-            rho = spearmanr(*zip(*xs)).statistic if len(xs) > 10 else 1
+            rho = spearmanr(*zip(*xs, strict=True)).statistic if len(xs) > 10 else 1
             if rho * sign[m] < 0:
                 conflicts.append(f"{m}:{rho:.2f}")
         D = np.array([[sign[m] * (mets[m][(b, i)] - mets[m][(w, i)]) for m in keep] for _, i, b, w in pairs])

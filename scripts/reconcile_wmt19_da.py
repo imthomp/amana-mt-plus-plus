@@ -11,10 +11,15 @@ mtme wmt-z at the same (system, line): coverage, Pearson r, share with |diff| < 
 Output: results/wmt19_da_reconcile.csv
 Usage: python -I reconcile_wmt19_da.py <da_judgments.csv.gz> <mt-metrics-eval-v2 root> [row types, default SYSTEM]
 """
-import collections, csv, gzip, sys
+import collections
+import csv
+import gzip
+import sys
 from pathlib import Path
+
 import numpy as np
-sys.path.insert(0, str(Path(__file__).parent)); from _mtme import read_seg
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src")); from amanamt.mtme import read_seg
 
 ROOT = Path(__file__).resolve().parents[1]
 DA, MT = Path(sys.argv[1]), Path(sys.argv[2]) / "wmt19"

@@ -1,5 +1,6 @@
-"""WMT19 DA item/system conventions (_wmtda.py), as verified against mt-metrics-eval."""
-from _wmtda import LineMapper, norm_system
+"""WMT19 DA item/system conventions (src/amanamt/wmtda.py), as verified against mt-metrics-eval."""
+from amanamt.wmtda import LineMapper, norm_system
+
 
 def test_line_mapper(tmp_path):
     (tmp_path / "documents").mkdir()

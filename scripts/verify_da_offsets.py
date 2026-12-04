@@ -14,16 +14,22 @@ uses the metric-score line numbers:
          agree in direction.
 The right offset should score near 1 (exact, darr) or clearly above the others (rr); a wrong one
 near 0 (exact) or 0.5 (darr, rr). Segment means use SYSTEM + REPEAT rows (WMT convention, see
-_wmtda.py); merged identical outputs ("sysA+sysB") credit every listed system. No metric score
+amanamt/wmtda.py); merged identical outputs ("sysA+sysB") credit every listed system. No metric score
 and no held-out year is read.
 Writes results/da_offsets.csv.
 Usage: python -I verify_da_offsets.py <amanamt_bench dir> <metrics_pkg_x dir>
 """
-import collections, csv, gzip, itertools, sys
+import collections
+import csv
+import gzip
+import itertools
+import sys
 from pathlib import Path
+
 import numpy as np
-sys.path.insert(0, str(Path(__file__).parent))
-from _early import name_mapper, testset
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from amanamt.early import name_mapper
 
 ROOT = Path(__file__).resolve().parents[1]
 B, X = Path(sys.argv[1]), Path(sys.argv[2])
@@ -81,7 +87,7 @@ for key, d in sorted(means.items()):
     for o in OFFSETS:
         pairs = [(v, lookup(d, mapn, s, sid - o)) for (s, sid), v in ref.items()]
         pairs = [(a, b) for a, b in pairs if b is not None]
-        n[o] = len(pairs); sc[o] = float(np.corrcoef(*zip(*pairs))[0, 1]) if len(pairs) > 10 else 0.0
+        n[o] = len(pairs); sc[o] = float(np.corrcoef(*zip(*pairs, strict=True))[0, 1]) if len(pairs) > 10 else 0.0
     report(key, "xcamp:r-vs-2017-seg", n, sc)
 
 # ---- darr: WMT17 / WMT18 campaigns vs RR-seglevel.csv

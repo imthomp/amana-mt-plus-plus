@@ -6,10 +6,13 @@ Prices: Anthropic first-party list prices per 1M tokens (claude-api skill table 
 Batch API = 50% off. Writes keys to results/proposal_stats.json.
 Usage: python llm_cost_estimate.py <mt-metrics-eval-v2 root> <annotations.json>
 """
-import json, sys
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
-sys.path.insert(0, str(Path(__file__).parent)); from _mtme import read_seg
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src")); from amanamt.mtme import read_seg
 
 ROOT = Path(__file__).resolve().parents[1]; MT = Path(sys.argv[1]); CESA = Path(sys.argv[2])
 PROMPT_OVERHEAD, OUT_TOK, BYTES_PER_TOKEN = 400, 200, 3.0
@@ -37,7 +40,7 @@ for pair, recs in d.items():
     for r in recs:
         if str(r.get("item_i", "")).startswith(("welcome", "rand")) or any("tutorial" in it.get("item_id", "tutorial") for it in r.get("item", [])):
             continue
-        for it, ann in zip(r.get("item", []), r.get("annotation", [])):
+        for it, ann in zip(r.get("item", []), r.get("annotation", []), strict=False):  # TODO(audit): verify equal lengths, then strict=True
             for model, a in ann.items():
                 if a.get("score") is None: continue
                 n_items += 1; text_bytes += len((str(it.get("src", "")) + str(it["tgt"].get(model, ""))).encode())

@@ -6,11 +6,14 @@ Spearman rho against each half; tau* = Kendall tau between the two metric-score 
 Repeated over random splits. Writes keys into results/proposal_stats.json and a CSV.
 Usage: python pilot_tau_star.py <mt-metrics-eval-v2 root>
 """
-import json, sys
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
-from scipy.stats import spearmanr, kendalltau
-sys.path.insert(0, str(Path(__file__).parent)); from _mtme import read_seg, rater_scores, metric_files
+from scipy.stats import kendalltau, spearmanr
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src")); from amanamt.mtme import read_seg, rater_scores, metric_files
 
 ROOT = Path(__file__).resolve().parents[1]; MT = Path(sys.argv[1])
 SETS = [("wmt20", "en-de"), ("wmt20", "zh-en"), ("wmt21.news", "en-de"), ("wmt21.news", "zh-en"),
@@ -50,6 +53,7 @@ for ts, lp in SETS:
     print(rows[-1], flush=True)
 
 import csv
+
 with open(ROOT / "results" / "pilot_tau_star.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 st = {"PilotTauStarNSets": len(rows),

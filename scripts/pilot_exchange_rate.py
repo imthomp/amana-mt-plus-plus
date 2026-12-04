@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import spearmanr, kendalltau
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-sys.path.insert(0, str(Path(__file__).parent)); from _mtme import read_seg, metric_files
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src")); from amanamt.mtme import read_seg, metric_files
 
 ROOT = Path(__file__).resolve().parents[1]; MT = Path(sys.argv[1]) / "wmt22"; LP = "zh-en"
 NREP = 200; rng = np.random.default_rng(20261118)

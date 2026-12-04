@@ -9,7 +9,12 @@ items and attention checks ("BAD" / "#bad"). 'Ratings' counts every annotation o
 
 Usage: python data_counts_extra.py <wmt_raw dir> <mt-metrics-eval-v2 root containing wmt25>
 """
-import csv, collections, hashlib, json, math, sys
+import collections
+import csv
+import hashlib
+import json
+import math
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,7 +101,7 @@ if p.exists():
     sha(p)
 
 # --- WMT25 MQM + submitted metrics (mt-metrics-eval-v2/wmt25) ------------------------------
-sys.path.insert(0, str(Path(__file__).parent)); from _mtme import read_seg, metric_files
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src")); from amanamt.mtme import read_seg
 hs = MT / "wmt25" / "human-scores"
 mq_items, mq_pairs = 0, set()
 for f in sorted(hs.glob("*.mqm.seg.score")):

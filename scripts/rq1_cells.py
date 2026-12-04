@@ -23,11 +23,15 @@ Writes results/rq1_cells_dev.csv. No paper macros: these are development-year di
 the rules are frozen.
 Usage: python rq1_cells.py <wmt_raw dir> <mt-metrics-eval-v2 root> [n_boot]
 """
-import csv, sys, time
+import csv
+import sys
+import time
 from pathlib import Path
+
 import numpy as np
-from scipy.stats import rankdata, kendalltau
-sys.path.insert(0, str(Path(__file__).parent)); from _mtme import read_seg, metric_files
+from scipy.stats import kendalltau, rankdata
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src")); from amanamt.mtme import read_seg, metric_files
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW, MT = Path(sys.argv[1]), Path(sys.argv[2])

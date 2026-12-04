@@ -1,0 +1,28 @@
+[project]
+name = "amanamt"
+version = "0.1.0"
+description = "AmanaMT++ (MS thesis): WMT human-label benchmark 2006-2026, protocol-aware metric meta-evaluation"
+requires-python = ">=3.11"
+# Runtime environment: ~/projects/amana-mt/amana-mt/.venv (shared with the v2 repo); metric scoring uses ~/tools/mtscore.
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning"]
+markers = ["cluster: needs data on ~/nobackup or the cluster environment (skipped in CI with -m 'not cluster')"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["code_check", "past_thesis_proposals", "archive", "proposal"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# E501 long lines; E702/E401 house style (short statements on one line); E402 scripts set sys.path before importing src
+# E701 one-line if/for bodies (style); B007 unused loop variables; E741 short names like l
+ignore = ["E501", "E702", "E401", "E402", "E701", "B007", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# scripts put sys.path.insert(...) and the src import on one line; isort cannot order those
+"scripts/*.py" = ["I001"]

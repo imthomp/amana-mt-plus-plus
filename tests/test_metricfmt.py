@@ -1,5 +1,6 @@
-"""Metric-score file selection and line parsing (_metricfmt.py)."""
-from _metricfmt import EXCL, NAME, lp_norm, parse_lines, priority
+"""Metric-score file selection and line parsing (src/amanamt/metricfmt.py)."""
+from amanamt.metricfmt import EXCL, NAME, lp_norm, parse_lines, priority
+
 
 def test_rank_named_metrics_not_excluded():   # regression: bare "rank" dropped 17 metric files
     for rel in ("WMT10AutomaticMetricScoresRelease110325/x/metricScores/complete/German-English-SVM_rank-seg.scr",

@@ -18,11 +18,16 @@ from a raw label source's; the SE at the WMT24 en-es source count is extrapolate
 Usage: python power_sim.py <wmt_raw dir> <mt-metrics-eval-v2 root> [n_boot]
 Merges Power* keys into results/proposal_stats.json; writes results/power_sim.csv.
 """
-import csv, json, math, sys
+import csv
+import json
+import math
+import sys
 from pathlib import Path
+
 import numpy as np
-from scipy.stats import rankdata, kendalltau
-sys.path.insert(0, str(Path(__file__).parent)); from _mtme import read_seg, metric_files
+from scipy.stats import kendalltau, rankdata
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src")); from amanamt.mtme import read_seg, metric_files
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW, MT = Path(sys.argv[1]), Path(sys.argv[2])

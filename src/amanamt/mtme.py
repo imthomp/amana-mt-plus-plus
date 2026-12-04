@@ -1,7 +1,10 @@
 """Small readers for mt-metrics-eval v2 files (shared by the proposal pilots)."""
-import json, re
+import json
+import re
 from pathlib import Path
+
 import numpy as np
+
 
 def read_seg(path):
     d = {}

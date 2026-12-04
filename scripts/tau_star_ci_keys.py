@@ -1,7 +1,9 @@
 """Merge the WMT22 zh-en split-half tau* 95% range from results/pilot_tau_star.csv
 (written by pilot_tau_star.py) into results/proposal_stats.json."""
-import csv, json
+import csv
+import json
 from pathlib import Path
+
 ROOT = Path(__file__).resolve().parents[1]
 rows = list(csv.DictReader(open(ROOT / "results" / "pilot_tau_star.csv")))
 r = [x for x in rows if (x["testset"], x["lp"]) == ("wmt22", "zh-en")]

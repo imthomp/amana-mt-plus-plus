@@ -16,16 +16,23 @@ Outputs (in <bench>/text/):
   results/textbuild_summary.json, results/textbuild_unmapped.csv, results/textbuild_verify.csv
 Never reads WMT24-26 data. Usage: python -I textbuild.py <bench dir> <outputs_x dir> [years]
 """
-import collections, csv, gzip, hashlib, html, json, re, sys
+import collections
+import csv
+import gzip
+import hashlib
+import html
+import json
+import re
+import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 from sacrebleu.metrics import CHRF
 from scipy.stats import spearmanr
 
-sys.path.insert(0, str(Path(__file__).parent))
-from _early import testset as ts_of, name_mapper, is_ref, EXCLUDE, LOWER_BETTER
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from amanamt.early import EXCLUDE, is_ref, name_mapper
+from amanamt.early import testset as ts_of
 
 ROOT = Path(__file__).resolve().parents[1]
 B, OX = Path(sys.argv[1]), Path(sys.argv[2])
@@ -192,7 +199,7 @@ for year in YEARS:
             if sub:   # (doc, seg) -> global 1-based line; doc-relative numbering where docs are given
                 segs_int = [int(sg) for _, sg in sub]
                 if len(set(segs_int)) == len(sub):          # globally numbered: seg is the line
-                    sub = dict(zip(segs_int, sub.values()))
+                    sub = dict(zip(segs_int, sub.values(), strict=True))
                 else:                                       # numbered within documents (WMT10)
                     glob_ = {dl[k]: v for k, v in sub.items() if k in dl}
                     if len(glob_) < len(sub):
@@ -205,7 +212,7 @@ for year in YEARS:
                 for off in (-1, 0, 1):
                     pairs = [(chrf.sentence_score(hyp[s - 1 + off], [ref[s - 1 + off]]).score, sub[s])
                              for s in segs if 0 <= s - 1 + off < len(src)]
-                    row[f"rho_off{off:+d}"] = round(float(spearmanr(*zip(*pairs)).statistic), 4) if len(pairs) > 20 else ""
+                    row[f"rho_off{off:+d}"] = round(float(spearmanr(*zip(*pairs, strict=True)).statistic), 4) if len(pairs) > 20 else ""
                 got = {o: row[f"rho_off{o:+d}"] for o in (-1, 0, 1) if row[f"rho_off{o:+d}"] != ""}
                 row["best_offset"] = max(got, key=got.get) if got else ""
                 verify.append(row)

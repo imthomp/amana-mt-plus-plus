@@ -1,6 +1,5 @@
 """WMT10 metric scores number segments within each document; verification must map (doc, seg) to the
 global line (it compared against the wrong sentences before, giving rho ~ 0 at every offset)."""
-import importlib.util, sys, types
 from pathlib import Path
 
 

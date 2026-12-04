@@ -31,7 +31,14 @@ ID is replaced by a salted SHA-256 prefix; raw IDs are never written or printed.
 Output: <out>/da_judgments.csv.gz, results/da_coverage.csv, results/da_coverage_summary.json
 Usage: python -I da_wmt.py <da_tcd_x dir> <da16_x dir> <output dir>
 """
-import collections, csv, gzip, hashlib, io, json, re, sys
+import collections
+import csv
+import gzip
+import hashlib
+import io
+import json
+import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,7 +94,7 @@ for (year, parent, kind, sl, tl), p in sorted(files.items()):
     fh = opener(p); head = fh.readline(); fh.seek(0)
     # most files are tab-separated; the WMT19 MTurk document-level files are space-separated
     reader = csv.DictReader(fh, delimiter="\t") if "\t" in head else \
-        (dict(zip(head.split(), line.split())) for line in list(fh)[1:] if line.strip())
+        (dict(zip(head.split(), line.split(), strict=False)) for line in list(fh)[1:] if line.strip())  # TODO(audit): verify field counts, then strict=True
     for r in reader:
         rows.append(dict(year=year, campaign=camp, level=level, lp=f"{sl}-{tl}", protocol=proto,
                          pool=pool or ("researcher" if r["HITId"] == "NA" else "crowd-mturk"),

@@ -2,19 +2,20 @@
 
 Isaac M. Thompson's MS thesis (advisor Eric K. Ringger): can cheap human labels (crowd DA, ESA, cESA, LLM judges), corrected for protocol, year and annotator, reproduce the conclusions expert MQM labels give about MT metrics, and at what cost? The benchmark covers every WMT human evaluation 2006–2026. Private repo; nothing here is public until a lab workshop.
 
-**Start at `HANDOFF.md`** (CURRENT STATE block): live status, running jobs, open decisions.
+**Start at `notes/HANDOFF.md`** (CURRENT STATE block): live status, running jobs, open decisions.
 
 ## Layout
 | Path | What |
 |---|---|
-| `HANDOFF.md` | Current state only; read first. History in `notes/handoff_history.md`. |
+| `notes/HANDOFF.md` | Current state only; read first. History in `notes/handoff_history.md`. |
 | `PLAN.md` | Thesis plan (2026-11-17) with a status block pointing to the newer documents that govern. |
 | `notes/analysis_rules.md` | Adopted analysis rules (freeze tag `freeze-2026-12` after advisor review). |
 | `notes/metric_plan.md` | Layer A / Layer B metric plan (31-metric fixed set). |
 | `notes/proposal_v2_checklist.md` | Every pending proposal edit, by section (apply after Eric's feedback). |
 | `notes/v2_suggestions_*.md` | Evidence and build notes behind the checklist items. |
 | `proposal/` | Thesis proposal (`main.tex`); `proposal_macros.tex` is generated, never hand-edited. |
-| `scripts/` | All analysis code. Shared rules live in importable `_early.py`, `_metricfmt.py`, `_wmtda.py`, `_mtme.py`. |
+| `scripts/` | All analysis code (entry points). |
+| `src/amanamt/` | Importable shared rules: `early`, `metricfmt`, `wmtda`, `mtme`. Scripts add `src/` to `sys.path`. |
 | `tests/` | pytest (`python -m pytest` from the repo root with the venv below). |
 | `slurm/` | Every sbatch file. Submit from the repo root (`sbatch slurm/run_x.sbatch`); logs go to `results/logs/`. Job names `AM_<desc>`. |
 | `results/` | Small, committed outputs: summaries, CSVs, `proposal_stats.json` (SSOT for proposal numbers), `mtscore_gate.json`, logs. |

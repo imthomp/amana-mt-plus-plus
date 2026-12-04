@@ -1,6 +1,8 @@
 """Render results/proposal_stats.json -> proposal/proposal_macros.tex (build artifact; do not hand-edit)."""
-import json, re
+import json
+import re
 from pathlib import Path
+
 ROOT = Path(__file__).resolve().parents[1]
 st = json.loads((ROOT / "results" / "proposal_stats.json").read_text())
 ESC = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",

@@ -1,6 +1,7 @@
 """Metric-score file rules shared by metric_scores.py and the tests: which files are read,
 how language pairs are normalized, and how each line format is parsed."""
-import math, re
+import math
+import re
 
 LANG = {"czech": "cs", "english": "en", "french": "fr", "german": "de", "spanish": "es", "cz": "cs"}
 NAME = re.compile(r"(seg|segment|sentence-level)", re.I)

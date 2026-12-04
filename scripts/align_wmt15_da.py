@@ -13,7 +13,12 @@ No human score is analysed here; this is an alignment table.
 Output: <out>/wmt15_da_alignment.csv, results/wmt15_da_alignment_summary.json
 Usage: python -I align_wmt15_da.py <DAseg-wmt-newstest2015 dir> <wmt15-submitted-data/txt dir> <out dir>
 """
-import collections, csv, difflib, json, re, sys
+import collections
+import csv
+import difflib
+import json
+import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

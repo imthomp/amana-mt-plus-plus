@@ -33,7 +33,7 @@ Scored units: judged outputs WMT06–19 (≤ ~1.72M keys before text dedup), all
 | Training overlap checked after the fact | per metric × year `trained_on_labels` flag (start from v2's table); RQ1 sensitivity without flagged metrics |
 | Min-max "Ensemble" as a metric | dropped |
 | One checkpoint per family, sizes mixed | size series kept; one-per-family sensitivity so near-duplicates cannot drive a conclusion |
-| Orientation assumed | declared per metric and audited (`_early.py`, `audit_bench.py`) |
+| Orientation assumed | declared per metric and audited (`src/amanamt/early.py`, `audit_bench.py`) |
 
 ## Jobs (each sized from a measured run + ≤25%)
 1. Shared scoring tool in `~/tools/` (one interface per metric; dedup cache keyed by text hash; tests for orientation and the mtme reproduction gate). Also usable by mtsurvey (issue #6).

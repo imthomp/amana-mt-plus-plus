@@ -5,8 +5,11 @@ only the tokenizer is fetched (MetricX uses it; weights come from the MetricX re
 Writes results/model_manifest.json (merged, never blind-overwritten).
 Usage: python -I download_models.py
 """
-import json, sys, time
+import json
+import sys
+import time
 from pathlib import Path
+
 from huggingface_hub import snapshot_download
 
 ROOT = Path(__file__).resolve().parents[1]
