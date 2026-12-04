@@ -377,8 +377,32 @@
   "pass": false,
   "checks": [
    {
-    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 362.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 260.88 MiB is free. Including non-PyTorch memory, this process has 78.99 GiB memory in use. Of the allocated memory 73.52 GiB is allocated by PyTorch, and 4.98 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF",
-    "pass": false
+    "year": "wmt24",
+    "lp": "en-de",
+    "mtme": "XCOMET-refA",
+    "n": 3900,
+    "n_null": 0,
+    "n_systems": 26,
+    "pearson": 0.97226,
+    "max_abs_diff": 0.5165,
+    "rank_identical": false,
+    "seconds": 2205,
+    "pass": false,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "mtme": "XCOMET-refA",
+    "n": 3450,
+    "n_null": 0,
+    "n_systems": 23,
+    "pearson": 0.96467,
+    "max_abs_diff": 0.39428,
+    "rank_identical": false,
+    "seconds": 1491,
+    "pass": false,
+    "batch_size": 16
    }
   ],
   "r_min": 0.99,
@@ -767,8 +791,32 @@
   "pass": false,
   "checks": [
    {
-    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 480.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 246.88 MiB is free. Including non-PyTorch memory, this process has 79.00 GiB memory in use. Of the allocated memory 74.15 GiB is allocated by PyTorch, and 4.36 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF",
-    "pass": false
+    "year": "wmt24",
+    "lp": "en-de",
+    "mtme": "XCOMET-QE-src",
+    "n": 3900,
+    "n_null": 0,
+    "n_systems": 26,
+    "pearson": 0.96351,
+    "max_abs_diff": 0.63776,
+    "rank_identical": false,
+    "seconds": 536,
+    "pass": false,
+    "batch_size": 16
+   },
+   {
+    "year": "wmt24",
+    "lp": "en-es",
+    "mtme": "XCOMET-QE-src",
+    "n": 3450,
+    "n_null": 0,
+    "n_systems": 23,
+    "pearson": 0.95494,
+    "max_abs_diff": 0.38586,
+    "rank_identical": false,
+    "seconds": 455,
+    "pass": false,
+    "batch_size": 16
    }
   ],
   "r_min": 0.99,
@@ -782,19 +830,19 @@
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it23",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '-",
     "pass": false
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it23",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '-",
     "pass": false
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
  },
  "OFFICIAL:MetricX-24-XXL": {
   "pass": false,
@@ -802,19 +850,19 @@
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--i",
     "pass": false
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--i",
     "pass": false
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
  },
  "OFFICIAL:MetricX-24-XXL-QE": {
   "pass": false,
@@ -822,19 +870,19 @@
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--i",
     "pass": false
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--i",
     "pass": false
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
  },
  "OFFICIAL:MetricX-24-L-QE": {
   "pass": false,
@@ -842,19 +890,19 @@
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it23",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '-",
     "pass": false
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it23",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '-",
     "pass": false
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
  },
  "OFFICIAL:MetricX-24-XL": {
   "pass": false,
@@ -862,19 +910,19 @@
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/n",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--in",
     "pass": false
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/n",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--in",
     "pass": false
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
  },
  "OFFICIAL:MetricX-24-XL-QE": {
   "pass": false,
@@ -882,19 +930,19 @@
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/n",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--in",
     "pass": false
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--input_file', '/home/it238/n",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--in",
     "pass": false
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
  },
  "OFFICIAL:MetricX-23-XL": {
   "pass": false,
@@ -902,19 +950,19 @@
    {
     "year": "wmt23",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/home/it238/nobackup/archive/",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/hom",
     "pass": false
    },
    {
     "year": "wmt23",
     "lp": "zh-en",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/home/it238/nobackup/archive/",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/hom",
     "pass": false
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-23-xl-v2p0",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
  },
  "OFFICIAL:MetricX-23-QE-XL": {
   "pass": false,
@@ -922,19 +970,19 @@
    {
     "year": "wmt23",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-qe-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/home/it238/nobackup/archi",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-qe-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/",
     "pass": false
    },
    {
     "year": "wmt23",
     "lp": "zh-en",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-qe-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/home/it238/nobackup/archi",
+    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-qe-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/",
     "pass": false
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-23-qe-xl-v2p0",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
  },
  "OFFICIAL:UniTE": {
   "pass": false,
