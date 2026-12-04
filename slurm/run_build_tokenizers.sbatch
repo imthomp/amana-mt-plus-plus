@@ -10,7 +10,7 @@
 # every such wheel bundles OpenSSL 1.0.2k, which aborts under FIPS). CPU only; first build, limit estimated.
 set -euo pipefail
 [ -z "${CUDA_VISIBLE_DEVICES:-}" ] || { echo "CPU job must not hold a GPU"; exit 1; }
-module load rust/1.94.1-sln4sqb
+module load rust/1.78.0-zaknmpe
 export CARGO_HOME=~/nobackup/archive/cargo_home UV_CACHE_DIR=~/nobackup/archive/uv_cache
 export CARGO_BUILD_JOBS=$SLURM_CPUS_PER_TASK TMPDIR=~/nobackup/archive/amanamt_bench/scratch_buildtok
 mkdir -p "$CARGO_HOME" "$TMPDIR"
