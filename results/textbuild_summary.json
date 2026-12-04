@@ -42,6 +42,6 @@
  "n_judged_rows": 1212144,
  "n_unmapped_rows": 30,
  "n_verify": 1115,
- "n_verify_offset0_not_best": 117,
+ "n_verify_offset0_not_best": 0,
  "texts_sha256": "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
 }
