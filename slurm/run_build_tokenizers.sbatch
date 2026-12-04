@@ -10,13 +10,16 @@
 # every such wheel bundles OpenSSL 1.0.2k, which aborts under FIPS). CPU only; first build, limit estimated.
 set -euo pipefail
 [ -z "${CUDA_VISIBLE_DEVICES:-}" ] || { echo "CPU job must not hold a GPU"; exit 1; }
-module load rust/1.78.0-zaknmpe
+module load rust/1.94.1-sln4sqb
 export CARGO_HOME=~/nobackup/archive/cargo_home UV_CACHE_DIR=~/nobackup/archive/uv_cache
 export CARGO_BUILD_JOBS=$SLURM_CPUS_PER_TASK TMPDIR=~/nobackup/archive/amanamt_bench/scratch_buildtok
 mkdir -p "$CARGO_HOME" "$TMPDIR"
 V=~/nobackup/archive/third_party/metricx_venv
 rustc --version
-/usr/bin/time -v uv pip install -p $V/bin/python --no-binary tokenizers "tokenizers==0.13.3" 2>&1 | tail -25
+# Compute nodes have no internet: sources, vendored crates (.cargo/config.toml) and build wheels were
+# prefetched on a login node into ~/nobackup/archive/third_party/tokenizers_src/
+SRC=~/nobackup/archive/third_party/tokenizers_src
+/usr/bin/time -v uv pip install -p $V/bin/python --offline --no-index --find-links $SRC/wheels $SRC/tokenizers-0.13.3 2>&1 | tail -25
 ls $V/lib/python3.11/site-packages/tokenizers* -d
 ls $V/lib/python3.11/site-packages/tokenizers.libs 2>/dev/null && echo "WARNING: bundled libs present" || echo "no bundled libs (links system OpenSSL)"
 $V/bin/python -I -c "import tokenizers; print('tokenizers', tokenizers.__version__, 'imports OK under FIPS')"
