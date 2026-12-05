@@ -15,6 +15,7 @@
 # Partition required: GPU job; cs2 H100 chosen by --test-only (compare dw/dwmatrix A100 before resubmitting).
 set -euo pipefail
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export VLLM_USE_FLASHINFER_SAMPLER=0
 S=~/nobackup/archive/amanamt_bench/scratch_judge_$SLURM_JOB_ID; mkdir -p $S
 export TMPDIR=$S VLLM_CACHE_ROOT=$S/vllm TRITON_CACHE_DIR=$S/triton TORCHINDUCTOR_CACHE_DIR=$S/inductor
 V=~/nobackup/archive/amanamt_bench/venv_vllm/bin/python
