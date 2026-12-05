@@ -48,7 +48,7 @@
   "model": "Unbabel/wmt22-comet-da"
  },
  "MetricX-24-L": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
@@ -97,7 +97,7 @@
   "nseg": 150,
   "seed": 20261203,
   "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
-  "pass_via": ""
+  "pass_via": "OFFICIAL:MetricX-24-L"
  },
  "BLEURT-20": {
   "pass": true,
@@ -535,7 +535,7 @@
   "pass_via": "OFFICIAL:xCOMET-XL-QE"
  },
  "MetricX-23-XL": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt23",
@@ -584,10 +584,10 @@
   "nseg": 150,
   "seed": 20261203,
   "model": "google/metricx-23-xl-v2p0",
-  "pass_via": ""
+  "pass_via": "OFFICIAL:MetricX-23-XL"
  },
  "MetricX-24-XXL": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
@@ -636,10 +636,10 @@
   "nseg": 150,
   "seed": 20261203,
   "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16",
-  "pass_via": ""
+  "pass_via": "OFFICIAL:MetricX-24-XXL"
  },
  "MetricX-24-XXL-QE": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
@@ -648,19 +648,19 @@
     "n": 3900,
     "n_null": 0,
     "n_systems": 26,
-    "pearson": 0.97238,
+    "pearson": 0.97064,
     "max_abs_diff": 14.55222,
     "rank_identical": false,
-    "seconds": 43,
-    "pass": false,
-    "batch_size": 16,
     "rank_agrees_tol": false,
-    "n_discordant": 4,
-    "n_discordant_near_tie": 3,
+    "n_discordant": 6,
+    "n_discordant_near_tie": 2,
     "tie_tol": [
      0.0025,
      0.00395276
-    ]
+    ],
+    "seconds": 125,
+    "pass": false,
+    "batch_size": 16
    },
    {
     "year": "wmt24",
@@ -669,29 +669,29 @@
     "n": 3450,
     "n_null": 0,
     "n_systems": 23,
-    "pearson": 0.97205,
+    "pearson": 0.97145,
     "max_abs_diff": 12.34987,
     "rank_identical": false,
-    "seconds": 36,
-    "pass": false,
-    "batch_size": 16,
     "rank_agrees_tol": false,
-    "n_discordant": 9,
+    "n_discordant": 8,
     "n_discordant_near_tie": 1,
     "tie_tol": [
      0.0024996,
      0.00290789
-    ]
+    ],
+    "seconds": 36,
+    "pass": false,
+    "batch_size": 16
    }
   ],
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
   "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16",
-  "pass_via": ""
+  "pass_via": "OFFICIAL:MetricX-24-XXL-QE"
  },
  "MetricX-23-QE-XL": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt23",
@@ -740,10 +740,10 @@
   "nseg": 150,
   "seed": 20261203,
   "model": "google/metricx-23-qe-xl-v2p0",
-  "pass_via": ""
+  "pass_via": "OFFICIAL:MetricX-23-QE-XL"
  },
  "MetricX-24-L-QE": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
@@ -752,19 +752,19 @@
     "n": 3900,
     "n_null": 0,
     "n_systems": 26,
-    "pearson": 0.90305,
+    "pearson": 0.90277,
     "max_abs_diff": 23.61472,
     "rank_identical": false,
-    "seconds": 16,
-    "pass": false,
-    "batch_size": 16,
     "rank_agrees_tol": false,
-    "n_discordant": 33,
-    "n_discordant_near_tie": 1,
+    "n_discordant": 35,
+    "n_discordant_near_tie": 0,
     "tie_tol": [
      0.00249199,
      0.00395276
-    ]
+    ],
+    "seconds": 48,
+    "pass": false,
+    "batch_size": 16
    },
    {
     "year": "wmt24",
@@ -773,29 +773,29 @@
     "n": 3450,
     "n_null": 0,
     "n_systems": 23,
-    "pearson": 0.90465,
+    "pearson": 0.90464,
     "max_abs_diff": 15.89202,
     "rank_identical": false,
-    "seconds": 14,
-    "pass": false,
-    "batch_size": 16,
     "rank_agrees_tol": false,
     "n_discordant": 29,
     "n_discordant_near_tie": 0,
     "tie_tol": [
      0.0025,
      0.00290789
-    ]
+    ],
+    "seconds": 12,
+    "pass": false,
+    "batch_size": 16
    }
   ],
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
   "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
-  "pass_via": ""
+  "pass_via": "OFFICIAL:MetricX-24-L-QE"
  },
  "MetricX-24-XL": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
@@ -844,10 +844,10 @@
   "nseg": 150,
   "seed": 20261203,
   "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16",
-  "pass_via": ""
+  "pass_via": "OFFICIAL:MetricX-24-XL"
  },
  "MetricX-24-XL-QE": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
@@ -856,19 +856,19 @@
     "n": 3900,
     "n_null": 0,
     "n_systems": 26,
-    "pearson": 0.93097,
+    "pearson": 0.92975,
     "max_abs_diff": 17.38033,
     "rank_identical": false,
-    "seconds": 20,
-    "pass": false,
-    "batch_size": 16,
     "rank_agrees_tol": false,
     "n_discordant": 13,
     "n_discordant_near_tie": 2,
     "tie_tol": [
      0.0025,
      0.00395276
-    ]
+    ],
+    "seconds": 52,
+    "pass": false,
+    "batch_size": 16
    },
    {
     "year": "wmt24",
@@ -877,26 +877,26 @@
     "n": 3450,
     "n_null": 0,
     "n_systems": 23,
-    "pearson": 0.90682,
+    "pearson": 0.90609,
     "max_abs_diff": 14.94378,
     "rank_identical": false,
-    "seconds": 18,
-    "pass": false,
-    "batch_size": 16,
     "rank_agrees_tol": false,
-    "n_discordant": 24,
+    "n_discordant": 23,
     "n_discordant_near_tie": 0,
     "tie_tol": [
      0.0025,
      0.00290789
-    ]
+    ],
+    "seconds": 17,
+    "pass": false,
+    "batch_size": 16
    }
   ],
   "r_min": 0.99,
   "nseg": 150,
   "seed": 20261203,
   "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16",
-  "pass_via": ""
+  "pass_via": "OFFICIAL:MetricX-24-XL-QE"
  },
  "BLEU": {
   "pass": true,
@@ -1053,164 +1053,340 @@
   "pass_via": "OFFICIAL:xCOMET-XXL-QE"
  },
  "OFFICIAL:MetricX-24-L": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '-",
-    "pass": false
+    "n": 3900,
+    "n_systems": 26,
+    "pearson": 0.99998,
+    "max_abs_diff": 0.25,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 1,
+    "tie_tol": [
+     0.00249766,
+     0.00249703
+    ],
+    "pass": true
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '-",
-    "pass": false
+    "n": 3450,
+    "n_systems": 23,
+    "pearson": 0.99998,
+    "max_abs_diff": 0.5,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 0,
+    "tie_tol": [
+     0.0025,
+     0.0025
+    ],
+    "pass": true
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (unmodified; transformers 4.30.2, tokenizers 0.13.3, torch 2.6.0+cu124, datasets 2.13.1, sentencepiece 0.1.99, protobuf 3.20.3)"
  },
  "OFFICIAL:MetricX-24-XXL": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--i",
-    "pass": false
+    "n": 3900,
+    "n_systems": 26,
+    "pearson": 0.99999,
+    "max_abs_diff": 0.1875,
+    "rank_identical": false,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 1,
+    "tie_tol": [
+     0.0025,
+     0.0025
+    ],
+    "pass": true
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--i",
-    "pass": false
+    "n": 3450,
+    "n_systems": 23,
+    "pearson": 0.99999,
+    "max_abs_diff": 0.25,
+    "rank_identical": false,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 1,
+    "tie_tol": [
+     0.0025,
+     0.0025
+    ],
+    "pass": true
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (unmodified; transformers 4.30.2, tokenizers 0.13.3, torch 2.6.0+cu124, datasets 2.13.1, sentencepiece 0.1.99, protobuf 3.20.3)"
  },
  "OFFICIAL:MetricX-24-XXL-QE": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--i",
-    "pass": false
+    "n": 3900,
+    "n_systems": 26,
+    "pearson": 0.99999,
+    "max_abs_diff": 0.4375,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 0,
+    "tie_tol": [
+     0.0025,
+     0.0025
+    ],
+    "pass": true
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xxl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--i",
-    "pass": false
+    "n": 3450,
+    "n_systems": 23,
+    "pearson": 0.99999,
+    "max_abs_diff": 0.25,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 0,
+    "tie_tol": [
+     0.0024996,
+     0.00249926
+    ],
+    "pass": true
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-xxl-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (unmodified; transformers 4.30.2, tokenizers 0.13.3, torch 2.6.0+cu124, datasets 2.13.1, sentencepiece 0.1.99, protobuf 3.20.3)"
  },
  "OFFICIAL:MetricX-24-L-QE": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '-",
-    "pass": false
+    "n": 3900,
+    "n_systems": 26,
+    "pearson": 0.99998,
+    "max_abs_diff": 0.25,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 1,
+    "tie_tol": [
+     0.00249199,
+     0.00249233
+    ],
+    "pass": true
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-large-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '-",
-    "pass": false
+    "n": 3450,
+    "n_systems": 23,
+    "pearson": 0.99998,
+    "max_abs_diff": 0.4375,
+    "rank_identical": false,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 1,
+    "tie_tol": [
+     0.0025,
+     0.0025
+    ],
+    "pass": true
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (unmodified; transformers 4.30.2, tokenizers 0.13.3, torch 2.6.0+cu124, datasets 2.13.1, sentencepiece 0.1.99, protobuf 3.20.3)"
  },
  "OFFICIAL:MetricX-24-XL": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--in",
-    "pass": false
+    "n": 3900,
+    "n_systems": 26,
+    "pearson": 0.99999,
+    "max_abs_diff": 0.21875,
+    "rank_identical": false,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 1,
+    "tie_tol": [
+     0.0025,
+     0.0025
+    ],
+    "pass": true
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--in",
-    "pass": false
+    "n": 3450,
+    "n_systems": 23,
+    "pearson": 0.99996,
+    "max_abs_diff": 0.4375,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 0,
+    "tie_tol": [
+     0.00248906,
+     0.00248936
+    ],
+    "pass": true
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (unmodified; transformers 4.30.2, tokenizers 0.13.3, torch 2.6.0+cu124, datasets 2.13.1, sentencepiece 0.1.99, protobuf 3.20.3)"
  },
  "OFFICIAL:MetricX-24-XL-QE": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt24",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--in",
-    "pass": false
+    "n": 3900,
+    "n_systems": 26,
+    "pearson": 0.99998,
+    "max_abs_diff": 0.28125,
+    "rank_identical": false,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 1,
+    "tie_tol": [
+     0.0025,
+     0.0025
+    ],
+    "pass": true
    },
    {
     "year": "wmt24",
     "lp": "en-es",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-24-hybrid-xl-v2p6-bfloat16', '--max_input_length', '1536', '--batch_size', '1', '--in",
-    "pass": false
+    "n": 3450,
+    "n_systems": 23,
+    "pearson": 0.99997,
+    "max_abs_diff": 0.34375,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 0,
+    "tie_tol": [
+     0.0025,
+     0.0025
+    ],
+    "pass": true
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-24-hybrid-xl-v2p6-bfloat16",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (unmodified; transformers 4.30.2, tokenizers 0.13.3, torch 2.6.0+cu124, datasets 2.13.1, sentencepiece 0.1.99, protobuf 3.20.3)"
  },
  "OFFICIAL:MetricX-23-XL": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt23",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/hom",
-    "pass": false
+    "n": 1950,
+    "n_systems": 13,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00011,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 0,
+    "tie_tol": [
+     0.00211449,
+     0.00211449
+    ],
+    "pass": true
    },
    {
     "year": "wmt23",
     "lp": "zh-en",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/hom",
-    "pass": false
+    "n": 2400,
+    "n_systems": 16,
+    "pearson": 1.0,
+    "max_abs_diff": 0.00015,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 0,
+    "tie_tol": [
+     0.00248545,
+     0.00248545
+    ],
+    "pass": true
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-23-xl-v2p0",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (unmodified; transformers 4.30.2, tokenizers 0.13.3, torch 2.6.0+cu124, datasets 2.13.1, sentencepiece 0.1.99, protobuf 3.20.3)"
  },
  "OFFICIAL:MetricX-23-QE-XL": {
-  "pass": false,
+  "pass": true,
   "checks": [
    {
     "year": "wmt23",
     "lp": "en-de",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-qe-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/",
-    "pass": false
+    "n": 1950,
+    "n_systems": 13,
+    "pearson": 1.0,
+    "max_abs_diff": 8e-05,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 0,
+    "tie_tol": [
+     0.0025,
+     0.0025
+    ],
+    "pass": true
    },
    {
     "year": "wmt23",
     "lp": "zh-en",
-    "error": "CalledProcessError: Command '['/home/it238/nobackup/archive/third_party/metricx_venv/bin/python', '-I', '-c', \"import sys, functools, transformers; sys.path.insert(0, '/home/it238/nobackup/archive/third_party/metricx'); sys.argv = ['predict', '--tokenizer', 'google/mt5-xl', '--model_name_or_path', 'google/metricx-23-qe-xl-v2p0', '--max_input_length', '1024', '--batch_size', '1', '--input_file', '/",
-    "pass": false
+    "n": 2400,
+    "n_systems": 16,
+    "pearson": 1.0,
+    "max_abs_diff": 3e-05,
+    "rank_identical": true,
+    "rank_agrees_tol": true,
+    "n_discordant": 0,
+    "n_discordant_near_tie": 0,
+    "tie_tol": [
+     0.0025,
+     0.0025
+    ],
+    "pass": true
    }
   ],
   "r_min": 0.99,
   "model": "google/metricx-23-qe-xl-v2p0",
-  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (transformers 4.30.2, slow mT5 tokenizer)"
+  "tool": "google-research/metricx@fc4978eb064670f7cc33e93ea4f52d38396b8ae6 (unmodified; transformers 4.30.2, tokenizers 0.13.3, torch 2.6.0+cu124, datasets 2.13.1, sentencepiece 0.1.99, protobuf 3.20.3)"
  },
  "OFFICIAL:UniTE": {
   "pass": true,
