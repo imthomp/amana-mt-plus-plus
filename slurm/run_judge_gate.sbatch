@@ -18,6 +18,7 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 S=~/nobackup/archive/amanamt_bench/scratch_judge_$SLURM_JOB_ID; mkdir -p $S
 export TMPDIR=$S VLLM_CACHE_ROOT=$S/vllm TRITON_CACHE_DIR=$S/triton TORCHINDUCTOR_CACHE_DIR=$S/inductor
 V=~/nobackup/archive/amanamt_bench/venv_vllm/bin/python
+export PATH="$(dirname "$V"):${PATH}"
 G=~/nobackup/archive/amanamt_bench/judge_gate
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 for M in ${1:-Gemma-4-31B-QE Gemma-4-31B Qwen3.6-35B-A3B-QE Qwen3.6-35B-A3B Gemma-4-12B-QE Gemma-4-12B}; do

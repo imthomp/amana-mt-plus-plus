@@ -16,7 +16,11 @@
 set -euo pipefail
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 STAGE=${4:-stage1_wmt10-18}
-ITEMS=~/nobackup/archive/amanamt_bench/text/texts.parquet
+if [ "$STAGE" = "stage1_wmt10-18" ]; then
+  ITEMS=~/nobackup/archive/amanamt_bench/text/texts.parquet
+else
+  ITEMS=~/nobackup/archive/amanamt_bench/text_stage2/texts.parquet
+fi
 OUT=~/nobackup/archive/amanamt_bench/modern_scores/$STAGE
 mkdir -p "$OUT"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
