@@ -20,6 +20,8 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export VLLM_USE_FLASHINFER_SAMPLER=0
 S=~/nobackup/archive/amanamt_bench/scratch_judge_$SLURM_JOB_ID; mkdir -p $S
 export TMPDIR=$S VLLM_CACHE_ROOT=$S/vllm TRITON_CACHE_DIR=$S/triton TORCHINDUCTOR_CACHE_DIR=$S/inductor
+# Pin HF_HOME first: huggingface_hub derives its cache from XDG_CACHE_HOME (job 16099553 found no models).
+export HF_HOME=${HF_HOME:-$HOME/.cache/huggingface}
 export FLASHINFER_WORKSPACE_BASE=$S XDG_CACHE_HOME=$S/xdg   # keep JIT caches out of home (inode quota)
 V=~/nobackup/archive/amanamt_bench/venv_vllm/bin/python
 export PATH="$(dirname "$V"):${PATH}"
