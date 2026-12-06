@@ -11,13 +11,16 @@
 # LLM-judge reproduction check (analysis rules §6a): our WMT26 GEMBA-ESA runner (mtscore.judge) vs the WMT26
 # organisers' no-thinking Gemma 4 / Qwen 3.6 baselines on 600 WMT26 rows (mtscore.judge_gate). Gemma-4-12B
 # has no organiser baseline and runs for throughput/null-rate only. 2 x H100: Qwen3.6-35B-A3B is 72 GB in
-# bf16 and needs tensor parallelism; everything runs at tp=2 for one setup. Time: first run, estimate.
+# bf16 and runs at tp=2 (mtscore.judge then uses plain NCCL + eager mode: custom all-reduce and FlashInfer
+# all-reduce fusion fail here, AM_judge_gate 16094671); the Gemma models fit one H100 and run at tp=1.
+# Time: first run, estimate.
 # Partition required: GPU job; cs2 H100 chosen by --test-only (compare dw/dwmatrix A100 before resubmitting).
 set -euo pipefail
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export VLLM_USE_FLASHINFER_SAMPLER=0
 S=~/nobackup/archive/amanamt_bench/scratch_judge_$SLURM_JOB_ID; mkdir -p $S
 export TMPDIR=$S VLLM_CACHE_ROOT=$S/vllm TRITON_CACHE_DIR=$S/triton TORCHINDUCTOR_CACHE_DIR=$S/inductor
+export FLASHINFER_WORKSPACE_BASE=$S XDG_CACHE_HOME=$S/xdg   # keep JIT caches out of home (inode quota)
 V=~/nobackup/archive/amanamt_bench/venv_vllm/bin/python
 export PATH="$(dirname "$V"):${PATH}"
 G=~/nobackup/archive/amanamt_bench/judge_gate
@@ -25,7 +28,7 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 for M in ${1:-Gemma-4-31B-QE Gemma-4-31B Qwen3.6-35B-A3B-QE Qwen3.6-35B-A3B Gemma-4-12B-QE Gemma-4-12B}; do
   echo "== $M $(date +%T)"
   /usr/bin/time -f "%e s wall, %M KB maxrss" $V -m mtscore.judge --metric $M --items $G/items_wmt26_sample.parquet \
-    --out $G/scores --tp 2 --max-model-len 16384 || echo "FAILED $M"
+    --out $G/scores --tp $(case $M in Qwen*) echo 2;; *) echo 1;; esac) --max-model-len 16384 || echo "FAILED $M"
 done
 $V -m mtscore.judge_gate compare --data ~/nobackup/archive/wmt26_mteval_data --items $G/items_wmt26_sample.parquet \
   --scores $G/scores --out results/judge_gate_wmt26.json
