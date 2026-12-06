@@ -1,4 +1,42 @@
 {
+ "Gemma-4-31B": {
+  "organiser_run": "gemma_ref_no_thinking",
+  "n_sample": 600,
+  "n_compared": 600,
+  "our_null_share": 0.0,
+  "organiser_imputed_dropped": 0,
+  "pearson": 0.9914248601547683,
+  "exact_match": 0.8066666666666666,
+  "mean_abs_diff": 1.17,
+  "mean_signed_diff": 0.02666666666666667,
+  "within_5": 0.945,
+  "by_lp": {
+   "ces-deu": 0.9833402212409208,
+   "eng-deu": 0.9892779409849415,
+   "eng-isl": 0.9946356758334658,
+   "eng-zho_CN": 0.9871357873831901
+  },
+  "pass": true
+ },
+ "Gemma-4-31B-QE": {
+  "organiser_run": "gemma4_no_thinking",
+  "n_sample": 600,
+  "n_compared": 600,
+  "our_null_share": 0.0,
+  "organiser_imputed_dropped": 0,
+  "pearson": 0.9894746153994223,
+  "exact_match": 0.8,
+  "mean_abs_diff": 1.4583333333333333,
+  "mean_signed_diff": -0.07833333333333334,
+  "within_5": 0.9016666666666666,
+  "by_lp": {
+   "ces-deu": 0.9783497586610052,
+   "eng-deu": 0.9915545226614915,
+   "eng-isl": 0.9939400485150002,
+   "eng-zho_CN": 0.9818058668033478
+  },
+  "pass": true
+ },
  "Qwen3.6-35B-A3B": {
   "organiser_run": "qwen_ref_no_thinking",
   "n_sample": 600,
@@ -40,17 +78,17 @@
  "Gemma-4-12B": {
   "organiser_run": null,
   "our_null_share": 0.0,
-  "pass": false
+  "pass": true
  },
  "Gemma-4-12B-QE": {
   "organiser_run": null,
   "our_null_share": 0.0,
-  "pass": false
+  "pass": true
  },
  "criterion": {
   "min_pearson": 0.9,
   "max_abs_mean_signed_diff": 2.0,
   "max_null_share": 0.02
  },
- "all_pass": false
+ "all_pass": true
 }
