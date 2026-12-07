@@ -38,5 +38,19 @@ def main(bench: Path, n: int):
                       "by_domain": s.domain.value_counts().to_dict(), "with_ref": int(s.ref.notna().sum())}))
 
 
+def long_pilot(bench: Path) -> None:
+    units = unit_table(bench)
+    tail = units[units.chars > MAX_CHARS].sort_values(["chars", "key"])
+    # Take a systematic sample across lengths and force in the extreme cases.
+    regular = tail.iloc[:-16]
+    sample = pd.concat([regular.iloc[::max(1, len(regular) // 112)].head(112), tail.tail(16)])
+    out = bench / "judge_time" / "items_long.parquet"
+    sample.drop(columns=["chars"]).to_parquet(out, index=False)
+    print(json.dumps({"long_tail": len(tail), "sample": len(sample), "max_chars": int(sample.chars.max())}))
+
+
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 2000)
+    if len(sys.argv) > 2 and sys.argv[2] == "--long-pilot":
+        long_pilot(Path(sys.argv[1]))
+    else:
+        main(Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 2000)
