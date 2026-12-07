@@ -117,6 +117,22 @@
    "score_min": -0.2176903486251831,
    "score_max": 0.9973480701446533
   },
+  "CometKiwi-23-XXL": {
+   "metric": "CometKiwi-23-XXL",
+   "pass": true,
+   "problems": [],
+   "n_keys": 2068224,
+   "n_null": 0,
+   "nshards": 24,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "eb8935f78a319c392a6a47ced18b6caba44bdb062649de317d2af80d81fc4065"
+   ],
+   "score_min": -0.06660009175539017,
+   "score_max": 1.0060979127883911
+  },
   "MetricX-23-QE-XL": {
    "metric": "MetricX-23-QE-XL",
    "pass": true,
@@ -311,7 +327,6 @@
   }
  },
  "in_progress": [
-  "CometKiwi-23-XXL",
   "TER",
   "xCOMET-XL",
   "xCOMET-XXL",
