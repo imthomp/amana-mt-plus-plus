@@ -9,6 +9,7 @@ tau_optimization.py at commit 68a481a, read but not executed here):
   differ and the metric orders the pair the same way with |metric diff| > eps;
 - accuracy = mean over items of the per-item share of correct pairs; eps is chosen from {0} and the observed
   |metric diff| values to maximise it (smallest such eps), i.e. calibrated on the data being scored.
+acc_untied (cross-protocol RQ1 statistic, pre-freeze correction 2026-12-08): see ItemPairs.acc_untied.
 Bootstrap support: `acc(counts)` weights items by how often a resample drew them, which equals scoring the
 resampled matrix with duplicated columns, without re-enumerating pairs.
 """
@@ -31,6 +32,10 @@ class ItemPairs:
         d = np.abs(mi - mj)
         c0 = ((h != 0) & (m == h)).astype(float)                    # correct when not tied by eps
         c1 = (h == 0).astype(float)                                 # correct when tied by eps
+        # acc_untied: human-untied pairs only, metric tie = 1/2 (a random tie-break), no calibration
+        u = h != 0
+        self.u_col, self.u_score = col[u], np.where(m[u] == 0, 0.5, (m[u] == h[u]).astype(float))
+        self.u_n = np.bincount(self.u_col, minlength=n_seg)
         order = np.argsort(d, kind="stable")
         self.n_seg = n_seg
         self.col, self.d = col[order], d[order]
@@ -54,3 +59,14 @@ class ItemPairs:
         cand_acc = np.r_[base + (cum[0] if self.eps_values[0] == 0 else 0.0), base + cum]
         best = int(np.argmax(cand_acc >= cand_acc.max() - 1e-12))   # smallest eps at the max, robust to float noise
         return float(cand_acc[best]), float(cand_eps[best])
+
+    def acc_untied(self, counts: np.ndarray | None = None) -> float:
+        """Item-grouped pairwise accuracy on pairs the humans did not tie; a metric tie scores 1/2. No tie
+        calibration, so the statistic scores the same decision under every label source (cross-protocol RQ1
+        comparisons: MQM ties ~half of all pairs, DA almost none; research log 2026-12-08)."""
+        k = np.ones(self.n_seg) if counts is None else np.asarray(counts, dtype=float)
+        rows = (self.u_n > 0) & (k > 0)
+        if not rows.any():
+            return float("nan")
+        per_item = np.bincount(self.u_col, weights=self.u_score, minlength=self.n_seg)[rows] / self.u_n[rows]
+        return float(np.average(per_item, weights=k[rows]))

@@ -77,3 +77,30 @@ def test_perfect_and_empty():
     acc, eps = ItemPairs(gold, met).acc()
     assert np.isclose(acc, 1.0) and eps == 0.5
     assert np.isnan(ItemPairs(np.full((2, 2), np.nan), np.ones((2, 2))).acc()[0])
+
+
+def _untied_brute(gold, metric):
+    accs = []
+    for c in range(gold.shape[1]):
+        v = [(g, m) for g, m in zip(gold[:, c], metric[:, c], strict=True) if np.isfinite(g) and np.isfinite(m)]
+        sc = [0.5 if m1 == m2 else float(np.sign(m1 - m2) == np.sign(g1 - g2))
+              for (g1, m1), (g2, m2) in combinations(v, 2) if g1 != g2]
+        if sc:
+            accs.append(np.mean(sc))
+    return np.mean(accs) if accs else float("nan")
+
+
+def test_acc_untied_matches_brute_force_and_bootstrap():
+    rng = np.random.default_rng(2)
+    for _ in range(100):
+        g, m = _rand(rng)
+        ip = ItemPairs(g, m)
+        assert np.isclose(ip.acc_untied(), _untied_brute(g, m))
+        draw = rng.integers(0, g.shape[1], g.shape[1])
+        assert np.isclose(ip.acc_untied(np.bincount(draw, minlength=g.shape[1])), _untied_brute(g[:, draw], m[:, draw]))
+
+
+def test_acc_untied_ignores_human_ties_and_halves_metric_ties():
+    gold = np.array([[1.], [1.], [2.]])     # pair (0,1) human-tied: ignored
+    met = np.array([[5.], [0.], [5.]])      # (0,2) metric tie -> 0.5; (1,2) correct -> 1
+    assert np.isclose(ItemPairs(gold, met).acc_untied(), 0.75)

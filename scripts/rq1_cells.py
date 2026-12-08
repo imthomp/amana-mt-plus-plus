@@ -22,8 +22,8 @@ WMT23 en-de release (two ESA rounds on the official MQM outputs).
 Writes results/rq1_cells_dev.csv (Layer A, spearman_flat) or results/rq1_cells_dev_<layer>_<stat>.csv. No paper
 macros: these are development-year diagnostics until the rules are frozen.
 --layer A: each year's submitted metric scores (mtme metric-scores/); B: our fixed set (amanamt.layerb, ranked
-metrics with complete stage-2 scores). --stat spearman_flat (secondary, §10.6) or acc_eq (primary for scalar
-protocols: item-grouped pairwise accuracy with tie calibration, amanamt.pairwise).
+metrics with complete stage-2 scores). --stat acc_untied (RQ1 cross-protocol primary, pre-freeze correction 2026-12-08), acc_eq (WMT-comparable,
+with tie calibration) or spearman_flat (secondary); amanamt.pairwise.
 Usage: python rq1_cells.py <wmt_raw dir> <mt-metrics-eval-v2 root> [n_boot] [--layer A|B] [--stat ...] [--bench DIR]
 """
 import argparse
@@ -42,7 +42,7 @@ from amanamt.pairwise import ItemPairs  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("raw"); ap.add_argument("mtme"); ap.add_argument("n_boot", nargs="?", type=int, default=1000)
 ap.add_argument("--layer", choices=["A", "B"], default="A")
-ap.add_argument("--stat", choices=["spearman_flat", "acc_eq"], default="spearman_flat")
+ap.add_argument("--stat", choices=["spearman_flat", "acc_eq", "acc_untied"], default="spearman_flat")
 ap.add_argument("--bench", default=str(Path.home() / "nobackup/archive/amanamt_bench"))
 args = ap.parse_args()
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,11 +73,13 @@ def label_sets(ts, lp, protos):
 
 def scores(lab, X, seg_idx, ok):
     """Metric score vector for the sampled segments seg_idx (with repeats): STAT per metric over items in ok."""
-    if STAT == "acc_eq":   # pairs are enumerated once per (label source, metric) in a cell; draws only reweight
+    if STAT in ("acc_eq", "acc_untied"):   # pairs are enumerated once per (label source, metric) in a cell; draws only reweight
         counts = np.bincount(seg_idx, minlength=ok.shape[1])
         if (id(lab), id(ok)) not in _PAIRS:
             gold = np.where(ok, lab, np.nan)
             _PAIRS[id(lab), id(ok)] = [ItemPairs(gold, np.where(ok, x, np.nan)) for x in X]
+        if STAT == "acc_untied":
+            return np.array([ip.acc_untied(counts) for ip in _PAIRS[id(lab), id(ok)]])
         return np.array([ip.acc(counts)[0] for ip in _PAIRS[id(lab), id(ok)]])
     sub = ok[:, seg_idx]
     y = rankdata(lab[:, seg_idx][sub])
