@@ -7,7 +7,7 @@ every non-null score is finite; and a neural metric ran on one GPU type (lexical
 """
 import math
 
-GPU_BY_HOST = (("cs-2-", "H100"), ("cs-1-", "A100"), ("dw-", "A100"), ("m13h-", "H200"), ("m9", "CPU"))
+GPU_BY_HOST = (("cs-2-", "H100"), ("cs-1-", "A100"), ("dw-", "A100"), ("m13h-", "H200"), ("m9", "CPU"), ("m12-", "CPU"))   # m12: TER stage 3 (16170899)
 
 
 def meta_files(d) -> list:

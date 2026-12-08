@@ -42,6 +42,7 @@ def test_lexical_metrics_may_mix_cpu_and_gpu_hosts():
                      _scores([("a", 1.0), ("b", 2.0), ("c", None)]), KEYS, {"c"}, "S")
     assert r["pass"], r["problems"]
     assert gpu_class("m9-64-3") == "CPU" and gpu_class("cs-2-2") == "H100"
+    assert gpu_class("m12-1-22") == "CPU"   # m12 CPU nodes were reported as unknown (stage-3 audit, 2026-12-08)
 
 
 def test_incomplete_or_missing_shard_fails():
