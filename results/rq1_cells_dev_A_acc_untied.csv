@@ -1,0 +1,17 @@
+testset,lp,protocol,mqm,layer,stat,n_systems,n_source_segments,n_items,n_metrics,tau_b,ci_lo,ci_hi,n_boot,note
+wmt20,en-de,psqm,mqm,A,acc_untied,7,1418,9926,97,0.8539,0.7735,0.8612,1000,31s
+wmt20,en-de,wmt-z,mqm,A,acc_untied,7,1418,4971,97,0.617,0.3879,0.6377,1000,18s
+wmt20,zh-en,psqm,mqm,A,acc_untied,8,2000,16000,84,0.7671,0.6667,0.8096,1000,38s
+wmt20,zh-en,wmt-z,mqm,A,acc_untied,8,2000,13680,84,0.2828,0.117,0.3976,1000,34s
+wmt21.news,en-de,wmt-z,mqm,A,acc_untied,8,527,2870,29,0.5714,0.2167,0.6356,1000,5s
+wmt21.news,en-ru,wmt-z,mqm,A,acc_untied,9,527,4436,26,0.7785,0.6123,0.8277,1000,6s
+wmt21.news,zh-en,wmt-z,mqm,A,acc_untied,8,650,4324,30,0.0713,-0.2184,0.3655,1000,7s
+wmt22,en-de,wmt-appraise-z,mqm,A,acc_untied,15,809,7281,31,0.7462,0.5699,0.8065,1000,10s
+wmt22,en-ru,mqm.unb,mqm,A,acc_untied,16,1315,19725,30,0.9448,0.8989,0.9678,1000,21s
+wmt22,en-ru,wmt-appraise-z,mqm,A,acc_untied,16,764,8404,30,0.8759,0.7563,0.8897,1000,11s
+wmt22,zh-en,wmt-appraise-z,mqm,A,acc_untied,12,1118,11180,31,0.686,0.4925,0.7849,1000,14s
+wmt22,zh-en,wmt-z,mqm,A,acc_untied,12,1875,16057,31,-0.0108,-0.2991,0.3204,1000,15s
+wmt23,en-de,da-sqm,mqm,A,acc_untied,12,460,5520,68,0.449,0.3506,0.5352,1000,20s
+wmt23,en-de,esa-authors-1,mqm,A,acc_untied,12,156,1872,68,0.3286,0.094,0.4877,1000,11s
+wmt23,en-de,esa-authors-2,mqm,A,acc_untied,12,156,1872,68,0.2663,0.0888,0.45,1000,11s
+wmt23,zh-en,da-sqm,mqm,A,acc_untied,15,884,13260,68,0.4021,0.273,0.5022,1000,42s
