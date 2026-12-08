@@ -19,4 +19,4 @@ archive/
 .pytest_tmp/
 # Core dumps (contain process memory and environment; never commit)
 core.*
-.venv/
+.venv

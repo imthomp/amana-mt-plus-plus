@@ -1,0 +1,10 @@
+# Justified exceptions to repokit checks (2026-12-08).
+[[exception]]
+check = "tidy.big_untracked"
+path = ""
+reason = "code_check/ holds AmanaMT v2 audit/provenance snapshots (gitignored, documented in README); kept in backed-up home on purpose, /nobackup is not backed up (Isaac, 2026-12-08)"
+
+[[exception]]
+check = "tidy.root_tracked"
+path = "PLAN.md"
+reason = "PLAN.md is referenced from the notes and handoffs by its root path"
