@@ -10,6 +10,14 @@ import math
 GPU_BY_HOST = (("cs-2-", "H100"), ("cs-1-", "A100"), ("dw-", "A100"), ("m13h-", "H200"), ("m9", "CPU"))
 
 
+def meta_files(d) -> list:
+    """Shard metas of one metric dir: meta-shardXXXofYYY.json, or meta.json from an unsharded run (stage-1 runs
+    before sharding; the first stage-1 audit with this script listed 12 complete metrics as in progress)."""
+    from pathlib import Path
+    d = Path(d)
+    return sorted(d.glob("meta-*.json")) + ([d / "meta.json"] if (d / "meta.json").exists() else [])
+
+
 def gpu_class(host: str) -> str:
     for prefix, cls in GPU_BY_HOST:
         if host.startswith(prefix):

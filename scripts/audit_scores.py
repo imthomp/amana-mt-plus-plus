@@ -4,7 +4,6 @@ Metrics whose shard metas are not all complete are listed as in progress, not fa
 Writes results/score_audit_<stage>.json (one file per stage, overwritten as a whole).
 Usage: python -I scripts/audit_scores.py <scores stage dir> <items texts.parquet>
 """
-import glob
 import hashlib
 import json
 import sys
@@ -13,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from amanamt.scoreaudit import audit_metric  # noqa: E402
+from amanamt.scoreaudit import audit_metric, meta_files  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,7 +32,7 @@ def main(stage: Path, items: Path):
     out = {"stage": stage.name, "items": str(items), "items_sha256": isha, "n_items": len(items_keys),
            "n_null_ref": len(null_ref), "metrics": {}, "in_progress": []}
     for d in sorted(p for p in stage.iterdir() if p.is_dir()):
-        metas = [json.load(open(f)) for f in sorted(glob.glob(str(d / "meta-*.json")))]
+        metas = [json.load(open(f)) for f in meta_files(d)]
         n = metas[0].get("nshards") if metas else None
         if not metas or len(metas) < n or not all(m.get("complete") for m in metas):
             out["in_progress"].append(d.name)

@@ -47,3 +47,12 @@ def test_lexical_metrics_may_mix_cpu_and_gpu_hosts():
 def test_incomplete_or_missing_shard_fails():
     r = audit_metric([_meta(0, complete=False)], _scores([("a", 1.0), ("b", 2.0), ("c", None)]), KEYS, {"c"}, "S")
     assert not r["pass"]
+
+
+def test_meta_files_accepts_unsharded_meta(tmp_path):
+    # Unsharded stage-1 runs wrote meta.json; the audit listed 12 complete metrics as in progress (2026-12-07).
+    from amanamt.scoreaudit import meta_files
+    (tmp_path / "meta.json").write_text("{}")
+    assert meta_files(tmp_path) == [tmp_path / "meta.json"]
+    (tmp_path / "meta-shard000of002.json").write_text("{}")
+    assert len(meta_files(tmp_path)) == 2

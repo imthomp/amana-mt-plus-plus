@@ -1,0 +1,415 @@
+{
+ "stage": "stage1_wmt10-18",
+ "items": "/home/it238/nobackup/archive/amanamt_bench/text/texts.parquet",
+ "items_sha256": "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0",
+ "n_items": 1085101,
+ "n_null_ref": 0,
+ "metrics": {
+  "BERTScore": {
+   "metric": "BERTScore",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 8,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 1.0000007152557373
+  },
+  "BLEU": {
+   "metric": "BLEU",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "unknown:m8-18-1"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 100.00000000000004
+  },
+  "BLEURT-20": {
+   "metric": "BLEURT-20",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": -0.10453633964061737,
+   "score_max": 1.6288549900054932
+  },
+  "COMET-20": {
+   "metric": "COMET-20",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": -2.448601722717285,
+   "score_max": 1.3342320919036865
+  },
+  "COMET-20-QE": {
+   "metric": "COMET-20-QE",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "H100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": -2.4088785648345947,
+   "score_max": 1.2139226198196411
+  },
+  "COMET-22": {
+   "metric": "COMET-22",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.1203223466873169,
+   "score_max": 0.997226893901825
+  },
+  "CometKiwi-22": {
+   "metric": "CometKiwi-22",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.14448729157447815,
+   "score_max": 0.9219452142715454
+  },
+  "CometKiwi-23-XL": {
+   "metric": "CometKiwi-23-XL",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 4,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": -0.1537540853023529,
+   "score_max": 1.0246907472610474
+  },
+  "CometKiwi-23-XXL": {
+   "metric": "CometKiwi-23-XXL",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 12,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": -0.0625612810254097,
+   "score_max": 1.007473111152649
+  },
+  "MetricX-23-QE-XL": {
+   "metric": "MetricX-23-QE-XL",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 4,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 25.0
+  },
+  "MetricX-23-XL": {
+   "metric": "MetricX-23-XL",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 4,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 25.0
+  },
+  "MetricX-24-L": {
+   "metric": "MetricX-24-L",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 25.0
+  },
+  "MetricX-24-L-QE": {
+   "metric": "MetricX-24-L-QE",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 25.0
+  },
+  "MetricX-24-XL": {
+   "metric": "MetricX-24-XL",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 2,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 25.0
+  },
+  "MetricX-24-XL-QE": {
+   "metric": "MetricX-24-XL-QE",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 25.0
+  },
+  "MetricX-24-XXL": {
+   "metric": "MetricX-24-XXL",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 4,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 25.0
+  },
+  "MetricX-24-XXL-QE": {
+   "metric": "MetricX-24-XXL-QE",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 3,
+   "gpu": [
+    "A100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 25.0
+  },
+  "TER": {
+   "metric": "TER",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 8,
+   "gpu": [
+    "unknown:m8-17-1",
+    "unknown:m8-19-1",
+    "unknown:m8-19-11",
+    "unknown:m8-19-3",
+    "unknown:m8-19-9"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 10200.0
+  },
+  "UniTE": {
+   "metric": "UniTE",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "H100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.08949042856693268,
+   "score_max": 1.036097764968872
+  },
+  "chrF": {
+   "metric": "chrF",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "unknown:m8-18-1"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 100.0
+  },
+  "chrF++": {
+   "metric": "chrF++",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 1,
+   "gpu": [
+    "unknown:m8-18-6"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": 0.0,
+   "score_max": 100.0
+  },
+  "xCOMET-XL": {
+   "metric": "xCOMET-XL",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 8,
+   "gpu": [
+    "H100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": -0.0783243477344513,
+   "score_max": 1.0
+  },
+  "xCOMET-XL-QE": {
+   "metric": "xCOMET-XL-QE",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 8,
+   "gpu": [
+    "H100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": -0.07045409083366394,
+   "score_max": 1.0
+  },
+  "xCOMET-XXL": {
+   "metric": "xCOMET-XXL",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 14,
+   "gpu": [
+    "H100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": -0.03286324813961983,
+   "score_max": 1.0
+  },
+  "xCOMET-XXL-QE": {
+   "metric": "xCOMET-XXL-QE",
+   "pass": true,
+   "problems": [],
+   "n_keys": 1085101,
+   "n_null": 0,
+   "nshards": 14,
+   "gpu": [
+    "H100"
+   ],
+   "items_sha256": [
+    "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+   ],
+   "score_min": -0.03633410483598709,
+   "score_max": 1.0
+  }
+ },
+ "in_progress": [],
+ "all_pass": true
+}
