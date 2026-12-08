@@ -1,0 +1,199 @@
+"""Error-level fidelity of ESA spans to MQM spans, WMT23 en-de (development year; Isaac 2026-12-08).
+
+Third level after metric rankings (RQ1/RQ3) and segment-level ordering (segment_fidelity.py): does a span protocol mark
+the same errors, with the same severity, as expert MQM on the same outputs? Descriptive secondary output (rules §3).
+
+Sources, all on the same WMT23 en-de outputs (system x mtme line):
+  mqm        official WMT23 MQM (mtme human-scores/en-de.mqm.merged.seg.rating; target-side errors, end-exclusive
+             character offsets; critical -> major, because ESA has only minor/major; neutral and zero-length dropped)
+  esa1/esa2  the ESA authors' two ESA rounds (Kocmi et al. 2024; wmt-conference/ErrorSpanAnnotation,
+             campaign-ruction-rc5: 240315rc5ESA / 240520rc6ESA). Spans are end-INCLUSIVE character offsets (checked
+             2026-12-08: 85% of ends fall on a word boundary read inclusively vs 22% exclusively). "missing" spans
+             mark omissions and have no position: counted per output, not in character overlap.
+  mqm_esa    the ESA authors' own MQM campaign on the same items (240315rc5MQM), a second MQM annotation from
+             another annotator pool: the MQM-vs-MQM reference.
+Mapping: batch item (documentID, targetID, itemID) -> "_item" = system | mtme line | doc. Validated 2026-12-08: the
+batch texts equal the mtme lines for all 2,705 TGT items, and the mapped CSV scores reproduce the authors' published
+en-de.ESA-{1,2}.seg.score on all but a handful of rows (outputs annotated twice; the first annotation is kept here).
+
+Per pair (X, G), on outputs labelled by both, with G as reference:
+  error presence    share of outputs where X and G agree on "has any target error" and on "has a major error";
+                    Cohen's kappa for both
+  character spans   micro precision / recall / F1 of X's marked characters against G's (all severities; and major)
+  severity          on characters both mark, share with the same severity
+  span-derived      item-grouped untied pairwise accuracy (amanamt.pairwise) against G's MQM-weighted score of
+  score             X's holistic score and of X's span-derived score (-(minor + 5 x major); omissions count as major)
+95% CIs: bootstrap over source segments (mtme lines), 1,000 draws, seed 20261208.
+Writes results/error_level_dev.csv. Development diagnostics; WMT24 en-es only after the final test.
+Usage: python -I scripts/error_level_fidelity.py <esa_spans dir> <mt-metrics-eval-v2 root> [--n-boot 1000]
+"""
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from amanamt.holdback import check  # noqa: E402
+from amanamt.pairwise import ItemPairs  # noqa: E402
+
+SEED = 20261208
+WEIGHT = {"minor": 1, "major": 5}
+
+
+def esa_spans(raw: str):
+    """ESA/Appraise span list -> ([(start, end_exclusive, severity)], n_omissions). Ends are inclusive in the export."""
+    spans, omit = [], 0
+    for s in json.loads(raw or "[]"):
+        sev = "major" if s.get("severity") in ("major", "critical") else "minor"
+        if s.get("start_i") == "missing" or s.get("end_i") == "missing":
+            omit += 1 if sev == "major" else 0
+            spans.append((None, None, sev))
+            continue
+        a, e = int(s["start_i"]), int(s["end_i"]) + 1
+        if e > a:
+            spans.append((a, e, sev))
+    return spans, omit
+
+
+def mqm_spans(raw: str):
+    """mtme MQM rating JSON -> [(start, end_exclusive, severity)], target side only; critical -> major."""
+    out = []
+    for e in json.loads(raw)["errors"]:
+        sev = {"critical": "major", "major": "major", "minor": "minor"}.get(e["severity"])
+        if e.get("is_source_error") or sev is None or e["end"] <= e["start"]:
+            continue
+        out.append((e["start"], e["end"], sev))
+    return out
+
+
+def char_map(spans):
+    """{char index: severity}; a character inside a major and a minor span counts as major."""
+    m = {}
+    for a, e, sev in spans:
+        if a is None:
+            continue
+        for i in range(a, e):
+            if m.get(i) != "major":
+                m[i] = sev
+    return m
+
+
+def span_score(spans):
+    """MQM-style score from spans (higher is better); positionless omissions included."""
+    return -float(sum(WEIGHT[s] for _, _, s in spans))
+
+
+def kappa(x, y):
+    x, y = np.asarray(x, bool), np.asarray(y, bool)
+    po = (x == y).mean(); pe = x.mean() * y.mean() + (1 - x.mean()) * (1 - y.mean())
+    return float((po - pe) / (1 - pe)) if pe < 1 else float("nan")
+
+
+def load_esa(D: Path, batch: str, scores: str):
+    """{(system, line): (score, spans)}; first annotation kept when an output was annotated twice."""
+    m = {}
+    for b in json.load(open(D / batch)):
+        for i in b["items"]:
+            if i["itemType"] == "TGT" and "_item" in i:
+                s, n, _ = [x.strip() for x in i["_item"].split("|")]
+                m.setdefault((i["documentID"], i["targetID"], int(i["itemID"])), set()).add((s, int(n)))
+    out, dup = {}, 0
+    for r in csv.reader(open(D / scores)):
+        if r[3] != "TGT":
+            continue
+        v = m.get((r[7], r[1], int(r[2])))
+        if not v or len(v) != 1:
+            continue
+        (s, n), = v
+        if (s, n) in out:
+            dup += 1; continue
+        out[(s, n)] = (float(r[6]), esa_spans(r[9])[0])
+    return out, dup
+
+
+def load_mqm(MT: Path):
+    out, cnt = {}, {}
+    for line in open(MT / "wmt23/human-scores/en-de.mqm.merged.seg.rating"):
+        f = line.rstrip("\n").split("\t"); s = f[0]; cnt[s] = cnt.get(s, -1) + 1
+        if f[1] != "None":
+            sp = mqm_spans(f[1]); out[(s, cnt[s])] = (span_score(sp), sp)
+    return out
+
+
+def compare(X, G, rng, n_boot):
+    keys = sorted(set(X) & set(G))
+    systems = sorted({s for s, _ in keys}); lines = sorted({n for _, n in keys})
+    si = {s: i for i, s in enumerate(systems)}; li = {n: i for i, n in enumerate(lines)}
+    seg = np.array([li[n] for _, n in keys])
+    anyx = np.array([len(X[k][1]) > 0 for k in keys])   # omissions count as errors
+    anyg = np.array([len(G[k][1]) > 0 for k in keys])
+    majx = np.array([any(s == "major" for _, _, s in X[k][1]) for k in keys])
+    majg = np.array([any(s == "major" for _, _, s in G[k][1]) for k in keys])
+    per = np.zeros((len(keys), 7))   # inter, nx, ng, inter_major, nx_major, ng_major, same_severity
+    for j, k in enumerate(keys):
+        cx, cg = char_map(X[k][1]), char_map(G[k][1])
+        both = cx.keys() & cg.keys()
+        per[j] = (len(both), len(cx), len(cg),
+                  sum(cx[i] == "major" and cg[i] == "major" for i in both),
+                  sum(v == "major" for v in cx.values()), sum(v == "major" for v in cg.values()),
+                  sum(cx[i] == cg[i] for i in both))
+    gold = np.full((len(systems), len(lines)), np.nan); hol = gold.copy(); spn = gold.copy()
+    for k in keys:
+        gold[si[k[0]], li[k[1]]] = G[k][0]; hol[si[k[0]], li[k[1]]] = X[k][0]; spn[si[k[0]], li[k[1]]] = span_score(X[k][1])
+
+    def stats(w_out, w_seg):
+        S = (per * w_out[:, None]).sum(0)
+        p, r = S[0] / S[1] if S[1] else np.nan, S[0] / S[2] if S[2] else np.nan
+        pm, rm = S[3] / S[4] if S[4] else np.nan, S[3] / S[5] if S[5] else np.nan
+        f = lambda a, b: 2 * a * b / (a + b) if a + b else np.nan  # noqa: E731
+        wsum = w_out.sum()
+        return dict(agree_any=float((w_out * (anyx == anyg)).sum() / wsum),
+                    agree_major=float((w_out * (majx == majg)).sum() / wsum),
+                    char_p=p, char_r=r, char_f1=f(p, r), major_p=pm, major_r=rm, major_f1=f(pm, rm),
+                    sev_agree=S[6] / S[0] if S[0] else np.nan,
+                    acc_holistic=ItemPairs(gold, hol).acc_untied(w_seg),
+                    acc_spans=ItemPairs(gold, spn).acc_untied(w_seg))
+    point = stats(np.ones(len(keys)), None)
+    point["kappa_any"], point["kappa_major"] = kappa(anyx, anyg), kappa(majx, majg)
+    bs = []
+    for _ in range(n_boot):
+        w_seg = np.bincount(rng.integers(0, len(lines), len(lines)), minlength=len(lines)).astype(float)
+        bs.append(stats(w_seg[seg], w_seg))
+    row = dict(n_outputs=len(keys), n_systems=len(systems), n_segments=len(lines),
+               share_x_any=round(float(anyx.mean()), 4), share_g_any=round(float(anyg.mean()), 4))
+    for k, v in point.items():
+        row[k] = round(float(v), 4)
+        if k in bs[0]:
+            b = np.array([d[k] for d in bs], float)
+            row[k + "_lo"], row[k + "_hi"] = (round(float(np.nanquantile(b, q)), 4) for q in (.025, .975))
+    return row
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("esa"); ap.add_argument("mtme"); ap.add_argument("--n-boot", type=int, default=1000)
+    a = ap.parse_args()
+    check("wmt23")
+    D, MT = Path(a.esa), Path(a.mtme)
+    src = {"mqm": load_mqm(MT)}
+    dups = {}
+    for name, batch, scores in (("esa1", "batches_wmt23_en-de_esa.json", "240315rc5ESA.scores.csv"),
+                                ("esa2", "batches_wmt23_en-de_esa.json", "240520rc6ESA.scores.csv"),
+                                ("mqm_esa", "batches_wmt23_en-de_mqm.json", "240315rc5MQM.scores.csv")):
+        src[name], dups[name] = load_esa(D, batch, scores)
+    rng = np.random.default_rng(SEED)
+    rows = []
+    for x, g in (("esa1", "mqm"), ("esa2", "mqm"), ("mqm_esa", "mqm"), ("esa1", "esa2"), ("esa1", "mqm_esa")):
+        r = dict(x=x, reference=g, **compare(src[x], src[g], rng, a.n_boot), dup_x=dups.get(x, 0), n_boot=a.n_boot)
+        rows.append(r); print(r, flush=True)
+    out = Path(__file__).resolve().parents[1] / "results" / "error_level_dev.csv"
+    with open(out, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    print("wrote", out)
+
+
+if __name__ == "__main__":
+    main()

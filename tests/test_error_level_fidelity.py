@@ -1,0 +1,38 @@
+import importlib.util
+import sys
+from pathlib import Path
+
+import numpy as np
+
+spec = importlib.util.spec_from_file_location(
+    "error_level_fidelity", Path(__file__).resolve().parents[1] / "scripts" / "error_level_fidelity.py")
+ef = importlib.util.module_from_spec(spec); sys.modules["error_level_fidelity"] = ef; spec.loader.exec_module(ef)
+
+
+def test_esa_spans_end_inclusive_and_omissions():
+    raw = '[{"start_i":2,"end_i":4,"severity":"minor"},{"start_i":"missing","end_i":"missing","severity":"major"}]'
+    spans, omit = ef.esa_spans(raw)
+    assert spans == [(2, 5, "minor"), (None, None, "major")] and omit == 1
+    assert ef.span_score(spans) == -6.0
+
+
+def test_mqm_spans_target_side_critical_to_major():
+    raw = ('{"errors": [{"start": 0, "end": 3, "severity": "critical", "is_source_error": false},'
+           '{"start": 1, "end": 2, "severity": "minor", "is_source_error": true},'
+           '{"start": 4, "end": 4, "severity": "minor", "is_source_error": false},'
+           '{"start": 5, "end": 7, "severity": "neutral", "is_source_error": false}]}')
+    assert ef.mqm_spans(raw) == [(0, 3, "major")]
+
+
+def test_char_map_major_wins_and_skips_omissions():
+    m = ef.char_map([(0, 3, "minor"), (2, 4, "major"), (None, None, "major")])
+    assert m == {0: "minor", 1: "minor", 2: "major", 3: "major"}
+
+
+def test_compare_identical_sources_is_perfect():
+    X = {("a", 0): (90.0, [(0, 3, "minor")]), ("b", 0): (40.0, [(0, 5, "major")]),
+         ("a", 1): (100.0, []), ("b", 1): (70.0, [(2, 4, "minor")])}
+    G = {k: (ef.span_score(v[1]), v[1]) for k, v in X.items()}
+    r = ef.compare(X, G, np.random.default_rng(0), 5)
+    assert r["char_f1"] == 1.0 and r["sev_agree"] == 1.0 and r["agree_any"] == 1.0
+    assert r["acc_spans"] == 1.0 and r["acc_holistic"] == 1.0
