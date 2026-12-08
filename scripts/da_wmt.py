@@ -35,44 +35,17 @@ import collections
 import csv
 import gzip
 import hashlib
-import io
 import json
 import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from amanamt.daparse import FIELDS, records, row  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 X, X16, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
-SALT = "amanamt++-da"
-FIELDS = ["year", "campaign", "level", "lp", "protocol", "pool", "primary", "annotator", "item",
-          "group", "system", "type", "score", "time"]
 rows, inputs = [], []
-
-def anon(year, campaign, wid):
-    return hashlib.sha256(f"{SALT}|{year}|{campaign}|{wid}".encode()).hexdigest()[:12]
-
-def opener(p):
-    return io.TextIOWrapper(gzip.open(p), encoding="utf-8", newline="") if p.suffix == ".gz" \
-        else open(p, encoding="utf-8", newline="")
-
-def campaign_of(year, path):
-    s = str(path)
-    if year == 2016:
-        if "DA-seg-anon" in s: return "seg", "seg", "crowd-mturk", 1
-        return "sys", "sys", "crowd-mturk", 1
-    if year == 2017:
-        if "anon-proc-hits-seg" in s: return "seg", "seg", "crowd-mturk", 1
-        if "sys-mturk" in s: return "sys-mturk", "sys", "crowd-mturk", 1
-        if "sys-appraise" in s: return "sys-appraise", "sys", "researcher", 1
-        if "sys-combined" in s: return "sys-combined", "sys", "mixed", 0
-    if year == 2018:
-        return "main", "sys", None, 1  # pool set per row below
-    if year == 2019:
-        name = [p for p in path.parts if "humaneval-newstest2019" in p][0].replace("-humaneval-newstest2019", "")
-        # Turkle: shared-task participants' annotations (WMT19 findings, Barrault et al. 2019, sec. 3)
-        pool = {"appraise": "researcher", "mturk": "crowd-mturk", "turkle": "researcher"}.get(name.split("-")[0], "unspecified")
-        return name, ("doc" if "doclevel" in name else "sys"), pool, 1
-    raise ValueError(path)
 
 PAT = re.compile(r"^(ad|fl)-([a-z]{2})([a-z]{2})-good-stnd(-redup)?\.csv(\.gz)?$")
 files = {}
@@ -89,18 +62,7 @@ for base, year_dirs in ((X16, {2016: "da-human-judgments"}),
 
 for (year, parent, kind, sl, tl), p in sorted(files.items()):
     inputs.append(p)
-    camp, level, pool, primary = campaign_of(year, p)
-    proto = {"ad": "da-adequacy", "fl": "da-fluency"}[kind]
-    fh = opener(p); head = fh.readline(); fh.seek(0)
-    # most files are tab-separated; the WMT19 MTurk document-level files are space-separated
-    reader = csv.DictReader(fh, delimiter="\t") if "\t" in head else \
-        (dict(zip(head.split(), line.split(), strict=True)) for line in list(fh)[1:] if line.strip())  # field counts audited 2026-12-04: 0 mismatches
-    for r in reader:
-        rows.append(dict(year=year, campaign=camp, level=level, lp=f"{sl}-{tl}", protocol=proto,
-                         pool=pool or ("researcher" if r["HITId"] == "NA" else "crowd-mturk"),
-                         primary=primary, annotator=anon(year, camp, r["WorkerId"]),
-                         item=r["sid"], group=r["HITId"], system=r["sys_id"], type=r["type"],
-                         score=r["score"], time=r["time"]))
+    rows += [row(year, p, kind, f"{sl}-{tl}", r) for r in records(p)]
 
 # WMT15: segment-level means only
 d15 = next(X.glob("DAseg-wmt-newstest2015"))

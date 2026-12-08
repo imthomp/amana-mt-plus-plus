@@ -1,0 +1,63 @@
+{
+  "raw_rows": 2067823,
+  "z_rows_2016_19": 2070616,
+  "rows_by_campaign": {
+    "2016|seg|da-adequacy": {
+      "raw": 100300,
+      "z": 100300
+    },
+    "2016|sys|da-adequacy": {
+      "raw": 210000,
+      "z": 210000
+    },
+    "2016|sys|da-fluency": {
+      "raw": 71400,
+      "z": 74200
+    },
+    "2017|seg|da-adequacy": {
+      "raw": 114200,
+      "z": 114200
+    },
+    "2017|sys-appraise|da-adequacy": {
+      "raw": 125693,
+      "z": 125690
+    },
+    "2017|sys-combined|da-adequacy": {
+      "raw": 375325,
+      "z": 375322
+    },
+    "2017|sys-mturk|da-adequacy": {
+      "raw": 249632,
+      "z": 249632
+    },
+    "2018|main|da-adequacy": {
+      "raw": 354803,
+      "z": 354803
+    },
+    "2019|appraise-doclevel|da-adequacy": {
+      "raw": 194625,
+      "z": 194624
+    },
+    "2019|mturk-doclevel|da-adequacy": {
+      "raw": 92326,
+      "z": 92326
+    },
+    "2019|mturk-sntlevel|da-adequacy": {
+      "raw": 131720,
+      "z": 131720
+    },
+    "2019|turkle-sntlevel|da-adequacy": {
+      "raw": 47799,
+      "z": 47799
+    }
+  },
+  "z_campaigns_without_raw": [],
+  "unique_keys_z": 2033720,
+  "unique_keys_raw": 2030927,
+  "joined": 2030120,
+  "joined_share_of_z": 0.9804,
+  "annotator_groups": 9732,
+  "min_r_raw_vs_z": 1.0,
+  "share_r_above_0.999": 1.0,
+  "worker_ids_written": false
+}

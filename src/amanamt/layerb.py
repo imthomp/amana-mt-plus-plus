@@ -10,6 +10,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+# analysis_rules §6a near-duplicates sensitivity: one metric per family, largest available size, reference-based
+# mode where both exist. Judge families (Gemma 4, Qwen3.6) join when judge scores exist.
+ONE_PER_FAMILY = {"COMET-20": "COMET-20", "COMET-22": "COMET-22", "UniTE": "UniTE", "CometKiwi": "CometKiwi-23-XXL",
+                  "xCOMET": "xCOMET-XXL", "MetricX-23": "MetricX-23-XL", "MetricX-24": "MetricX-24-XXL",
+                  "BERTScore": "BERTScore", "BLEURT": "BLEURT-20"}
 OUTPUTS = {"stage1_wmt10-18": "text/judged.parquet", "stage2_wmt19-25": "text_stage2/outputs.parquet"}
 
 
