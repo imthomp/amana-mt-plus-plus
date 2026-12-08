@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "encoder": "microsoft/mdeberta-v3-base",
+  "revision": "a0484667b22365f84929a935b5e50a51f71f159d",
+  "upstream_hash": "microsoft/mdeberta-v3-base_L10_no-idf_version=0.3.12(hug_trans=4.57.6)",
+  "n_compared": 520,
+  "n_missing_refs": 16,
+  "missing_refs_preserved": true,
+  "max_abs_diff": 8.940696716308594e-07,
+  "max_tokens": 512,
+  "n_longest_included": 8
+}
