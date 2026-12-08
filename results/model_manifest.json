@@ -1,66 +1,75 @@
 {
- "Qwen/Qwen3.6-35B-A3B": {
-  "allow_patterns": null,
-  "bytes": 71926859142,
-  "downloaded": "2026-12-02",
-  "revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7"
- },
- "Unbabel/wmt20-comet-da": {
-  "allow_patterns": null,
-  "bytes": 2329882781,
-  "downloaded": "2026-12-02",
-  "revision": "87819f4d6d4f17e0d1752cc9e0ccfa2064997219"
- },
- "Unbabel/wmt20-comet-qe-da": {
-  "allow_patterns": null,
-  "bytes": 2277512843,
-  "downloaded": "2026-12-02",
-  "revision": "2e7ffc84fb67d99cf92506611766463bb9230cfb"
- },
- "Unbabel/wmt22-unite-da": {
-  "allow_patterns": null,
-  "bytes": 2260741153,
-  "downloaded": "2026-12-02",
-  "revision": "35af4df1796053e5808ee099278efa2b4afb8682"
- },
- "google/gemma-4-12B-it": {
-  "allow_patterns": null,
-  "bytes": 23951764514,
-  "downloaded": "2026-12-02",
-  "revision": "43c9d014b231474fa7212dbb48a762566c2b255d"
- },
- "google/gemma-4-31B-it": {
-  "allow_patterns": null,
-  "bytes": 62578686256,
-  "downloaded": "2026-12-02",
-  "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475"
- },
- "google/metricx-23-qe-xl-v2p0": {
-  "allow_patterns": null,
-  "bytes": 14970742096,
-  "downloaded": "2026-12-02",
-  "revision": "c409fbfa0d1dafde5ddefd3e0eccfb333c4ad7d8"
- },
- "google/metricx-23-xl-v2p0": {
-  "allow_patterns": null,
-  "bytes": 14970742093,
-  "downloaded": "2026-12-02",
-  "revision": "891fc5a7c306e46ec4c122bb7c19f2e7c6a7c9ba"
- },
- "google/mt5-xl": {
-  "allow_patterns": [
-   "*.json",
-   "spiece.model",
-   "*.txt"
-  ],
-  "bytes": 4311078,
-  "downloaded": "2026-12-02",
-  "revision": "63fc6450d80515b48e026b69ef2fbbd426433e84"
- },
- "lucadiliello/BLEURT-20": {
-  "allow_patterns": null,
-  "bytes": 2308565177,
-  "downloaded": "2026-12-02",
-  "revision": "e22b9eb071dcb939da9fff08b20a7e746c72a830"
- }
+  "Qwen/Qwen3.6-35B-A3B": {
+    "allow_patterns": null,
+    "bytes": 71926859142,
+    "downloaded": "2026-12-02",
+    "revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7"
+  },
+  "Unbabel/wmt20-comet-da": {
+    "allow_patterns": null,
+    "bytes": 2329882781,
+    "downloaded": "2026-12-02",
+    "revision": "87819f4d6d4f17e0d1752cc9e0ccfa2064997219"
+  },
+  "Unbabel/wmt20-comet-qe-da": {
+    "allow_patterns": null,
+    "bytes": 2277512843,
+    "downloaded": "2026-12-02",
+    "revision": "2e7ffc84fb67d99cf92506611766463bb9230cfb"
+  },
+  "Unbabel/wmt22-unite-da": {
+    "allow_patterns": null,
+    "bytes": 2260741153,
+    "downloaded": "2026-12-02",
+    "revision": "35af4df1796053e5808ee099278efa2b4afb8682"
+  },
+  "google/gemma-4-12B-it": {
+    "allow_patterns": null,
+    "bytes": 23951764514,
+    "downloaded": "2026-12-02",
+    "revision": "43c9d014b231474fa7212dbb48a762566c2b255d"
+  },
+  "google/gemma-4-31B-it": {
+    "allow_patterns": null,
+    "bytes": 62578686256,
+    "downloaded": "2026-12-02",
+    "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475"
+  },
+  "google/metricx-23-qe-xl-v2p0": {
+    "allow_patterns": null,
+    "bytes": 14970742096,
+    "downloaded": "2026-12-02",
+    "revision": "c409fbfa0d1dafde5ddefd3e0eccfb333c4ad7d8"
+  },
+  "google/metricx-23-xl-v2p0": {
+    "allow_patterns": null,
+    "bytes": 14970742093,
+    "downloaded": "2026-12-02",
+    "revision": "891fc5a7c306e46ec4c122bb7c19f2e7c6a7c9ba"
+  },
+  "google/mt5-xl": {
+    "allow_patterns": [
+      "*.json",
+      "spiece.model",
+      "*.txt"
+    ],
+    "bytes": 4311078,
+    "downloaded": "2026-12-02",
+    "revision": "63fc6450d80515b48e026b69ef2fbbd426433e84"
+  },
+  "lucadiliello/BLEURT-20": {
+    "allow_patterns": null,
+    "bytes": 2308565177,
+    "downloaded": "2026-12-02",
+    "revision": "e22b9eb071dcb939da9fff08b20a7e746c72a830"
+  },
+  "_provenance": {
+    "commit": "84b058ee27e022a3b5e4402148d4592144b11f8a",
+    "dirty": true,
+    "cmd": "RETROACTIVE stamp 2026-12-08: file written earlier by scripts/download_models.py; commit below is the stamp-time commit, not the generating one (see git log -- results/model_manifest.json)",
+    "utc": "2026-12-08T23:10:08Z",
+    "host": "login01",
+    "slurm_job": "",
+    "inputs": {}
+  }
 }

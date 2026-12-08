@@ -1,38 +1,47 @@
 {
- "cs-en": {
-  "ambiguous_source": 0,
-  "exact": 500,
-  "multi_system": 44,
-  "n_lines": 500,
-  "n_submitted_systems": 7
- },
- "de-en": {
-  "ambiguous_source": 0,
-  "exact": 500,
-  "multi_system": 143,
-  "n_lines": 500,
-  "n_submitted_systems": 13
- },
- "en-ru": {
-  "ambiguous_source": 0,
-  "exact": 500,
-  "multi_system": 50,
-  "n_lines": 500,
-  "n_submitted_systems": 10
- },
- "fi-en": {
-  "ambiguous_source": 0,
-  "exact": 492,
-  "fuzzy": 8,
-  "multi_system": 96,
-  "n_lines": 500,
-  "n_submitted_systems": 14
- },
- "ru-en": {
-  "ambiguous_source": 0,
-  "exact": 500,
-  "multi_system": 81,
-  "n_lines": 500,
-  "n_submitted_systems": 13
- }
+  "cs-en": {
+    "ambiguous_source": 0,
+    "exact": 500,
+    "multi_system": 44,
+    "n_lines": 500,
+    "n_submitted_systems": 7
+  },
+  "de-en": {
+    "ambiguous_source": 0,
+    "exact": 500,
+    "multi_system": 143,
+    "n_lines": 500,
+    "n_submitted_systems": 13
+  },
+  "en-ru": {
+    "ambiguous_source": 0,
+    "exact": 500,
+    "multi_system": 50,
+    "n_lines": 500,
+    "n_submitted_systems": 10
+  },
+  "fi-en": {
+    "ambiguous_source": 0,
+    "exact": 492,
+    "fuzzy": 8,
+    "multi_system": 96,
+    "n_lines": 500,
+    "n_submitted_systems": 14
+  },
+  "ru-en": {
+    "ambiguous_source": 0,
+    "exact": 500,
+    "multi_system": 81,
+    "n_lines": 500,
+    "n_submitted_systems": 13
+  },
+  "_provenance": {
+    "commit": "84b058ee27e022a3b5e4402148d4592144b11f8a",
+    "dirty": true,
+    "cmd": "RETROACTIVE stamp 2026-12-08: file written earlier by scripts/align_wmt15_da.py; commit below is the stamp-time commit, not the generating one (see git log -- results/wmt15_da_alignment_summary.json)",
+    "utc": "2026-12-08T23:10:15Z",
+    "host": "login01",
+    "slurm_job": "",
+    "inputs": {}
+  }
 }

@@ -1,16 +1,25 @@
 {
- "checks_failed": [],
- "failures": {},
- "info": {
-  "error_rate_like_names_kept_higher_better": [
-   "MTeRater",
-   "MTeRater-Plus",
-   "TerrorCat",
-   "i_letter_BLEU",
-   "i_letter_recall",
-   "meteor-next-hter"
-  ]
- },
- "n_metric_keys": 1966,
- "n_metric_names": 176
+  "checks_failed": [],
+  "failures": {},
+  "info": {
+    "error_rate_like_names_kept_higher_better": [
+      "MTeRater",
+      "MTeRater-Plus",
+      "TerrorCat",
+      "i_letter_BLEU",
+      "i_letter_recall",
+      "meteor-next-hter"
+    ]
+  },
+  "n_metric_keys": 1966,
+  "n_metric_names": 176,
+  "_provenance": {
+    "commit": "84b058ee27e022a3b5e4402148d4592144b11f8a",
+    "dirty": false,
+    "cmd": "RETROACTIVE stamp 2026-12-08: file written earlier by scripts/audit_bench.py; commit below is the stamp-time commit, not the generating one (see git log -- results/audit_bench.json)",
+    "utc": "2026-12-08T23:09:59Z",
+    "host": "login01",
+    "slurm_job": "",
+    "inputs": {}
+  }
 }

@@ -1,92 +1,101 @@
 {
- "lenient": {
-  "cells": 128,
-  "pass": 127,
-  "fail": [
-   "wmt22/sah-ru/wmt-appraise-z"
-  ],
-  "mqm_cells": 20,
-  "mqm_tau_star_eligible": 15,
-  "mqm_not_tau_star_eligible": [
-   "wmt21.news/en-ru",
-   "wmt21.tedtalks/en-ru",
-   "wmt23/he-en",
-   "wmt25/en-ko_KR",
-   "wmt25/ja-zh_CN"
-  ],
-  "minimums_systems_segments_metrics_mqmraters": [
-   4,
-   50,
-   6,
-   2
-  ]
- },
- "recommended": {
-  "cells": 128,
-  "pass": 124,
-  "fail": [
-   "wmt21.flores/zu-xh/wmt-z",
-   "wmt22/en-liv/wmt-appraise",
-   "wmt22/liv-en/wmt-appraise",
-   "wmt22/sah-ru/wmt-appraise-z"
-  ],
-  "mqm_cells": 20,
-  "mqm_tau_star_eligible": 15,
-  "mqm_not_tau_star_eligible": [
-   "wmt21.news/en-ru",
-   "wmt21.tedtalks/en-ru",
-   "wmt23/he-en",
-   "wmt25/en-ko_KR",
-   "wmt25/ja-zh_CN"
-  ],
-  "minimums_systems_segments_metrics_mqmraters": [
-   6,
-   100,
-   8,
-   4
-  ]
- },
- "strict": {
-  "cells": 128,
-  "pass": 108,
-  "fail": [
-   "wmt20/en-de/mqm",
-   "wmt20/en-de/psqm",
-   "wmt20/km-en/wmt-z",
-   "wmt20/ps-en/wmt-z",
-   "wmt21.flores/xh-zu/wmt-z",
-   "wmt21.flores/zu-xh/wmt-z",
-   "wmt22/cs-en/wmt-z",
-   "wmt22/en-cs/wmt-appraise-z",
-   "wmt22/en-liv/wmt-appraise",
-   "wmt22/liv-en/wmt-appraise",
-   "wmt22/sah-ru/wmt-appraise-z",
-   "wmt25/en-ar_EG/esa-merged",
-   "wmt25/en-bho_IN/esa-merged",
-   "wmt25/en-et_EE/esa-merged",
-   "wmt25/en-ja_JP/esa-merged",
-   "wmt25/en-ko_KR/mqm",
-   "wmt25/en-mas_KE/esa-merged",
-   "wmt25/en-uk_UA/esa-merged",
-   "wmt25/en-zh_CN/esa-merged",
-   "wmt25/ja-zh_CN/mqm"
-  ],
-  "mqm_cells": 20,
-  "mqm_tau_star_eligible": 14,
-  "mqm_not_tau_star_eligible": [
-   "wmt20/en-de",
-   "wmt21.news/en-ru",
-   "wmt21.tedtalks/en-ru",
-   "wmt23/he-en",
-   "wmt25/en-ko_KR",
-   "wmt25/ja-zh_CN"
-  ],
-  "minimums_systems_segments_metrics_mqmraters": [
-   8,
-   200,
-   10,
-   4
-  ]
- },
- "non_primary_rows": 74
+  "lenient": {
+    "cells": 128,
+    "pass": 127,
+    "fail": [
+      "wmt22/sah-ru/wmt-appraise-z"
+    ],
+    "mqm_cells": 20,
+    "mqm_tau_star_eligible": 15,
+    "mqm_not_tau_star_eligible": [
+      "wmt21.news/en-ru",
+      "wmt21.tedtalks/en-ru",
+      "wmt23/he-en",
+      "wmt25/en-ko_KR",
+      "wmt25/ja-zh_CN"
+    ],
+    "minimums_systems_segments_metrics_mqmraters": [
+      4,
+      50,
+      6,
+      2
+    ]
+  },
+  "recommended": {
+    "cells": 128,
+    "pass": 124,
+    "fail": [
+      "wmt21.flores/zu-xh/wmt-z",
+      "wmt22/en-liv/wmt-appraise",
+      "wmt22/liv-en/wmt-appraise",
+      "wmt22/sah-ru/wmt-appraise-z"
+    ],
+    "mqm_cells": 20,
+    "mqm_tau_star_eligible": 15,
+    "mqm_not_tau_star_eligible": [
+      "wmt21.news/en-ru",
+      "wmt21.tedtalks/en-ru",
+      "wmt23/he-en",
+      "wmt25/en-ko_KR",
+      "wmt25/ja-zh_CN"
+    ],
+    "minimums_systems_segments_metrics_mqmraters": [
+      6,
+      100,
+      8,
+      4
+    ]
+  },
+  "strict": {
+    "cells": 128,
+    "pass": 108,
+    "fail": [
+      "wmt20/en-de/mqm",
+      "wmt20/en-de/psqm",
+      "wmt20/km-en/wmt-z",
+      "wmt20/ps-en/wmt-z",
+      "wmt21.flores/xh-zu/wmt-z",
+      "wmt21.flores/zu-xh/wmt-z",
+      "wmt22/cs-en/wmt-z",
+      "wmt22/en-cs/wmt-appraise-z",
+      "wmt22/en-liv/wmt-appraise",
+      "wmt22/liv-en/wmt-appraise",
+      "wmt22/sah-ru/wmt-appraise-z",
+      "wmt25/en-ar_EG/esa-merged",
+      "wmt25/en-bho_IN/esa-merged",
+      "wmt25/en-et_EE/esa-merged",
+      "wmt25/en-ja_JP/esa-merged",
+      "wmt25/en-ko_KR/mqm",
+      "wmt25/en-mas_KE/esa-merged",
+      "wmt25/en-uk_UA/esa-merged",
+      "wmt25/en-zh_CN/esa-merged",
+      "wmt25/ja-zh_CN/mqm"
+    ],
+    "mqm_cells": 20,
+    "mqm_tau_star_eligible": 14,
+    "mqm_not_tau_star_eligible": [
+      "wmt20/en-de",
+      "wmt21.news/en-ru",
+      "wmt21.tedtalks/en-ru",
+      "wmt23/he-en",
+      "wmt25/en-ko_KR",
+      "wmt25/ja-zh_CN"
+    ],
+    "minimums_systems_segments_metrics_mqmraters": [
+      8,
+      200,
+      10,
+      4
+    ]
+  },
+  "non_primary_rows": 74,
+  "_provenance": {
+    "commit": "84b058ee27e022a3b5e4402148d4592144b11f8a",
+    "dirty": true,
+    "cmd": "RETROACTIVE stamp 2026-12-08: file written earlier by scripts/cell_coverage.py; commit below is the stamp-time commit, not the generating one (see git log -- results/cell_coverage_summary.json)",
+    "utc": "2026-12-08T23:10:00Z",
+    "host": "login01",
+    "slurm_job": "",
+    "inputs": {}
+  }
 }

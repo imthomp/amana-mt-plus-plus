@@ -4,7 +4,7 @@
     "official": 252923,
     "challenge": 110319
   },
-  "challenge_out_of_scope": "challenge sets have no WMT human evaluation (README: scored by their authors' own code), so they are not judged outputs under analysis_rules \u00a76a",
+  "challenge_out_of_scope": "challenge sets have no WMT human evaluation (README: scored by their authors' own code), so they are not judged outputs under analysis_rules §6a",
   "official_rows": 252923,
   "official_unique_keys": 235506,
   "official_ref_type": {
@@ -67,5 +67,14 @@
     "sme_Latn"
   ],
   "n_judge_lang_names": 71,
-  "human_scores_read": false
+  "human_scores_read": false,
+  "_provenance": {
+    "commit": "84b058ee27e022a3b5e4402148d4592144b11f8a",
+    "dirty": true,
+    "cmd": "RETROACTIVE stamp 2026-12-08: file written earlier by scripts/wmt26_checks.py; commit below is the stamp-time commit, not the generating one (see git log -- results/wmt26_checks.json)",
+    "utc": "2026-12-08T23:10:15Z",
+    "host": "login01",
+    "slurm_job": "",
+    "inputs": {}
+  }
 }

@@ -1,14 +1,23 @@
 {
- "/home/it238/nobackup/archive/mtme/mt-metrics-eval-v2/wmt25/human-scores/en-ko_KR.mqm.seg.score": "5b49fa4043405ed1db28dc51e84c700c553f8072e365626edc899dfd72d61c11",
- "/home/it238/nobackup/archive/mtme/mt-metrics-eval-v2/wmt25/human-scores/ja-zh_CN.mqm.seg.score": "c8514784e498f136f12975e5fd443c4b07d5b0557444e0d71e9d82abab4c96ea",
- "/home/it238/nobackup/archive/wmt_raw/cdesa/CD_ESA_wmt_emea.jsonl": "d703965d95728a6030deeb291f12311de6c14ea68f89fd9256aebb7bf007af16",
- "/home/it238/nobackup/archive/wmt_raw/esa_wmt23/en-de.ESA-1.seg.score": "c55f20661aa3fbf6284ac08538aee37ca1290f8fe8d38004b3b9911dd12b5202",
- "/home/it238/nobackup/archive/wmt_raw/esa_wmt23/en-de.ESA-2.seg.score": "786de01c12d790f0c3fee5103536739f0d9c8118d38bba767af630fd4898459a",
- "/home/it238/nobackup/archive/wmt_raw/esa_wmt23/en-de.MQM-1.seg.score": "48b6ee5e09161e4aff1b2393799bf5bf7a167622c2ce7d99c844c424d1d3e096",
- "/home/it238/nobackup/archive/wmt_raw/wmt24_humeval/w0.csv": "00a350f72e95d5ce1235d75550eaf51f56209bcfcf31a48fae2898604bc918ae",
- "/home/it238/nobackup/archive/wmt_raw/wmt24_humeval/w1.csv": "7e820667be121fa92b22dbdb1ce55ad30bb0ad9d505bdb79811f386583055cb6",
- "/home/it238/nobackup/archive/wmt_raw/wmt24_humeval/w2.csv": "195b00fc3c7233fa4fa674b9d888ca4cc6fb02b2138a571cd7b75951aabaf9f2",
- "/home/it238/nobackup/archive/wmt_raw/wmt24_humeval/w3.csv": "70c8ff2df883ddf32dea7b6cef931912879f53d08dfeebfb7ffb7a1f0d1d0482",
- "/home/it238/nobackup/archive/wmt_raw/wmt25_humeval/wmt25-genmt-humeval.jsonl": "a36ebce10c9ea26f71449933721de3a87e27f6a5b09d96b5daa026eaf1d197ab",
- "/home/it238/nobackup/archive/wmt_raw/wmt25_humeval/wmt25-genmt-humeval_control.jsonl": "bdbf27700af9ec457ae7f81acfd301cd54503b8e5660c6cac5f7c33c9683f9fa"
+  "/home/it238/nobackup/archive/mtme/mt-metrics-eval-v2/wmt25/human-scores/en-ko_KR.mqm.seg.score": "5b49fa4043405ed1db28dc51e84c700c553f8072e365626edc899dfd72d61c11",
+  "/home/it238/nobackup/archive/mtme/mt-metrics-eval-v2/wmt25/human-scores/ja-zh_CN.mqm.seg.score": "c8514784e498f136f12975e5fd443c4b07d5b0557444e0d71e9d82abab4c96ea",
+  "/home/it238/nobackup/archive/wmt_raw/cdesa/CD_ESA_wmt_emea.jsonl": "d703965d95728a6030deeb291f12311de6c14ea68f89fd9256aebb7bf007af16",
+  "/home/it238/nobackup/archive/wmt_raw/esa_wmt23/en-de.ESA-1.seg.score": "c55f20661aa3fbf6284ac08538aee37ca1290f8fe8d38004b3b9911dd12b5202",
+  "/home/it238/nobackup/archive/wmt_raw/esa_wmt23/en-de.ESA-2.seg.score": "786de01c12d790f0c3fee5103536739f0d9c8118d38bba767af630fd4898459a",
+  "/home/it238/nobackup/archive/wmt_raw/esa_wmt23/en-de.MQM-1.seg.score": "48b6ee5e09161e4aff1b2393799bf5bf7a167622c2ce7d99c844c424d1d3e096",
+  "/home/it238/nobackup/archive/wmt_raw/wmt24_humeval/w0.csv": "00a350f72e95d5ce1235d75550eaf51f56209bcfcf31a48fae2898604bc918ae",
+  "/home/it238/nobackup/archive/wmt_raw/wmt24_humeval/w1.csv": "7e820667be121fa92b22dbdb1ce55ad30bb0ad9d505bdb79811f386583055cb6",
+  "/home/it238/nobackup/archive/wmt_raw/wmt24_humeval/w2.csv": "195b00fc3c7233fa4fa674b9d888ca4cc6fb02b2138a571cd7b75951aabaf9f2",
+  "/home/it238/nobackup/archive/wmt_raw/wmt24_humeval/w3.csv": "70c8ff2df883ddf32dea7b6cef931912879f53d08dfeebfb7ffb7a1f0d1d0482",
+  "/home/it238/nobackup/archive/wmt_raw/wmt25_humeval/wmt25-genmt-humeval.jsonl": "a36ebce10c9ea26f71449933721de3a87e27f6a5b09d96b5daa026eaf1d197ab",
+  "/home/it238/nobackup/archive/wmt_raw/wmt25_humeval/wmt25-genmt-humeval_control.jsonl": "bdbf27700af9ec457ae7f81acfd301cd54503b8e5660c6cac5f7c33c9683f9fa",
+  "_provenance": {
+    "commit": "84b058ee27e022a3b5e4402148d4592144b11f8a",
+    "dirty": true,
+    "cmd": "RETROACTIVE stamp 2026-12-08: file written earlier by scripts/data_counts_extra.py; commit below is the stamp-time commit, not the generating one (see git log -- results/data_sources_manifest.json)",
+    "utc": "2026-12-08T23:10:04Z",
+    "host": "login01",
+    "slurm_job": "",
+    "inputs": {}
+  }
 }

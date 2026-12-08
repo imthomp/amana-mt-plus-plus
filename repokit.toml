@@ -9,7 +9,6 @@ check = "tidy.root_tracked"
 path = "PLAN.md"
 reason = "PLAN.md is referenced from the notes and handoffs by its root path"
 
-[[exception]]
-check = "provenance.stamp"
-path = "results/proposal_stats.json"
-reason = "merged SSOT written by ten scripts (read-merge-write); one file-level stamp would be stale after the next merge. Each key traces to its script via the writer list in render_proposal_macros/proposal notes"
+# provenance.stamp: results/proposal_stats.json stays unstamped on purpose (merged SSOT written by ten scripts via
+# read-merge-write; one file-level stamp would be stale after the next merge). Not an [[exception]]: that check reports
+# one finding without a per-file path, so an exception would also hide future unstamped files. Expect 1 warning.

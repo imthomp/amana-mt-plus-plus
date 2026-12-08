@@ -8,5 +8,14 @@
   "missing_refs_preserved": true,
   "max_abs_diff": 8.940696716308594e-07,
   "max_tokens": 512,
-  "n_longest_included": 8
+  "n_longest_included": 8,
+  "_provenance": {
+    "commit": "84b058ee27e022a3b5e4402148d4592144b11f8a",
+    "dirty": true,
+    "cmd": "RETROACTIVE stamp 2026-12-08: file written earlier by mtscore(backends.py BERTScore gate); commit below is the stamp-time commit, not the generating one (see git log -- results/bertscore_gate.json)",
+    "utc": "2026-12-08T23:10:00Z",
+    "host": "login01",
+    "slurm_job": "",
+    "inputs": {}
+  }
 }

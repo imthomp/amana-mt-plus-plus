@@ -29,5 +29,14 @@
     "wmt24": 94873,
     "wmt25": 58699
   },
-  "human_score_values_read": "finite/missing masks only; no values kept"
+  "human_score_values_read": "finite/missing masks only; no values kept",
+  "_provenance": {
+    "commit": "84b058ee27e022a3b5e4402148d4592144b11f8a",
+    "dirty": true,
+    "cmd": "RETROACTIVE stamp 2026-12-08: file written earlier by judge sizing count (commit 2a7b38e); commit below is the stamp-time commit, not the generating one (see git log -- results/judge_coverage_stage2.json)",
+    "utc": "2026-12-08T23:10:05Z",
+    "host": "login01",
+    "slurm_job": "",
+    "inputs": {}
+  }
 }

@@ -1,1135 +1,1144 @@
 {
- "testsets": {
-  "wmt19": {
-   "de-cs": {
-    "segments": 1997,
-    "systems": 11,
-    "rows": 21967,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "de-en": {
-    "segments": 2000,
-    "systems": 17,
-    "rows": 34000,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "de-fr": {
-    "segments": 1701,
-    "systems": 11,
-    "rows": 18711,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-cs": {
-    "segments": 1997,
-    "systems": 12,
-    "rows": 23964,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-de": {
-    "segments": 1997,
-    "systems": 23,
-    "rows": 45931,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-fi": {
-    "segments": 1997,
-    "systems": 13,
-    "rows": 25961,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-gu": {
-    "segments": 998,
-    "systems": 12,
-    "rows": 11976,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-kk": {
-    "segments": 998,
-    "systems": 12,
-    "rows": 11976,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-lt": {
-    "segments": 998,
-    "systems": 13,
-    "rows": 12974,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ru": {
-    "segments": 1997,
-    "systems": 13,
-    "rows": 25961,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-zh": {
-    "segments": 1997,
-    "systems": 13,
-    "rows": 25961,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "fi-en": {
-    "segments": 1996,
-    "systems": 13,
-    "rows": 25948,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "fr-de": {
-    "segments": 1701,
-    "systems": 10,
-    "rows": 17010,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "gu-en": {
-    "segments": 1016,
-    "systems": 13,
-    "rows": 13208,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "kk-en": {
-    "segments": 1000,
-    "systems": 12,
-    "rows": 12000,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "lt-en": {
-    "segments": 1000,
-    "systems": 12,
-    "rows": 12000,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "ru-en": {
-    "segments": 2000,
-    "systems": 15,
-    "rows": 30000,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "zh-en": {
-    "segments": 2000,
-    "systems": 15,
-    "rows": 30000,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   }
+  "testsets": {
+    "wmt19": {
+      "de-cs": {
+        "segments": 1997,
+        "systems": 11,
+        "rows": 21967,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "de-en": {
+        "segments": 2000,
+        "systems": 17,
+        "rows": 34000,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "de-fr": {
+        "segments": 1701,
+        "systems": 11,
+        "rows": 18711,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-cs": {
+        "segments": 1997,
+        "systems": 12,
+        "rows": 23964,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-de": {
+        "segments": 1997,
+        "systems": 23,
+        "rows": 45931,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-fi": {
+        "segments": 1997,
+        "systems": 13,
+        "rows": 25961,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-gu": {
+        "segments": 998,
+        "systems": 12,
+        "rows": 11976,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-kk": {
+        "segments": 998,
+        "systems": 12,
+        "rows": 11976,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-lt": {
+        "segments": 998,
+        "systems": 13,
+        "rows": 12974,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ru": {
+        "segments": 1997,
+        "systems": 13,
+        "rows": 25961,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-zh": {
+        "segments": 1997,
+        "systems": 13,
+        "rows": 25961,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "fi-en": {
+        "segments": 1996,
+        "systems": 13,
+        "rows": 25948,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "fr-de": {
+        "segments": 1701,
+        "systems": 10,
+        "rows": 17010,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "gu-en": {
+        "segments": 1016,
+        "systems": 13,
+        "rows": 13208,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "kk-en": {
+        "segments": 1000,
+        "systems": 12,
+        "rows": 12000,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "lt-en": {
+        "segments": 1000,
+        "systems": 12,
+        "rows": 12000,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "ru-en": {
+        "segments": 2000,
+        "systems": 15,
+        "rows": 30000,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "zh-en": {
+        "segments": 2000,
+        "systems": 15,
+        "rows": 30000,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      }
+    },
+    "wmt20": {
+      "cs-en": {
+        "segments": 664,
+        "systems": 13,
+        "rows": 8632,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "de-en": {
+        "segments": 785,
+        "systems": 14,
+        "rows": 10990,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 2
+      },
+      "en-cs": {
+        "segments": 1418,
+        "systems": 13,
+        "rows": 18434,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-de": {
+        "segments": 1418,
+        "systems": 17,
+        "rows": 24106,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-iu": {
+        "segments": 2971,
+        "systems": 12,
+        "rows": 35652,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ja": {
+        "segments": 1000,
+        "systems": 12,
+        "rows": 12000,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-pl": {
+        "segments": 1000,
+        "systems": 15,
+        "rows": 15000,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ru": {
+        "segments": 2002,
+        "systems": 10,
+        "rows": 20020,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ta": {
+        "segments": 1000,
+        "systems": 16,
+        "rows": 16000,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-zh": {
+        "segments": 1418,
+        "systems": 14,
+        "rows": 19852,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "iu-en": {
+        "segments": 2971,
+        "systems": 12,
+        "rows": 35652,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 2
+      },
+      "ja-en": {
+        "segments": 993,
+        "systems": 11,
+        "rows": 10923,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "km-en": {
+        "segments": 2320,
+        "systems": 8,
+        "rows": 18560,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "pl-en": {
+        "segments": 1001,
+        "systems": 15,
+        "rows": 15015,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "ps-en": {
+        "segments": 2719,
+        "systems": 7,
+        "rows": 19033,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "ru-en": {
+        "segments": 991,
+        "systems": 13,
+        "rows": 12883,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "ta-en": {
+        "segments": 997,
+        "systems": 15,
+        "rows": 14955,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "zh-en": {
+        "segments": 2000,
+        "systems": 18,
+        "rows": 36000,
+        "std_ref": "ref",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      }
+    },
+    "wmt21.news": {
+      "cs-en": {
+        "segments": 1000,
+        "systems": 10,
+        "rows": 10000,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "de-en": {
+        "segments": 1000,
+        "systems": 21,
+        "rows": 21000,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "de-fr": {
+        "segments": 1000,
+        "systems": 10,
+        "rows": 10000,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-cs": {
+        "segments": 1002,
+        "systems": 11,
+        "rows": 11022,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-de": {
+        "segments": 1002,
+        "systems": 29,
+        "rows": 29058,
+        "std_ref": "refC",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 1
+      },
+      "en-ha": {
+        "segments": 1000,
+        "systems": 15,
+        "rows": 15000,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-is": {
+        "segments": 1000,
+        "systems": 12,
+        "rows": 12000,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ja": {
+        "segments": 1000,
+        "systems": 16,
+        "rows": 16000,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ru": {
+        "segments": 1002,
+        "systems": 16,
+        "rows": 16032,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 1
+      },
+      "en-zh": {
+        "segments": 1002,
+        "systems": 31,
+        "rows": 31062,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "fr-de": {
+        "segments": 1026,
+        "systems": 10,
+        "rows": 10260,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "ha-en": {
+        "segments": 997,
+        "systems": 15,
+        "rows": 14955,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "is-en": {
+        "segments": 1000,
+        "systems": 11,
+        "rows": 11000,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "ja-en": {
+        "segments": 1005,
+        "systems": 17,
+        "rows": 17085,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "ru-en": {
+        "segments": 1000,
+        "systems": 12,
+        "rows": 12000,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "zh-en": {
+        "segments": 1948,
+        "systems": 30,
+        "rows": 58440,
+        "std_ref": "refB",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 5
+      }
+    },
+    "wmt21.tedtalks": {
+      "en-de": {
+        "segments": 606,
+        "systems": 26,
+        "rows": 15756,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ru": {
+        "segments": 512,
+        "systems": 15,
+        "rows": 7680,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "zh-en": {
+        "segments": 843,
+        "systems": 30,
+        "rows": 25290,
+        "std_ref": "refB",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      }
+    },
+    "wmt21.flores": {
+      "bn-hi": {
+        "segments": 503,
+        "systems": 10,
+        "rows": 5030,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "hi-bn": {
+        "segments": 509,
+        "systems": 10,
+        "rows": 5090,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "xh-zu": {
+        "segments": 503,
+        "systems": 7,
+        "rows": 3521,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "zu-xh": {
+        "segments": 509,
+        "systems": 6,
+        "rows": 3054,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      }
+    },
+    "wmt22": {
+      "cs-en": {
+        "segments": 1448,
+        "systems": 13,
+        "rows": 18824,
+        "std_ref": "refB",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "cs-uk": {
+        "segments": 1930,
+        "systems": 11,
+        "rows": 21230,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "de-en": {
+        "segments": 1984,
+        "systems": 11,
+        "rows": 21824,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "de-fr": {
+        "segments": 1984,
+        "systems": 7,
+        "rows": 13888,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-cs": {
+        "segments": 2037,
+        "systems": 12,
+        "rows": 24444,
+        "std_ref": "refB",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-de": {
+        "segments": 2037,
+        "systems": 17,
+        "rows": 34629,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-hr": {
+        "segments": 1671,
+        "systems": 10,
+        "rows": 16710,
+        "std_ref": "refA",
+        "empty_ref": 1,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ja": {
+        "segments": 2037,
+        "systems": 14,
+        "rows": 28518,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 2
+      },
+      "en-liv": {
+        "segments": 420,
+        "systems": 6,
+        "rows": 2520,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ru": {
+        "segments": 2037,
+        "systems": 17,
+        "rows": 34629,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-uk": {
+        "segments": 2037,
+        "systems": 10,
+        "rows": 20370,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-zh": {
+        "segments": 2037,
+        "systems": 14,
+        "rows": 28518,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "fr-de": {
+        "segments": 2006,
+        "systems": 9,
+        "rows": 18054,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "ja-en": {
+        "segments": 2008,
+        "systems": 15,
+        "rows": 30120,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "liv-en": {
+        "segments": 420,
+        "systems": 6,
+        "rows": 2520,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "ru-en": {
+        "segments": 2016,
+        "systems": 12,
+        "rows": 24192,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "ru-sah": {
+        "segments": 1123,
+        "systems": 3,
+        "rows": 3369,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "sah-ru": {
+        "segments": 1123,
+        "systems": 3,
+        "rows": 3369,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "uk-cs": {
+        "segments": 2812,
+        "systems": 11,
+        "rows": 30932,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "uk-en": {
+        "segments": 2018,
+        "systems": 10,
+        "rows": 20180,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "zh-en": {
+        "segments": 1875,
+        "systems": 20,
+        "rows": 37500,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 1
+      }
+    },
+    "wmt23": {
+      "cs-uk": {
+        "segments": 2017,
+        "systems": 14,
+        "rows": 28238,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "de-en": {
+        "segments": 549,
+        "systems": 14,
+        "rows": 7686,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-cs": {
+        "segments": 2074,
+        "systems": 16,
+        "rows": 33184,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-de": {
+        "segments": 557,
+        "systems": 14,
+        "rows": 7798,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-he": {
+        "segments": 2074,
+        "systems": 14,
+        "rows": 29036,
+        "std_ref": "refB",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ja": {
+        "segments": 2074,
+        "systems": 17,
+        "rows": 35258,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ru": {
+        "segments": 2074,
+        "systems": 13,
+        "rows": 26962,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 1
+      },
+      "en-uk": {
+        "segments": 2074,
+        "systems": 12,
+        "rows": 24888,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-zh": {
+        "segments": 2074,
+        "systems": 16,
+        "rows": 33184,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "he-en": {
+        "segments": 1910,
+        "systems": 14,
+        "rows": 26740,
+        "std_ref": "refB",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 14
+      },
+      "ja-en": {
+        "segments": 1992,
+        "systems": 18,
+        "rows": 35856,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 3
+      },
+      "ru-en": {
+        "segments": 1723,
+        "systems": 13,
+        "rows": 22399,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "uk-en": {
+        "segments": 1826,
+        "systems": 12,
+        "rows": 21912,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "zh-en": {
+        "segments": 1976,
+        "systems": 17,
+        "rows": 33592,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      }
+    },
+    "wmt23.sent": {
+      "en-de": {
+        "segments": 1950,
+        "systems": 10,
+        "rows": 19500,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      }
+    },
+    "wmt24": {
+      "cs-uk": {
+        "segments": 2317,
+        "systems": 21,
+        "rows": 48657,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 10
+      },
+      "en-cs": {
+        "segments": 998,
+        "systems": 27,
+        "rows": 26946,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 24
+      },
+      "en-de": {
+        "segments": 998,
+        "systems": 28,
+        "rows": 27944,
+        "std_ref": "refB",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 89
+      },
+      "en-es": {
+        "segments": 998,
+        "systems": 24,
+        "rows": 23952,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 10
+      },
+      "en-hi": {
+        "segments": 998,
+        "systems": 20,
+        "rows": 19960,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 1019
+      },
+      "en-is": {
+        "segments": 998,
+        "systems": 21,
+        "rows": 20958,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 1044
+      },
+      "en-ja": {
+        "segments": 998,
+        "systems": 24,
+        "rows": 23952,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 8
+      },
+      "en-ru": {
+        "segments": 998,
+        "systems": 25,
+        "rows": 24950,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 11
+      },
+      "en-uk": {
+        "segments": 998,
+        "systems": 21,
+        "rows": 20958,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 14
+      },
+      "en-zh": {
+        "segments": 998,
+        "systems": 22,
+        "rows": 21956,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 7
+      },
+      "ja-zh": {
+        "segments": 722,
+        "systems": 23,
+        "rows": 16606,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 2
+      }
+    },
+    "wmt25": {
+      "cs-de_DE": {
+        "segments": 457,
+        "systems": 41,
+        "rows": 18737,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "cs-uk_UA": {
+        "segments": 405,
+        "systems": 43,
+        "rows": 17415,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ar_EG": {
+        "segments": 332,
+        "systems": 38,
+        "rows": 12616,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 2
+      },
+      "en-bho_IN": {
+        "segments": 332,
+        "systems": 36,
+        "rows": 11952,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-cs_CZ": {
+        "segments": 384,
+        "systems": 43,
+        "rows": 16512,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-et_EE": {
+        "segments": 332,
+        "systems": 39,
+        "rows": 12948,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-is_IS": {
+        "segments": 332,
+        "systems": 34,
+        "rows": 11288,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 1
+      },
+      "en-it_IT": {
+        "segments": 332,
+        "systems": 34,
+        "rows": 11288,
+        "std_ref": "refA",
+        "empty_ref": 332,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ja_JP": {
+        "segments": 332,
+        "systems": 44,
+        "rows": 14608,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-ko_KR": {
+        "segments": 332,
+        "systems": 37,
+        "rows": 12284,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-mas_KE": {
+        "segments": 332,
+        "systems": 28,
+        "rows": 9296,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 2
+      },
+      "en-ru_RU": {
+        "segments": 332,
+        "systems": 41,
+        "rows": 13612,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-sr_Cyrl_RS": {
+        "segments": 332,
+        "systems": 33,
+        "rows": 10956,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-uk_UA": {
+        "segments": 332,
+        "systems": 43,
+        "rows": 14276,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "en-zh_CN": {
+        "segments": 332,
+        "systems": 39,
+        "rows": 12948,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      },
+      "ja-zh_CN": {
+        "segments": 334,
+        "systems": 42,
+        "rows": 14028,
+        "std_ref": "refA",
+        "empty_ref": 0,
+        "empty_src": 0,
+        "empty_hyp": 0
+      }
+    }
   },
-  "wmt20": {
-   "cs-en": {
-    "segments": 664,
-    "systems": 13,
-    "rows": 8632,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "de-en": {
-    "segments": 785,
-    "systems": 14,
-    "rows": 10990,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 2
-   },
-   "en-cs": {
-    "segments": 1418,
-    "systems": 13,
-    "rows": 18434,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-de": {
-    "segments": 1418,
-    "systems": 17,
-    "rows": 24106,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-iu": {
-    "segments": 2971,
-    "systems": 12,
-    "rows": 35652,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ja": {
-    "segments": 1000,
-    "systems": 12,
-    "rows": 12000,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-pl": {
-    "segments": 1000,
-    "systems": 15,
-    "rows": 15000,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ru": {
-    "segments": 2002,
-    "systems": 10,
-    "rows": 20020,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ta": {
-    "segments": 1000,
-    "systems": 16,
-    "rows": 16000,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-zh": {
-    "segments": 1418,
-    "systems": 14,
-    "rows": 19852,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "iu-en": {
-    "segments": 2971,
-    "systems": 12,
-    "rows": 35652,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 2
-   },
-   "ja-en": {
-    "segments": 993,
-    "systems": 11,
-    "rows": 10923,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "km-en": {
-    "segments": 2320,
-    "systems": 8,
-    "rows": 18560,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "pl-en": {
-    "segments": 1001,
-    "systems": 15,
-    "rows": 15015,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "ps-en": {
-    "segments": 2719,
-    "systems": 7,
-    "rows": 19033,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "ru-en": {
-    "segments": 991,
-    "systems": 13,
-    "rows": 12883,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "ta-en": {
-    "segments": 997,
-    "systems": 15,
-    "rows": 14955,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "zh-en": {
-    "segments": 2000,
-    "systems": 18,
-    "rows": 36000,
-    "std_ref": "ref",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   }
-  },
-  "wmt21.news": {
-   "cs-en": {
-    "segments": 1000,
-    "systems": 10,
-    "rows": 10000,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "de-en": {
-    "segments": 1000,
-    "systems": 21,
-    "rows": 21000,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "de-fr": {
-    "segments": 1000,
-    "systems": 10,
-    "rows": 10000,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-cs": {
-    "segments": 1002,
-    "systems": 11,
-    "rows": 11022,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-de": {
-    "segments": 1002,
-    "systems": 29,
-    "rows": 29058,
-    "std_ref": "refC",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 1
-   },
-   "en-ha": {
-    "segments": 1000,
-    "systems": 15,
-    "rows": 15000,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-is": {
-    "segments": 1000,
-    "systems": 12,
-    "rows": 12000,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ja": {
-    "segments": 1000,
-    "systems": 16,
-    "rows": 16000,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ru": {
-    "segments": 1002,
-    "systems": 16,
-    "rows": 16032,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 1
-   },
-   "en-zh": {
-    "segments": 1002,
-    "systems": 31,
-    "rows": 31062,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "fr-de": {
-    "segments": 1026,
-    "systems": 10,
-    "rows": 10260,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "ha-en": {
-    "segments": 997,
-    "systems": 15,
-    "rows": 14955,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "is-en": {
-    "segments": 1000,
-    "systems": 11,
-    "rows": 11000,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "ja-en": {
-    "segments": 1005,
-    "systems": 17,
-    "rows": 17085,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "ru-en": {
-    "segments": 1000,
-    "systems": 12,
-    "rows": 12000,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "zh-en": {
-    "segments": 1948,
-    "systems": 30,
-    "rows": 58440,
-    "std_ref": "refB",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 5
-   }
-  },
-  "wmt21.tedtalks": {
-   "en-de": {
-    "segments": 606,
-    "systems": 26,
-    "rows": 15756,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ru": {
-    "segments": 512,
-    "systems": 15,
-    "rows": 7680,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "zh-en": {
-    "segments": 843,
-    "systems": 30,
-    "rows": 25290,
-    "std_ref": "refB",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   }
-  },
-  "wmt21.flores": {
-   "bn-hi": {
-    "segments": 503,
-    "systems": 10,
-    "rows": 5030,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "hi-bn": {
-    "segments": 509,
-    "systems": 10,
-    "rows": 5090,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "xh-zu": {
-    "segments": 503,
-    "systems": 7,
-    "rows": 3521,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "zu-xh": {
-    "segments": 509,
-    "systems": 6,
-    "rows": 3054,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   }
-  },
-  "wmt22": {
-   "cs-en": {
-    "segments": 1448,
-    "systems": 13,
-    "rows": 18824,
-    "std_ref": "refB",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "cs-uk": {
-    "segments": 1930,
-    "systems": 11,
-    "rows": 21230,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "de-en": {
-    "segments": 1984,
-    "systems": 11,
-    "rows": 21824,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "de-fr": {
-    "segments": 1984,
-    "systems": 7,
-    "rows": 13888,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-cs": {
-    "segments": 2037,
-    "systems": 12,
-    "rows": 24444,
-    "std_ref": "refB",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-de": {
-    "segments": 2037,
-    "systems": 17,
-    "rows": 34629,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-hr": {
-    "segments": 1671,
-    "systems": 10,
-    "rows": 16710,
-    "std_ref": "refA",
-    "empty_ref": 1,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ja": {
-    "segments": 2037,
-    "systems": 14,
-    "rows": 28518,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 2
-   },
-   "en-liv": {
-    "segments": 420,
-    "systems": 6,
-    "rows": 2520,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ru": {
-    "segments": 2037,
-    "systems": 17,
-    "rows": 34629,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-uk": {
-    "segments": 2037,
-    "systems": 10,
-    "rows": 20370,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-zh": {
-    "segments": 2037,
-    "systems": 14,
-    "rows": 28518,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "fr-de": {
-    "segments": 2006,
-    "systems": 9,
-    "rows": 18054,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "ja-en": {
-    "segments": 2008,
-    "systems": 15,
-    "rows": 30120,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "liv-en": {
-    "segments": 420,
-    "systems": 6,
-    "rows": 2520,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "ru-en": {
-    "segments": 2016,
-    "systems": 12,
-    "rows": 24192,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "ru-sah": {
-    "segments": 1123,
-    "systems": 3,
-    "rows": 3369,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "sah-ru": {
-    "segments": 1123,
-    "systems": 3,
-    "rows": 3369,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "uk-cs": {
-    "segments": 2812,
-    "systems": 11,
-    "rows": 30932,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "uk-en": {
-    "segments": 2018,
-    "systems": 10,
-    "rows": 20180,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "zh-en": {
-    "segments": 1875,
-    "systems": 20,
-    "rows": 37500,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 1
-   }
-  },
-  "wmt23": {
-   "cs-uk": {
-    "segments": 2017,
-    "systems": 14,
-    "rows": 28238,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "de-en": {
-    "segments": 549,
-    "systems": 14,
-    "rows": 7686,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-cs": {
-    "segments": 2074,
-    "systems": 16,
-    "rows": 33184,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-de": {
-    "segments": 557,
-    "systems": 14,
-    "rows": 7798,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-he": {
-    "segments": 2074,
-    "systems": 14,
-    "rows": 29036,
-    "std_ref": "refB",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ja": {
-    "segments": 2074,
-    "systems": 17,
-    "rows": 35258,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ru": {
-    "segments": 2074,
-    "systems": 13,
-    "rows": 26962,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 1
-   },
-   "en-uk": {
-    "segments": 2074,
-    "systems": 12,
-    "rows": 24888,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-zh": {
-    "segments": 2074,
-    "systems": 16,
-    "rows": 33184,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "he-en": {
-    "segments": 1910,
-    "systems": 14,
-    "rows": 26740,
-    "std_ref": "refB",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 14
-   },
-   "ja-en": {
-    "segments": 1992,
-    "systems": 18,
-    "rows": 35856,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 3
-   },
-   "ru-en": {
-    "segments": 1723,
-    "systems": 13,
-    "rows": 22399,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "uk-en": {
-    "segments": 1826,
-    "systems": 12,
-    "rows": 21912,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "zh-en": {
-    "segments": 1976,
-    "systems": 17,
-    "rows": 33592,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   }
-  },
-  "wmt23.sent": {
-   "en-de": {
-    "segments": 1950,
-    "systems": 10,
-    "rows": 19500,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   }
-  },
-  "wmt24": {
-   "cs-uk": {
-    "segments": 2317,
-    "systems": 21,
-    "rows": 48657,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 10
-   },
-   "en-cs": {
-    "segments": 998,
-    "systems": 27,
-    "rows": 26946,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 24
-   },
-   "en-de": {
-    "segments": 998,
-    "systems": 28,
-    "rows": 27944,
-    "std_ref": "refB",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 89
-   },
-   "en-es": {
-    "segments": 998,
-    "systems": 24,
-    "rows": 23952,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 10
-   },
-   "en-hi": {
-    "segments": 998,
-    "systems": 20,
-    "rows": 19960,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 1019
-   },
-   "en-is": {
-    "segments": 998,
-    "systems": 21,
-    "rows": 20958,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 1044
-   },
-   "en-ja": {
-    "segments": 998,
-    "systems": 24,
-    "rows": 23952,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 8
-   },
-   "en-ru": {
-    "segments": 998,
-    "systems": 25,
-    "rows": 24950,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 11
-   },
-   "en-uk": {
-    "segments": 998,
-    "systems": 21,
-    "rows": 20958,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 14
-   },
-   "en-zh": {
-    "segments": 998,
-    "systems": 22,
-    "rows": 21956,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 7
-   },
-   "ja-zh": {
-    "segments": 722,
-    "systems": 23,
-    "rows": 16606,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 2
-   }
-  },
-  "wmt25": {
-   "cs-de_DE": {
-    "segments": 457,
-    "systems": 41,
-    "rows": 18737,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "cs-uk_UA": {
-    "segments": 405,
-    "systems": 43,
-    "rows": 17415,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ar_EG": {
-    "segments": 332,
-    "systems": 38,
-    "rows": 12616,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 2
-   },
-   "en-bho_IN": {
-    "segments": 332,
-    "systems": 36,
-    "rows": 11952,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-cs_CZ": {
-    "segments": 384,
-    "systems": 43,
-    "rows": 16512,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-et_EE": {
-    "segments": 332,
-    "systems": 39,
-    "rows": 12948,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-is_IS": {
-    "segments": 332,
-    "systems": 34,
-    "rows": 11288,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 1
-   },
-   "en-it_IT": {
-    "segments": 332,
-    "systems": 34,
-    "rows": 11288,
-    "std_ref": "refA",
-    "empty_ref": 332,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ja_JP": {
-    "segments": 332,
-    "systems": 44,
-    "rows": 14608,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-ko_KR": {
-    "segments": 332,
-    "systems": 37,
-    "rows": 12284,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-mas_KE": {
-    "segments": 332,
-    "systems": 28,
-    "rows": 9296,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 2
-   },
-   "en-ru_RU": {
-    "segments": 332,
-    "systems": 41,
-    "rows": 13612,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-sr_Cyrl_RS": {
-    "segments": 332,
-    "systems": 33,
-    "rows": 10956,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-uk_UA": {
-    "segments": 332,
-    "systems": 43,
-    "rows": 14276,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "en-zh_CN": {
-    "segments": 332,
-    "systems": 39,
-    "rows": 12948,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   },
-   "ja-zh_CN": {
-    "segments": 334,
-    "systems": 42,
-    "rows": 14028,
-    "std_ref": "refA",
-    "empty_ref": 0,
-    "empty_src": 0,
-    "empty_hyp": 0
-   }
+  "problems": [],
+  "n_texts": 2068224,
+  "n_outputs": 2417766,
+  "n_ref_null": 11181,
+  "verify_checks": 355,
+  "verify_r_min": 0.8351162428965725,
+  "verify_unchecked": [
+    "wmt23.sent en-de no mtme segment scores to check against",
+    "wmt25 en-it_IT WMT25 refA unavailable (all 332 entries are NaN); structural line check only",
+    "wmt25 en-mas_KE low-resource Maasai proxy metrics inconclusive; structural line check only"
+  ],
+  "texts_sha256": "eb8935f78a319c392a6a47ced18b6caba44bdb062649de317d2af80d81fc4065",
+  "human_scores_read": false,
+  "_provenance": {
+    "commit": "84b058ee27e022a3b5e4402148d4592144b11f8a",
+    "dirty": true,
+    "cmd": "RETROACTIVE stamp 2026-12-08: file written earlier by scripts/textbuild_mtme.py; commit below is the stamp-time commit, not the generating one (see git log -- results/textbuild_mtme_summary.json)",
+    "utc": "2026-12-08T23:10:13Z",
+    "host": "login01",
+    "slurm_job": "",
+    "inputs": {}
   }
- },
- "problems": [],
- "n_texts": 2068224,
- "n_outputs": 2417766,
- "n_ref_null": 11181,
- "verify_checks": 355,
- "verify_r_min": 0.8351162428965725,
- "verify_unchecked": [
-  "wmt23.sent en-de no mtme segment scores to check against",
-  "wmt25 en-it_IT WMT25 refA unavailable (all 332 entries are NaN); structural line check only",
-  "wmt25 en-mas_KE low-resource Maasai proxy metrics inconclusive; structural line check only"
- ],
- "texts_sha256": "eb8935f78a319c392a6a47ced18b6caba44bdb062649de317d2af80d81fc4065",
- "human_scores_read": false
 }

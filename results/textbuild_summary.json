@@ -1,47 +1,56 @@
 {
- "2010": {
-  "judged_items": 34916,
-  "mapped": 34916
- },
- "2011": {
-  "judged_items": 28533,
-  "mapped": 26606
- },
- "2012": {
-  "judged_items": 48860,
-  "mapped": 48860
- },
- "2013": {
-  "judged_items": 247579,
-  "mapped": 247579
- },
- "2014": {
-  "judged_items": 114113,
-  "mapped": 114113
- },
- "2015": {
-  "judged_items": 98383,
-  "mapped": 83040
- },
- "2016": {
-  "judged_items": 225757,
-  "mapped": 225757
- },
- "2017": {
-  "judged_items": 206416,
-  "mapped": 202864
- },
- "2018": {
-  "judged_items": 228409,
-  "mapped": 228409
- },
- "n_texts_missing_src": 0,
- "n_texts_missing_ref": 0,
- "n_texts_missing_hyp": 5,
- "n_texts": 1085101,
- "n_judged_rows": 1212144,
- "n_unmapped_rows": 30,
- "n_verify": 1115,
- "n_verify_offset0_not_best": 0,
- "texts_sha256": "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0"
+  "2010": {
+    "judged_items": 34916,
+    "mapped": 34916
+  },
+  "2011": {
+    "judged_items": 28533,
+    "mapped": 26606
+  },
+  "2012": {
+    "judged_items": 48860,
+    "mapped": 48860
+  },
+  "2013": {
+    "judged_items": 247579,
+    "mapped": 247579
+  },
+  "2014": {
+    "judged_items": 114113,
+    "mapped": 114113
+  },
+  "2015": {
+    "judged_items": 98383,
+    "mapped": 83040
+  },
+  "2016": {
+    "judged_items": 225757,
+    "mapped": 225757
+  },
+  "2017": {
+    "judged_items": 206416,
+    "mapped": 202864
+  },
+  "2018": {
+    "judged_items": 228409,
+    "mapped": 228409
+  },
+  "n_texts_missing_src": 0,
+  "n_texts_missing_ref": 0,
+  "n_texts_missing_hyp": 5,
+  "n_texts": 1085101,
+  "n_judged_rows": 1212144,
+  "n_unmapped_rows": 30,
+  "n_verify": 1115,
+  "n_verify_offset0_not_best": 0,
+  "texts_sha256": "83adf809e3dcdbdce0affef38a75b383bae21d72e7b82eac531050aad6e21cb0",
+  "_provenance": {
+    "commit": "84b058ee27e022a3b5e4402148d4592144b11f8a",
+    "dirty": true,
+    "cmd": "RETROACTIVE stamp 2026-12-08: file written earlier by scripts/textbuild.py; commit below is the stamp-time commit, not the generating one (see git log -- results/textbuild_summary.json)",
+    "utc": "2026-12-08T23:10:14Z",
+    "host": "login01",
+    "slurm_job": "",
+    "inputs": {}
+  }
 }

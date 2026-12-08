@@ -59,5 +59,14 @@
   "annotator_groups": 9732,
   "min_r_raw_vs_z": 1.0,
   "share_r_above_0.999": 1.0,
-  "worker_ids_written": false
+  "worker_ids_written": false,
+  "_provenance": {
+    "commit": "84b058ee27e022a3b5e4402148d4592144b11f8a",
+    "dirty": true,
+    "cmd": "RETROACTIVE stamp 2026-12-08: file written earlier by scripts/da_raw.py; commit below is the stamp-time commit, not the generating one (see git log -- results/da_raw_audit.json)",
+    "utc": "2026-12-08T23:10:03Z",
+    "host": "login01",
+    "slurm_job": "",
+    "inputs": {}
+  }
 }
