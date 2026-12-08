@@ -1,0 +1,46 @@
+{
+  "_doc": "Per learned metric: which WMT human labels it was trained on, from its paper/model card (analysis_rules §6, §6a). status yes = trained on that year's human labels for matching pairs; unknown = source ambiguous or undisclosed (excluded from the primary out-of-sample analysis, §6); anything unmatched = no. lps/exclude are fnmatch patterns on 'src-tgt' ISO codes (e.g. '*-en' = into English). Built 2026-12-08 from the papers' text (extracted locally) and, for v2 metrics, the AmanaMT v2 table (arxiv_submission tab:training), which was checked against the same papers.",
+  "families": {
+    "COMET-20": {"metrics": ["COMET-20", "COMET-20-QE"], "rules": [
+      {"years": [2017, 2018, 2019], "label": "DA", "lps": "*", "status": "yes",
+       "source": "Rei et al. 2020 (2020.wmt-1.101) §4.3: 'we use the data from 2017 and 2018 to train and the data from 2019 to validate. Later, for participation in the 2020 shared task, we intend to include the data from 2019'. QE model: §8, same framework with the reference removed; its data are not stated separately, so the DA years are assumed (conservative)."}]},
+    "COMET-22": {"metrics": ["COMET-22"], "rules": [
+      {"years": [2017, 2018, 2019, 2020], "label": "DA", "lps": "*", "status": "yes",
+       "source": "Rei et al. 2022 (2022.wmt-1.52) §3/'Training Data': 'all DA ranging from 2017 to 2020'; v2 tab:training."}]},
+    "UniTE": {"metrics": ["UniTE"], "rules": [
+      {"years": [2017, 2018, 2019, 2020], "label": "DA", "lps": "*", "status": "yes",
+       "source": "HF Unbabel/wmt22-unite-da: 'UniTE architecture but using the same data and hyperparameters from Unbabel/wmt22-comet-da' (= DA 2017-2020, 2022.wmt-1.52)."}]},
+    "CometKiwi-22": {"metrics": ["CometKiwi-22"], "rules": [
+      {"years": [2017, 2018, 2019], "label": "DA", "lps": "*", "status": "yes", "source": "v2 tab:training (Rei et al. 2022 CometKiwi)."},
+      {"years": [2020, 2021], "label": "MQM", "lps": ["en-de", "zh-en", "en-ru"], "status": "yes", "source": "v2 tab:training: MQM 2020-2021."}]},
+    "CometKiwi-23": {"metrics": ["CometKiwi-23-XL", "CometKiwi-23-XXL"], "rules": [
+      {"years": [2017, 2018, 2019, 2020], "label": "DA", "lps": "*", "status": "yes",
+       "source": "v2 tab:training: DA 2017-2020 (the paper gives 2017-2019 in one place and 2017-2020 in another; the later year is used, conservative)."},
+      {"years": [2020, 2021, 2022], "label": "MQM", "lps": ["en-de", "zh-en"], "status": "unknown",
+       "source": "v2 tab:training: MQM en-de, zh-en, years not stated (Rei et al. 2023)."}]},
+    "xCOMET": {"metrics": ["xCOMET-XL", "xCOMET-XL-QE", "xCOMET-XXL", "xCOMET-XXL-QE"], "rules": [
+      {"years": [2017, 2018, 2019, 2020], "label": "DA", "lps": "*", "status": "yes", "source": "v2 tab:training (Guerreiro et al. 2023)."},
+      {"years": [2020, 2021], "label": "MQM", "lps": ["en-de", "zh-en", "en-ru"], "status": "yes", "source": "v2 tab:training: MQM 2020-2022."},
+      {"years": [2022], "label": "MQM", "lps": ["en-de", "zh-en", "en-ru"], "status": "unknown",
+       "source": "v2 tab:training: MQM 2022 with '2022 news held out'; which WMT22 MQM data that excludes is ambiguous, so unknown (conservative)."}]},
+    "MetricX-23": {"metrics": ["MetricX-23-XL", "MetricX-23-QE-XL"], "rules": [
+      {"years": [2015, 2016, 2017, 2018, 2019, 2020], "label": "DA", "lps": "*", "status": "yes",
+       "source": "Juraska et al. 2023 (2023.wmt-1.63) §4: 'finetuned on a combination of DA data from 2015-2020, MQM data from 2020-2021, and synthetic data'; QE variants follow the same procedure."},
+      {"years": [2020, 2021], "label": "MQM", "lps": ["en-de", "zh-en", "en-ru"], "status": "yes", "source": "Same §4 (primary submission)."},
+      {"years": [2021], "label": "DA", "lps": "*", "exclude": ["*-en"], "status": "unknown",
+       "source": "§4.3 (post-submission): adding WMT21 out-of-English DA was 'a potentially better training set'; the released v2p0 checkpoints are only 'most similar to the primary submission' (HF card), so whether v2p0 includes it is not stated."}]},
+    "MetricX-24": {"metrics": ["MetricX-24-L", "MetricX-24-L-QE", "MetricX-24-XL", "MetricX-24-XL-QE", "MetricX-24-XXL", "MetricX-24-XXL-QE"], "rules": [
+      {"years": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022], "label": "DA", "lps": "*", "exclude": ["*-en", "en-zh"], "status": "yes",
+       "source": "v2 tab:training (Juraska et al. 2024): DA 2015-2022 except into-English 2021-22 and en-zh 2022; GitHub README: 'DA and MQM data from WMT'15-'22'."},
+      {"years": [2015, 2016, 2017, 2018, 2019, 2020], "label": "DA", "lps": ["*-en", "en-zh"], "status": "yes", "source": "Same (the exclusions apply to 2021-22 only; en-zh only to 2022)."},
+      {"years": [2021], "label": "DA", "lps": ["en-zh"], "status": "yes", "source": "Same (en-zh excluded in 2022 only)."},
+      {"years": [2021, 2022], "label": "MQM", "lps": ["en-de", "zh-en", "en-ru"], "status": "yes", "source": "v2 tab:training: MQM 2021-2022."}]},
+    "BLEURT-20": {"metrics": ["BLEURT-20"], "rules": [
+      {"years": [2015, 2016, 2017, 2018, 2019], "label": "any", "lps": "*", "status": "yes",
+       "source": "github.com/google-research/bleurt checkpoints.md: 'ratings from the WMT Metrics Shared Task (~430K sentence pairs), collected during years 2015 to 2019'; Pu et al. 2021 (2021.emnlp-main.58) App. A.2: 'We combine all the sentence pairs of WMT 2015 to 2019'."}]},
+    "LLM judges": {"metrics": ["Gemma-4-31B", "Gemma-4-31B-QE", "Gemma-4-12B", "Gemma-4-12B-QE", "Qwen3.6-35B-A3B", "Qwen3.6-35B-A3B-QE"], "rules": [
+      {"years": "all", "label": "any", "lps": "*", "status": "unknown",
+       "source": "Pretraining/post-training data undisclosed; public WMT human labels may be included. Unknown per analysis_rules §6."}]},
+    "Not trained on human labels": {"metrics": ["BLEU", "chrF", "chrF++", "TER", "BERTScore"], "rules": []}
+  }
+}
