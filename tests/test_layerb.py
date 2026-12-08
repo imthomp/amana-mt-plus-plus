@@ -37,12 +37,16 @@ def test_matrix_places_and_orients(tmp_path, monkeypatch):
 
 
 def test_one_per_family_matches_rules():
-    """analysis_rules §6a: the nine non-judge families, each represented by its largest ref-based ranked metric."""
-    from mtscore.registry import METRICS
-
+    """analysis_rules §6a: the nine non-judge families, each represented by its largest reference-based metric."""
     from amanamt.layerb import ONE_PER_FAMILY
-    ranked = {m for m, x in METRICS.items() if x.ranked and x.backend != "judge"}
     assert set(ONE_PER_FAMILY) == {"COMET-20", "COMET-22", "UniTE", "CometKiwi", "xCOMET", "MetricX-23",
                                    "MetricX-24", "BERTScore", "BLEURT"}
-    assert set(ONE_PER_FAMILY.values()) <= ranked
     assert not any(m.endswith("-QE") or "QE-" in m for m in ONE_PER_FAMILY.values())
+
+
+def test_one_per_family_metrics_are_ranked_in_mtscore():
+    import pytest
+    registry = pytest.importorskip("mtscore.registry")   # private package: not installed in CI
+    from amanamt.layerb import ONE_PER_FAMILY
+    ranked = {m for m, x in registry.METRICS.items() if x.ranked and x.backend != "judge"}
+    assert set(ONE_PER_FAMILY.values()) <= ranked
