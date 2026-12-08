@@ -1,0 +1,71 @@
+{
+  "rows": 363242,
+  "rows_by_collection": {
+    "official": 252923,
+    "challenge": 110319
+  },
+  "challenge_out_of_scope": "challenge sets have no WMT human evaluation (README: scored by their authors' own code), so they are not judged outputs under analysis_rules \u00a76a",
+  "official_rows": 252923,
+  "official_unique_keys": 235506,
+  "official_ref_type": {
+    "pseudo": 106545,
+    "native": 83758,
+    "postedit": 50585,
+    "none": 12035
+  },
+  "official_rows_with_human_ref": 134343,
+  "official_keys_with_human_ref": 126704,
+  "unknown_ref_rows_official": 0,
+  "official_self_reference_rows": 8103,
+  "official_mt_equal_to_human_ref": 2529,
+  "official_empty_hyp": 3127,
+  "official_domains": {
+    "news": 71115,
+    "social": 67180,
+    "software": 52231,
+    "speech": 48479,
+    "edu": 7281,
+    "factchecking": 6637
+  },
+  "lang_codes": [
+    "arb_Arab",
+    "arz_Arab",
+    "bel_Cyrl",
+    "ces_Latn",
+    "deu_Latn",
+    "ekk_Latn",
+    "ell_Grek",
+    "eng_Latn",
+    "hin_Deva",
+    "hye_Armn",
+    "ind_Latn",
+    "isl_Latn",
+    "jpn_Jpan",
+    "kaz_Cyrl",
+    "kor_Hang",
+    "lij_Latn",
+    "lld_Latn",
+    "rus_Cyrl",
+    "sme_Latn",
+    "tha_Thai",
+    "ukr_Cyrl",
+    "vie_Latn",
+    "zho_Hans",
+    "zho_Hant_TW"
+  ],
+  "judge_missing_lang_names": [],
+  "spm_targets": [
+    "jpn_Jpan",
+    "tha_Thai",
+    "zho_Hans",
+    "zho_Hant_TW"
+  ],
+  "targets_outside_encoder_pretraining": [
+    "arz_Arab",
+    "lij_Latn",
+    "lld_Latn",
+    "sme_Latn"
+  ],
+  "n_judge_lang_names": 71,
+  "human_scores_read": false
+}
