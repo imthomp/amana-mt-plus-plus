@@ -1,0 +1,33 @@
+{
+  "stage2_units": 2068228,
+  "stage2_units_labelled": 1212892,
+  "stage2_long_tail_units": 5316,
+  "stage2_long_tail_units_labelled": 1441,
+  "output_rows": 2417766,
+  "output_rows_labelled": 1405690,
+  "units_by_testset": {
+    "wmt19": 361067,
+    "wmt20": 313509,
+    "wmt21.flores": 15831,
+    "wmt21.news": 245374,
+    "wmt21.tedtalks": 28137,
+    "wmt22": 342424,
+    "wmt23": 299888,
+    "wmt23.sent": 13847,
+    "wmt24": 236280,
+    "wmt25": 211871
+  },
+  "labelled_units_by_testset": {
+    "wmt19": 279581,
+    "wmt20": 205317,
+    "wmt21.flores": 13596,
+    "wmt21.news": 207347,
+    "wmt21.tedtalks": 14985,
+    "wmt22": 216280,
+    "wmt23": 111279,
+    "wmt23.sent": 10935,
+    "wmt24": 94873,
+    "wmt25": 58699
+  },
+  "human_score_values_read": "finite/missing masks only; no values kept"
+}

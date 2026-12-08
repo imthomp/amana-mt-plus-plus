@@ -37,7 +37,12 @@ case ${2:-main} in
     OUT=$T/scores_long
     export HF_HOME=$T/hf
     ;;
-  *) echo "expected main or long" >&2; exit 2;;
+  main-tp2)   # throughput check (2026-12-07): same settings as main but tp=2, own output dir
+    TP=2
+    OUT=$T/scores_tp2
+    export HF_HOME=$T/hf
+    ;;
+  *) echo "expected main, main-tp2 or long" >&2; exit 2;;
 esac
 /usr/bin/time -f "%e s wall, %M KB maxrss" "$V" -m mtscore.judge --metric "$M" --items "$ITEMS" \
   --out "$OUT" --chunk 2000 --tp "$TP" --max-model-len "$MML"
