@@ -39,3 +39,10 @@ def metric_files(mdir):
     """One file per metric: drop -refB duplicates (keep refA / source-only variants)."""
     return {p.name[:-len(".seg.score")]: p for p in sorted(Path(mdir).glob("*.seg.score"))
             if "-refB" not in p.name and not re.search(r"-ref[C-Z]\b", p.name)}
+
+
+def read_human(mt_root, testset, lp, protocol):
+    """Segment-level human scores {system: array} for one protocol; refuses held-out test sets (holdback.check)."""
+    from .holdback import check
+    check(testset)
+    return read_seg(Path(mt_root) / testset / "human-scores" / f"{lp}.{protocol}.seg.score")
