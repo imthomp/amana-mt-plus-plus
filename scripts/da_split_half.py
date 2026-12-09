@@ -18,7 +18,9 @@ split stability, not an MQM-style ceiling.
 Cross-pool: tau_b between full-data vectors on items both pools labelled, common metrics of both
 cells; bootstrap over source lines (B_CROSS).
 Writes results/da_split_half.csv, results/da_cross_pool.csv (rewritten after every year).
-Usage: python -I da_split_half.py <amanamt_bench dir> [nsplit] [b_cross] [years]
+STAT acc_untied (added 2026-12-09): item-grouped untied pairwise accuracy, items grouped by source line; writes
+results/da_{split_half,cross_pool}_acc_untied.csv. Bootstrap reweights lines (same as resampling them).
+Usage: python -I da_split_half.py <amanamt_bench dir> [nsplit] [b_cross] [years] [spearman_flat|acc_untied]
 """
 import collections
 import csv
@@ -37,7 +39,10 @@ B = Path(sys.argv[1])
 NSPLIT = int(sys.argv[2]) if len(sys.argv) > 2 else 200
 B_CROSS = int(sys.argv[3]) if len(sys.argv) > 3 else 1000
 YEARS = [int(y) for y in sys.argv[4].split(",")] if len(sys.argv) > 4 else [2016, 2017, 2018]
-SEED, STAT, COVER = 20261202, "spearman_flat", 0.98
+STAT = sys.argv[5] if len(sys.argv) > 5 else "spearman_flat"   # or acc_untied (RQ1 primary, rules §10.6)
+assert STAT in ("spearman_flat", "acc_untied"), STAT
+SEED, COVER = 20261202, 0.98
+SUFFIX = "" if STAT == "spearman_flat" else f"_{STAT}"
 rng = np.random.default_rng(SEED)
 
 def is_ref(s):
@@ -49,6 +54,35 @@ def corr_vec(lab, X):
     yc = y - y.mean(); Xc = Xs - Xs.mean(1, keepdims=True)
     return (Xc @ yc) / np.sqrt((Xc ** 2).sum(1) * (yc ** 2).sum())
 
+def line_pairs(lines):
+    """All (i, j) item pairs sharing a source line: (pi, pj, pg) with pg = line-group index 0..G-1."""
+    ul, inv = np.unique(lines, return_inverse=True)
+    pi, pj, pg = [], [], []
+    for g in range(len(ul)):
+        ix = np.flatnonzero(inv == g)
+        a, b = np.triu_indices(len(ix), 1)
+        pi.append(ix[a]); pj.append(ix[b]); pg.append(np.full(len(a), g))
+    cat = lambda v: np.concatenate(v) if v else np.array([], int)  # noqa: E731
+    return cat(pi), cat(pj), cat(pg), len(ul)
+
+
+def acc_vec(lab, X, pairs, w=None):
+    """Item-grouped untied pairwise accuracy of each metric row of X against lab (NaN = unlabelled item): per source
+    line, mean over pairs the humans did not tie (metric tie = 1/2); then mean over lines (weights w per line, e.g.
+    bootstrap multiplicities). Same definition as amanamt.pairwise.ItemPairs.acc_untied."""
+    pi, pj, pg, G = pairs
+    dl = lab[pi] - lab[pj]
+    use = np.isfinite(dl) & (dl != 0)
+    pi, pj, pg, dl = pi[use], pj[use], pg[use], dl[use]
+    dX = X[:, pi] - X[:, pj]
+    sc = np.where(dX == 0, 0.5, (np.sign(dX) == np.sign(dl)).astype(float))
+    n = np.bincount(pg, minlength=G).astype(float)
+    w = np.ones(G) if w is None else np.asarray(w, float)
+    rows = (n > 0) & (w > 0)
+    per = np.stack([np.bincount(pg, weights=r, minlength=G) for r in sc])[:, rows] / n[rows]
+    return per @ w[rows] / w[rows].sum()
+
+
 def means(ann, item, score, nitem, keep=None):
     sel = np.ones(len(ann), bool) if keep is None else keep[ann]
     tot = np.bincount(item[sel], score[sel], minlength=nitem); cnt = np.bincount(item[sel], minlength=nitem)
@@ -59,7 +93,7 @@ split_rows, cross_rows = [], []
 def write_outputs():
     for name, rows in (("da_split_half", split_rows), ("da_cross_pool", cross_rows)):
         if rows:
-            with open(ROOT / "results" / f"{name}.csv", "w", newline="") as f:
+            with open(ROOT / "results" / f"{name}{SUFFIX}.csv", "w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 
 for year in YEARS:
@@ -102,7 +136,9 @@ for year in YEARS:
         sign = np.array([-1.0 if LOWER_BETTER.search(m) else 1.0 for m in keep])
         X = np.array([[mets[m][x] for x in items] for m in keep]) * sign[:, None]
         L = means(ann, item, score, len(items))
-        fullvec = corr_vec(L, X)
+        pairs = line_pairs(np.array([ln for _, ln in items])) if STAT == "acc_untied" else None
+        vec = (lambda lab, w=None, X=X, pairs=pairs: acc_vec(lab, X, pairs, w)) if STAT == "acc_untied" else None
+        fullvec = vec(L) if vec else corr_vec(L, X)
         full[ck] = (keep, items, L, X, fullvec)
         taus = []
         if len(aidx) >= 4:
@@ -111,7 +147,7 @@ for year in YEARS:
                 vecs = []
                 for half in (inA, ~inA):
                     H = means(ann, item, score, len(items), half); ok = np.isfinite(H)
-                    vecs.append(corr_vec(H[ok], X[:, ok]))
+                    vecs.append(vec(H) if vec else corr_vec(H[ok], X[:, ok]))
                 taus.append(kendalltau(*vecs).statistic)
         taus = np.array(taus, float)
         split_rows.append(dict(year=year, campaign=camp, pool=pool, lp=lp, protocol=proto, stat=STAT,
@@ -141,10 +177,19 @@ for year in YEARS:
             A, Bv, Xs = L1[i1], L2[i2], X1[c1][:, i1]
             lines = np.array([ln for _, ln in shared]); ul = np.unique(lines)
             by_line = {l: np.where(lines == l)[0] for l in ul}
-            point = kendalltau(corr_vec(A, Xs), corr_vec(Bv, Xs)).statistic
+            if STAT == "acc_untied":
+                pairs = line_pairs(lines)   # line groups are in np.unique order, i.e. ul's order
+                point = kendalltau(acc_vec(A, Xs, pairs), acc_vec(Bv, Xs, pairs)).statistic
+            else:
+                point = kendalltau(corr_vec(A, Xs), corr_vec(Bv, Xs)).statistic
             bs = []
             for _ in range(B_CROSS):
-                sel = np.concatenate([by_line[l] for l in rng.choice(ul, len(ul), replace=True)])
+                draw = rng.choice(len(ul), len(ul), replace=True)
+                if STAT == "acc_untied":
+                    w = np.bincount(draw, minlength=len(ul))
+                    bs.append(kendalltau(acc_vec(A, Xs, pairs, w), acc_vec(Bv, Xs, pairs, w)).statistic)
+                    continue
+                sel = np.concatenate([by_line[ul[d]] for d in draw])
                 bs.append(kendalltau(corr_vec(A[sel], Xs[:, sel]), corr_vec(Bv[sel], Xs[:, sel])).statistic)
             cross_rows.append(dict(year=year, lp=lp, protocol=proto, crowd=camp, researcher=ck2[0], stat=STAT,
                                    n_metrics=len(common), n_shared_items=len(shared), n_shared_lines=len(ul),
