@@ -36,3 +36,13 @@ def test_compare_identical_sources_is_perfect():
     r = ef.compare(X, G, np.random.default_rng(0), 5)
     assert r["char_f1"] == 1.0 and r["sev_agree"] == 1.0 and r["agree_any"] == 1.0
     assert r["acc_spans"] == 1.0 and r["acc_holistic"] == 1.0
+
+
+def test_load_prefill_parses_python_literal(tmp_path):
+    import json
+    b = [{"items": [{"itemType": "TGT", "_item": "sysA | 3 | doc", "mqm": "[{'start_i': 2, 'end_i': 4, 'severity': 'major'}]"},
+                    {"itemType": "TGT", "_item": "sysA | 5 | doc", "mqm": [{"start_i": 0, "end_i": 0, "severity": "minor"}]},
+                    {"itemType": "BAD", "_item": "sysA | 4 | doc", "mqm": "[]"}]}]
+    (tmp_path / "b.json").write_text(json.dumps(b))
+    assert ef.load_prefill(tmp_path, "b.json") == {("sysA", 3): (-5.0, [(2, 5, "major")]),
+                                                   ("sysA", 5): (-1.0, [(0, 1, "minor")])}

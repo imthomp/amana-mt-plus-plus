@@ -10,13 +10,17 @@ Sources, all on the same WMT23 en-de outputs (system x mtme line):
              campaign-ruction-rc5: 240315rc5ESA / 240520rc6ESA). Spans are end-INCLUSIVE character offsets (checked
              2026-12-08: 85% of ends fall on a word boundary read inclusively vs 22% exclusively). "missing" spans
              mark omissions and have no position: counted per output, not in character overlap.
+  esaai1/2   the same authors' AI-assisted ESA rounds (ESA^AI; campaigns named GEMBA in the release:
+             240315rc5GEMBA / 240520rc6GEMBA; mapping reproduces their en-de.ESAAI-{1,2}.seg.score)
+  ai_prefill the AI's pre-filled spans that ESA^AI annotators saw and edited (batch field "mqm"); its "holistic"
+             score is span-derived, so only its span rows and acc_spans mean anything
   mqm_esa    the ESA authors' own MQM campaign on the same items (240315rc5MQM), a second MQM annotation from
              another annotator pool: the MQM-vs-MQM reference.
 Mapping: batch item (documentID, targetID, itemID) -> "_item" = system | mtme line | doc. Validated 2026-12-08: the
 batch texts equal the mtme lines for all 2,705 TGT items, and the mapped CSV scores reproduce the authors' published
 en-de.ESA-{1,2}.seg.score on all but a handful of rows (outputs annotated twice; the first annotation is kept here).
 
-Per pair (X, G), on outputs labelled by both, with G as reference:
+Per pair (X, G), on the outputs every source labels (so rows are comparable), with G as reference:
   error presence    share of outputs where X and G agree on "has any target error" and on "has a major error";
                     Cohen's kappa for both
   character spans   micro precision / recall / F1 of X's marked characters against G's (all severities; and major)
@@ -28,6 +32,7 @@ Writes results/error_level_dev.csv. Development diagnostics; WMT24 en-es only af
 Usage: python -I scripts/error_level_fidelity.py <esa_spans dir> <mt-metrics-eval-v2 root> [--n-boot 1000]
 """
 import argparse
+import ast
 import csv
 import json
 import sys
@@ -114,6 +119,21 @@ def load_esa(D: Path, batch: str, scores: str):
     return out, dup
 
 
+def load_prefill(D: Path, batch: str):
+    """AI pre-filled spans shown to ESA^AI annotators (batch item field "mqm", a Python-literal list; same
+    end-inclusive offsets as the annotations). Score = span-derived (the AI gave no holistic score here)."""
+    out = {}
+    for b in json.load(open(D / batch)):
+        for i in b["items"]:
+            if i["itemType"] == "TGT" and "_item" in i:
+                s, n, _ = [x.strip() for x in i["_item"].split("|")]
+                raw = i.get("mqm") or []
+                raw = ast.literal_eval(raw) if isinstance(raw, str) else raw   # string or already a list
+                sp = esa_spans(json.dumps(raw))[0]
+                out.setdefault((s, int(n)), (span_score(sp), sp))
+    return out
+
+
 def load_mqm(MT: Path):
     out, cnt = {}, {}
     for line in open(MT / "wmt23/human-scores/en-de.mqm.merged.seg.rating"):
@@ -178,15 +198,24 @@ def main():
     a = ap.parse_args()
     check("wmt23")
     D, MT = Path(a.esa), Path(a.mtme)
-    src = {"mqm": load_mqm(MT)}
+    src = {"mqm": load_mqm(MT), "ai_prefill": load_prefill(D, "batches_wmt23_en-de_gemba.json")}
     dups = {}
     for name, batch, scores in (("esa1", "batches_wmt23_en-de_esa.json", "240315rc5ESA.scores.csv"),
                                 ("esa2", "batches_wmt23_en-de_esa.json", "240520rc6ESA.scores.csv"),
+                                ("esaai1", "batches_wmt23_en-de_gemba.json", "240315rc5GEMBA.scores.csv"),
+                                ("esaai2", "batches_wmt23_en-de_gemba.json", "240520rc6GEMBA.scores.csv"),
                                 ("mqm_esa", "batches_wmt23_en-de_mqm.json", "240315rc5MQM.scores.csv")):
         src[name], dups[name] = load_esa(D, batch, scores)
+    # every pair on the same outputs: those all sources label (comparable rows)
+    common = set.intersection(*(set(v) for v in src.values()))
+    src = {k: {o: v[o] for o in common} for k, v in src.items()}
+    print("common outputs", len(common), flush=True)
     rng = np.random.default_rng(SEED)
     rows = []
-    for x, g in (("esa1", "mqm"), ("esa2", "mqm"), ("mqm_esa", "mqm"), ("esa1", "esa2"), ("esa1", "mqm_esa")):
+    pairs = [(x, "mqm") for x in ("esa1", "esa2", "esaai1", "esaai2", "ai_prefill", "mqm_esa")]
+    pairs += [("esa1", "esa2"), ("esaai1", "esaai2"), ("esa1", "mqm_esa"), ("esaai1", "ai_prefill"),
+              ("esaai2", "ai_prefill"), ("esa1", "ai_prefill")]
+    for x, g in pairs:
         r = dict(x=x, reference=g, **compare(src[x], src[g], rng, a.n_boot), dup_x=dups.get(x, 0), n_boot=a.n_boot)
         rows.append(r); print(r, flush=True)
     out = Path(__file__).resolve().parents[1] / "results" / "error_level_dev.csv"
