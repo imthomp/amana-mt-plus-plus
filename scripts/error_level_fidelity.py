@@ -134,20 +134,31 @@ def load_prefill(D: Path, batch: str):
     return out
 
 
-def load_xcomet(path: Path, end_inclusive: bool = False):
-    """xcomet_spans.py output -> {(system, line): (score, spans)}; xCOMET severities minor/major/critical, critical ->
-    major. Offset convention checked on the data before use (word-boundary rates, like ESA and MQM)."""
+def load_xcomet(path: Path, hyp: dict):
+    """xcomet_spans.py output -> {(system, line): (score, spans)}; critical -> major. xCOMET's character offsets
+    include the leading whitespace (or BOM) of the first subword (checked 2026-12-09: span text == hyp[a:z] for 29%
+    of spans, found in hyp for 99.5%); offsets are trimmed to the non-space text, which is what MQM marks."""
     import gzip
     out = {}
     for line in gzip.open(path, "rt"):
         r = json.loads(line)
+        h = hyp[r["key"]]
         sp = []
         for e in r["spans"]:
-            a, z = int(e["start"]), int(e["end"]) + (1 if end_inclusive else 0)
+            a, z = trim(h, int(e["start"]), int(e["end"]))
             if z > a:
                 sp.append((a, z, "major" if e["severity"] in ("major", "critical") else "minor"))
         out[(r["system"], r["line"])] = (r["score"], sp)
     return out
+
+
+def trim(h: str, a: int, z: int):
+    ws = " \t\n\ufeff\u00a0"
+    while a < z and h[a] in ws:
+        a += 1
+    while z > a and h[z - 1] in ws:
+        z -= 1
+    return a, z
 
 
 def load_mqm(MT: Path):
@@ -223,10 +234,14 @@ def main():
                                 ("esaai2", "batches_wmt23_en-de_gemba.json", "240520rc6GEMBA.scores.csv"),
                                 ("mqm_esa", "batches_wmt23_en-de_mqm.json", "240315rc5MQM.scores.csv")):
         src[name], dups[name] = load_esa(D, batch, scores)
-    for m in ("xCOMET-XL", "xCOMET-XXL"):
-        f = Path(a.xcomet_dir) / f"wmt23_en-de.{m}.jsonl.gz"
-        if f.is_file():
-            src[m.lower().replace("-", "_")] = load_xcomet(f)
+    xf = {m: Path(a.xcomet_dir) / f"wmt23_en-de.{m}.jsonl.gz" for m in ("xCOMET-XL", "xCOMET-XXL")}
+    if any(f.is_file() for f in xf.values()):
+        import pandas as pd
+        hyp = pd.read_parquet(Path(a.xcomet_dir).parent / "text_stage2/texts.parquet", columns=["key", "hyp"])
+        hyp = dict(zip(hyp.key, hyp.hyp, strict=True))
+        for m, f in xf.items():
+            if f.is_file():
+                src[m.lower().replace("-", "_")] = load_xcomet(f, hyp)
     # every pair on the same outputs: those all sources label (comparable rows)
     common = set.intersection(*(set(v) for v in src.values()))
     src = {k: {o: v[o] for o in common} for k, v in src.items()}

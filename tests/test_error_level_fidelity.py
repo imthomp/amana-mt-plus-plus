@@ -46,3 +46,10 @@ def test_load_prefill_parses_python_literal(tmp_path):
     (tmp_path / "b.json").write_text(json.dumps(b))
     assert ef.load_prefill(tmp_path, "b.json") == {("sysA", 3): (-5.0, [(2, 5, "major")]),
                                                    ("sysA", 5): (-1.0, [(0, 1, "minor")])}
+
+
+def test_trim_drops_leading_space_and_bom_of_xcomet_spans():
+    h = "﻿Polizei nach außerhalb des Hauses"
+    assert ef.trim(h, 0, 8) == (1, 8)                       # BOM
+    a, z = ef.trim(h, 13, 27)
+    assert h[a:z] == "außerhalb des"
