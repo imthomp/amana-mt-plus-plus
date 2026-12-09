@@ -134,6 +134,22 @@ def load_prefill(D: Path, batch: str):
     return out
 
 
+def load_xcomet(path: Path, end_inclusive: bool = False):
+    """xcomet_spans.py output -> {(system, line): (score, spans)}; xCOMET severities minor/major/critical, critical ->
+    major. Offset convention checked on the data before use (word-boundary rates, like ESA and MQM)."""
+    import gzip
+    out = {}
+    for line in gzip.open(path, "rt"):
+        r = json.loads(line)
+        sp = []
+        for e in r["spans"]:
+            a, z = int(e["start"]), int(e["end"]) + (1 if end_inclusive else 0)
+            if z > a:
+                sp.append((a, z, "major" if e["severity"] in ("major", "critical") else "minor"))
+        out[(r["system"], r["line"])] = (r["score"], sp)
+    return out
+
+
 def load_mqm(MT: Path):
     out, cnt = {}, {}
     for line in open(MT / "wmt23/human-scores/en-de.mqm.merged.seg.rating"):
@@ -195,6 +211,7 @@ def compare(X, G, rng, n_boot):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("esa"); ap.add_argument("mtme"); ap.add_argument("--n-boot", type=int, default=1000)
+    ap.add_argument("--xcomet-dir", default=str(Path.home() / "nobackup/archive/amanamt_bench/xcomet_spans"))
     a = ap.parse_args()
     check("wmt23")
     D, MT = Path(a.esa), Path(a.mtme)
@@ -206,6 +223,10 @@ def main():
                                 ("esaai2", "batches_wmt23_en-de_gemba.json", "240520rc6GEMBA.scores.csv"),
                                 ("mqm_esa", "batches_wmt23_en-de_mqm.json", "240315rc5MQM.scores.csv")):
         src[name], dups[name] = load_esa(D, batch, scores)
+    for m in ("xCOMET-XL", "xCOMET-XXL"):
+        f = Path(a.xcomet_dir) / f"wmt23_en-de.{m}.jsonl.gz"
+        if f.is_file():
+            src[m.lower().replace("-", "_")] = load_xcomet(f)
     # every pair on the same outputs: those all sources label (comparable rows)
     common = set.intersection(*(set(v) for v in src.values()))
     src = {k: {o: v[o] for o in common} for k, v in src.items()}
@@ -213,6 +234,7 @@ def main():
     rng = np.random.default_rng(SEED)
     rows = []
     pairs = [(x, "mqm") for x in ("esa1", "esa2", "esaai1", "esaai2", "ai_prefill", "mqm_esa")]
+    pairs += [(x, "mqm") for x in ("xcomet_xl", "xcomet_xxl") if x in src]
     pairs += [("esa1", "esa2"), ("esaai1", "esaai2"), ("esa1", "mqm_esa"), ("esaai1", "ai_prefill"),
               ("esaai2", "ai_prefill"), ("esa1", "ai_prefill")]
     for x, g in pairs:

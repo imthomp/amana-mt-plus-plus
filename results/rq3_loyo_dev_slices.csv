@@ -1,0 +1,16 @@
+held_out_year,testset,lp,slice,weight,d1,d2,d1_any,d2_any,flagged
+2020,wmt20,en-de,psqm,1.0,0.8761,,0.8761,0.2635,False
+2020,wmt20,en-de,wmt-z,1.0,0.6956,,0.6956,0.295,False
+2020,wmt20,zh-en,psqm,1.0,0.7891,,0.7891,0.2603,False
+2020,wmt20,zh-en,wmt-z,1.0,0.8104,,0.8104,0.2795,False
+2021,wmt21.news,en-de,wmt-z,1.0,0.532,,0.532,0.3429,True
+2021,wmt21.news,en-ru,wmt-z,1.0,0.8169,,0.8169,0.2823,False
+2021,wmt21.news,zh-en,wmt-z,1.0,0.501,,0.501,0.3494,True
+2022,wmt22,en-de,wmt-appraise-z,1.0,0.6158,,0.6158,0.3174,True
+2022,wmt22,en-ru,wmt-appraise-z,1.0,0.7609,,0.7609,0.3008,False
+2022,wmt22,zh-en,wmt-appraise-z,1.0,0.7892,,0.7892,0.2725,False
+2022,wmt22,zh-en,wmt-z,0.0,0.5124,,0.5124,0.2958,True
+2023,wmt23,en-de,da-sqm,1.0,0.7076,,0.7076,0.2675,False
+2023,wmt23,en-de,esa-authors-1,1.0,0.7825,,0.7825,0.2495,False
+2023,wmt23,en-de,esa-authors-2,1.0,0.8351,,0.8351,0.2492,False
+2023,wmt23,zh-en,da-sqm,1.0,0.6246,,0.6246,0.2583,True

@@ -1,0 +1,15 @@
+held_out_year,testset,lp,theta,n_slices,n_systems,n_metrics,tau_procedure,tau_stratification,tau_pooled,gain_vs_strat,gain_vs_strat_lo,gain_vs_strat_hi,gain_vs_pool,gain_vs_pool_lo,gain_vs_pool_hi,metric_set,n_boot
+2020,wmt20,en-de,"t1=0.6,t2=None,drop",2,7,4,0.6667,0.6667,1.0,0.0,0.0,0.0,-0.3333,-0.6667,0.3333,out_of_sample,500
+2020,wmt20,zh-en,"t1=0.6,t2=None,drop",2,8,4,0.6667,0.6667,0.6667,0.0,0.0,0.0,0.0,0.0,0.0,out_of_sample,500
+2020,MEAN,,"t1=0.6,t2=None,drop",,,,,,,0.0,0.0,0.0,-0.1666,-0.3333,0.1667,out_of_sample,500
+2021,wmt21.news,en-de,"t1=0.7,t2=None,drop",1,8,6,0.0667,0.0667,0.0667,0.0,0.0,0.0,0.0,0.0,0.0,out_of_sample,500
+2021,wmt21.news,en-ru,"t1=0.7,t2=None,drop",1,9,8,0.9286,0.9286,0.9286,0.0,0.0,0.0,0.0,0.0,0.0,out_of_sample,500
+2021,wmt21.news,zh-en,"t1=0.7,t2=None,drop",1,8,6,-0.2,-0.2,-0.2,0.0,0.0,0.0,0.0,0.0,0.0,out_of_sample,500
+2021,MEAN,,"t1=0.7,t2=None,drop",,,,,,,0.0,0.0,0.0,0.0,0.0,0.0,out_of_sample,500
+2022,wmt22,en-de,"t1=0.7,t2=None,drop",1,15,9,0.9444,0.9444,0.9444,0.0,0.0,0.0,0.0,0.0,0.0,out_of_sample,500
+2022,wmt22,en-ru,"t1=0.7,t2=None,drop",1,16,11,0.4545,0.4545,0.4545,0.0,0.0,0.0,0.0,0.0,0.0,out_of_sample,500
+2022,wmt22,zh-en,"t1=0.7,t2=None,drop",2,12,9,0.5556,0.4444,0.1111,0.1111,-0.1111,0.4444,0.4444,0.0819,0.7778,out_of_sample,500
+2022,MEAN,,"t1=0.7,t2=None,drop",,,,,,,0.037,-0.037,0.1481,0.1481,0.0273,0.2593,out_of_sample,500
+2023,wmt23,en-de,"t1=0.7,t2=None,drop",3,12,21,0.3048,0.3048,0.3048,0.0,0.0,0.0,0.0,-0.2,0.1193,out_of_sample,500
+2023,wmt23,zh-en,"t1=0.7,t2=None,drop",1,15,21,0.6857,0.6857,0.6857,0.0,0.0,0.0,0.0,0.0,0.0,out_of_sample,500
+2023,MEAN,,"t1=0.7,t2=None,drop",,,,,,,0.0,0.0,0.0,0.0,-0.1,0.0596,out_of_sample,500

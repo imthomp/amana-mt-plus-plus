@@ -115,6 +115,59 @@ is picked on these data, so it is optimistic).
 | wmt23 | en-de | esa-authors-2 | 156 | .60 | [.58, .62] | .70 | .70 | .72 (MetricX-24-XXL) |
 | wmt23 | zh-en | da-sqm | 884 | .56 | [.56, .57] | .67 | .64 | .67 (MetricX-24-XXL) |
 
+### Segment-level exchange rate (WMT23 en-de): ratings per output vs a single held-out MQM rater
+Every probe is scored against the same gold (one MQM rater per output, drawn 50 times); a second MQM rater is the
+expert reference point.
+| probe | ratings per output | acc vs one MQM rater | 95% CI |
+|---|---|---|---|
+| MQM | 1 | .58 | [.57, .60] |
+| ESA | 1 | .59 | [.58, .60] |
+| ESA | 2 | .61 | [.60, .63] |
+| ESAAI | 1 | .61 | [.59, .62] |
+| ESAAI | 2 | .63 | [.61, .64] |
+
+### Error level (WMT23 en-de, outputs every source labels): span agreement with official MQM
+The ESA authors' release has two ESA rounds, two AI-assisted ESA rounds (ESA^AI), the AI pre-fill ESA^AI annotators
+edited, and a second MQM campaign on the same outputs. A second MQM annotation agrees with official MQM no better
+than plain ESA does; AI-assisted ESA agrees better, and so does the AI pre-fill on its own.
+| source | outputs with an error | κ (has error) | span F1 | 95% CI | precision | recall |
+|---|---|---|---|---|---|---|
+| esa1 | .29 | .11 | .13 | [.10, .16] | .65 | .07 |
+| esa2 | .44 | .15 | .22 | [.19, .25] | .52 | .14 |
+| esaai1 | .70 | .31 | .34 | [.31, .37] | .50 | .26 |
+| esaai2 | .66 | .23 | .32 | [.29, .35] | .50 | .24 |
+| ai_prefill | .77 | .29 | .33 | [.30, .36] | .47 | .25 |
+| mqm_esa | .31 | .12 | .19 | [.15, .22] | .54 | .11 |
+
+How much of the pre-fill annotators kept:
+| annotation vs the AI pre-fill | span F1 | precision | recall |
+|---|---|---|---|
+| esaai1 | .84 | .87 | .82 |
+| esaai2 | .74 | .80 | .69 |
+| esa1 | .15 | .44 | .09 |
+
+### Independent recomputation
+Fresh code written from the rules text (own data join, own pair loops, scipy's τ_b) reproduces the headline
+development numbers above: 31 numbers recomputed, largest absolute difference .00.
+
+### RQ3 dry run: leave-one-year-out on WMT20-23 (the code that runs once on WMT24)
+**Decision needed before the freeze** (details in `notes/rq3_procedure_design.md`): the procedure drops or
+down-weights whole protocol x year slices, so on a test set with one cheap slice it equals stratification alone by
+construction. Six of the ten development pairs have one slice, and WMT24's human cheap label (en-es) is ESA only.
+The WMT24 gain can therefore only differ from zero if the LLM judges are scored first (a second and third slice).
+| held-out year | test set | pair | cheap slices | tuned thresholds | τ procedure | τ stratification | τ pooled | gain vs stratification | 95% CI |
+|---|---|---|---|---|---|---|---|---|---|
+| 2020 | wmt20 | en-de | 2.0 | t1=0.6,t2=None,drop | .56 | .56 | .66 | .00 | [.00, .00] |
+| 2020 | wmt20 | zh-en | 2.0 | t1=0.6,t2=None,drop | .65 | .65 | .47 | .00 | [.00, .00] |
+| 2021 | wmt21.news | en-de | 1.0 | t1=0.7,t2=None,drop | −.26 | −.26 | −.26 | .00 | [.00, .00] |
+| 2021 | wmt21.news | en-ru | 1.0 | t1=0.7,t2=None,drop | .48 | .48 | .48 | .00 | [.00, .00] |
+| 2021 | wmt21.news | zh-en | 1.0 | t1=0.7,t2=None,drop | .36 | .36 | .36 | .00 | [.00, .00] |
+| 2022 | wmt22 | en-de | 1.0 | t1=0.7,t2=None,drop | .70 | .70 | .70 | .00 | [.00, .00] |
+| 2022 | wmt22 | en-ru | 1.0 | t1=0.7,t2=None,drop | .50 | .50 | .50 | .00 | [.00, .00] |
+| 2022 | wmt22 | zh-en | 2.0 | t1=0.7,t2=None,drop | .62 | .54 | .41 | .08 | [−.10, .17] |
+| 2023 | wmt23 | en-de | 3.0 | t1=0.7,t2=None,drop | .30 | .30 | .30 | .00 | [.00, .00] |
+| 2023 | wmt23 | zh-en | 1.0 | t1=0.7,t2=None,drop | .69 | .69 | .69 | .00 | [.00, .00] |
+
 ## Known limits going into the freeze
 - The LLM-judge metrics are not yet scored (waiting on GPU budget). They join Layer B under the rules' validity
   filters, fixed before any judge output is seen.
