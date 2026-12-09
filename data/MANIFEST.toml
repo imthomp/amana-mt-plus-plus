@@ -1,0 +1,45 @@
+# Where AmanaMT++ data lives and how to get it back (2026-12-09). Paths under ~/nobackup are NOT backed up.
+# Isaac's cluster account is expected to expire around 2027-01-05: see notes/archive_plan.md before then.
+# BENCH = ~/nobackup/archive/amanamt_bench
+
+[[data]]
+path = "data/training_overlap.json"
+kind = "irreplaceable"
+backup = "git (private GitHub imthomp/amana-mt-plus-plus)"
+note = "hand-built per metric x year x pair table, sources quoted"
+
+[[data]]
+path = "~/nobackup/archive/mtme/mt-metrics-eval-v2"
+kind = "public"
+source = "https://storage.googleapis.com/mt-metrics-eval/mt-metrics-eval-v2.tgz (Google mt-metrics-eval)"
+note = "WMT19-25 outputs, references, human scores, submitted metric scores; WMT24-26 human labels held out until the freeze"
+
+[[data]]
+path = "~/nobackup/archive/wmt_raw"
+kind = "public"
+source = "WMT findings/DA/RR releases (statmt.org, TCD DA release), ESA authors' release (github.com/wmt-conference/ErrorSpanAnnotation), WMT24/25 humeval and CD-ESA; checksums in results/data_sources_manifest.json"
+
+[[data]]
+path = "~/nobackup/archive/wmt26_humeval"
+kind = "public"
+source = "WMT26 human evaluation release; HELD OUT (do not open annotations.json before the freeze)"
+
+[[data]]
+path = "BENCH/text, BENCH/text_stage2, BENCH/text_stage3"
+kind = "rebuildable"
+rebuild = "slurm/run_textbuild.sbatch (WMT10-18), slurm/run_textbuild_mtme.sbatch (WMT19-25), scripts/wmt26_score_input.py (WMT26); CPU, hours"
+
+[[data]]
+path = "BENCH/da_judgments.csv.gz, BENCH/da_judgments_raw.csv.gz, BENCH/early_judgments.csv.gz"
+kind = "rebuildable"
+rebuild = "scripts/da_wmt.py, scripts/da_raw.py, scripts/early_wmt.py from wmt_raw; CPU, minutes"
+
+[[data]]
+path = "BENCH/modern_scores"
+kind = "rebuildable"
+rebuild = "slurm/run_score.sbatch per metric (mtscore at the commit in each meta.json) + scripts/audit_scores.py; COSTLY: hundreds of A100-hours. Back it up off /nobackup before the account ends (notes/archive_plan.md)"
+
+[[data]]
+path = "BENCH/metric_scores"
+kind = "rebuildable"
+rebuild = "slurm/run_metric_scores.sbatch (submitted Layer A scores reshaped from mtme/WMT releases); CPU"

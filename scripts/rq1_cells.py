@@ -44,6 +44,8 @@ ap.add_argument("raw"); ap.add_argument("mtme"); ap.add_argument("n_boot", nargs
 ap.add_argument("--layer", choices=["A", "B"], default="A")
 ap.add_argument("--stat", choices=["spearman_flat", "acc_eq", "acc_untied"], default="spearman_flat")
 ap.add_argument("--bench", default=str(Path.home() / "nobackup/archive/amanamt_bench"))
+ap.add_argument("--metric-set", choices=["all", "family", "out_of_sample"], default="all",
+                help="Layer B only (rules §6a): one per family, or out-of-sample metrics (amanamt.overlap status 'no')")
 args = ap.parse_args()
 ROOT = Path(__file__).resolve().parents[1]
 RAW, MT, B = Path(args.raw), Path(args.mtme), args.n_boot
@@ -91,7 +93,8 @@ _PAIRS = {}   # cleared for every (cell, protocol), so array ids cannot go stale
 rng = np.random.default_rng(SEED)
 rows = []
 OUTCSV = ROOT / "results" / ("rq1_cells_dev.csv" if (LAYER, STAT) == ("A", "spearman_flat")
-                              else f"rq1_cells_dev_{LAYER}_{STAT}.csv")
+                              else f"rq1_cells_dev_{LAYER}_{STAT}{'' if args.metric_set == 'all' else '_' + args.metric_set}.csv")
+assert args.metric_set == "all" or LAYER == "B", "--metric-set applies to Layer B only"
 
 def flush_rows():
     """Rewrite the CSV after every cell, so a timed-out job keeps the finished cells."""
@@ -114,7 +117,14 @@ for (ts, lp), protos in sorted(cells.items()):
         have = set(LB.outputs.system[(LB.outputs.testset == ts) & (LB.outputs.lp == lp)])
         systems = sorted(s for s in L[mq] if not s.startswith("ref") and all(s in L[o] for o in others) and s in have)
         n_seg = len(next(iter(L[mq].values())))
-        mets = {m: dict(zip(systems, LB.matrix(m, ts, lp, systems, n_seg), strict=True)) for m in LB_METRICS}
+        ms = LB_METRICS
+        if args.metric_set == "family":
+            from amanamt.layerb import ONE_PER_FAMILY
+            ms = [m for m in ms if m in ONE_PER_FAMILY.values()]
+        elif args.metric_set == "out_of_sample":
+            from amanamt.overlap import status
+            ms = [m for m in ms if status(m, 2000 + int(ts[3:5]), lp) == "no"]
+        mets = {m: dict(zip(systems, LB.matrix(m, ts, lp, systems, n_seg), strict=True)) for m in ms}
     if len(systems) < 2:
         continue
     lab = {k: np.array([L[k][s] for s in systems]) for k in [mq] + others}

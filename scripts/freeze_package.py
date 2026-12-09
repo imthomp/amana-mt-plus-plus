@@ -30,9 +30,10 @@ def table(df, cols, heads):
 
 def rq1_dev():
     d = pd.read_csv(R / "rq1_cells_dev_B_acc_untied.csv")
+    d["protocol"] = d.protocol.where(~d.protocol.str.startswith("mqm"), d.protocol + " (second MQM, reference)")
     d["tau"] = d.tau_b.map(f2); d["ci"] = [ci(a, b) for a, b in zip(d.ci_lo, d.ci_hi, strict=True)]
     return table(d, ["testset", "lp", "protocol", "n_systems", "n_source_segments", "tau", "ci"],
-                 ["test set", "pair", "cheap protocol", "systems", "segments", "τ_b vs MQM", "95% CI"])
+                 ["test set", "pair", "label source", "systems", "segments", "τ_b vs MQM", "95% CI"])
 
 
 def premqm():
