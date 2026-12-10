@@ -16,8 +16,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependencies
-        # Tests use only the shared rules in src/amanamt (no cluster data, no GPU stack); pandas for the score audit.
-        run: python -m pip install pytest ruff "numpy==1.26.4" "pandas==3.0.1"
+        # Tests use only the shared rules in src/amanamt (no cluster data, no GPU stack); pandas for the score audit; scipy for the procedure and independent-check tests.
+        run: python -m pip install pytest ruff "numpy==1.26.4" "pandas==3.0.1" "scipy==1.17.1"
       - name: Lint
         run: ruff check .
       - name: Tests
