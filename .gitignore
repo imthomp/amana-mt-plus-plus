@@ -1,4 +1,4 @@
-# Private working material (notes, proposal drafts, correspondence): a separate private repo
+# Private working material (notes, proposal drafts, correspondence): local only
 private/
 # Large local snapshots, reference material and pre-git backups (never redistributed)
 code_check/
