@@ -43,7 +43,7 @@ def main():
     for m in a.metrics.split(","):
         model = load_from_checkpoint(download_model(MODEL[m]))
         data = [{"src": s, "mt": h, "ref": r} for s, h, r in zip(t.src, t.hyp, t.ref, strict=True)]
-        pred = model.predict(data, batch_size=a.batch_size, gpus=1, progress_bar=False)
+        pred = model.predict(data, batch_size=a.batch_size, gpus=1, progress_bar=True)
         spans = pred.metadata.error_spans
         stored = pd.concat([pd.read_parquet(p) for p in sorted((B / "modern_scores/stage2_wmt19-25" / m).glob("part-*.parquet"))])
         stored = stored.drop_duplicates("key").set_index("key").score.reindex(o.key).to_numpy(float)
