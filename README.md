@@ -1,35 +1,25 @@
 # AmanaMT++
 
-Isaac M. Thompson's MS thesis (advisor Eric K. Ringger): can cheap human labels (crowd DA, ESA, cESA, LLM judges), corrected for protocol, year and annotator, reproduce the conclusions expert MQM labels give about MT metrics, and at what cost? The benchmark covers every WMT human evaluation 2006–2026. Private repo; nothing here is public until a lab workshop.
+Isaac M. Thompson's MS thesis at BYU (advisor Eric K. Ringger). Question: can cheap human labels (crowd DA, DA+SQM, ESA, ESA^AI, cESA) reproduce the conclusions expert MQM labels give about MT metrics, and at what cost? The benchmark stratifies by protocol and year across WMT human evaluations (2006–2026; WMT10–25 scored so far). Work in progress: analysis rules in `notes/analysis_rules.md` are adopted but not yet frozen, and every result here is a development-year (WMT20–23) diagnostic.
 
-**Start at `notes/HANDOFF.md`** (CURRENT STATE block): live status, running jobs, open decisions.
+**Held-out data:** WMT24–26 human labels are not read by any code in this repo until the freeze tag `freeze-2026-12`; the WMT24 test is run once after the freeze.
 
 ## Layout
 | Path | What |
 |---|---|
-| `notes/HANDOFF.md` | Current state only; read first. History in `notes/handoff_history.md`. |
-| `PLAN.md` | Thesis plan (2026-11-17) with a status block pointing to the newer documents that govern. |
-| `notes/analysis_rules.md` | Adopted analysis rules (freeze tag `freeze-2026-12` after advisor review). |
-| `notes/metric_plan.md` | Layer A / Layer B metric plan (31-metric fixed set). |
-| `notes/proposal_v2_checklist.md` | Every pending proposal edit, by section (apply after Eric's feedback). |
-| `notes/v2_suggestions_*.md` | Evidence and build notes behind the checklist items. |
-| `proposal/` | Thesis proposal (`main.tex`); `proposal_macros.tex` is generated, never hand-edited. |
+| `notes/analysis_rules.md` | Adopted analysis rules (preregistration; frozen by the tag `freeze-2026-12`). Its git history is the record of every change. |
+| `notes/metric_plan.md` | Layer A (each year's submitted metrics) / Layer B (fixed metric set) plan. |
+| `notes/rq3_procedure_design.md` | RQ3 procedure implementation choices to confirm before the freeze. |
+| `notes/freeze_package.md` | Generated summary of development diagnostics (`scripts/freeze_package.py`). |
 | `scripts/` | All analysis code (entry points). |
-| `src/amanamt/` | Importable shared rules: `early`, `metricfmt`, `wmtda`, `mtme`. Scripts add `src/` to `sys.path`. |
-| `tests/` | pytest (`python -m pytest` from the repo root with the venv below). |
-| `slurm/` | Every sbatch file. Submit from the repo root (`sbatch slurm/run_x.sbatch`); logs go to `results/logs/`. Job names `AM_<desc>`. |
-| `results/` | Small, committed outputs: summaries, CSVs, `proposal_stats.json` (SSOT for proposal numbers), `mtscore_gate.json`, logs. |
-| `reportkit.toml` | reportkit gates for the proposal (prose, lint, SSOT, PDF). |
-| `code_check/`, `past_thesis_proposals/`, `archive/` | Local only (gitignored): 4.9 GB audit snapshots, other students' proposals, pre-git backups. |
+| `src/amanamt/` | Importable shared rules (`procedure`, `typology`, `early`, `metricfmt`, `wmtda`, `mtme`, ...). Scripts add `src/` to `sys.path`. |
+| `tests/` | pytest (`python -m pytest`; CI runs `-m "not cluster"`). |
+| `slurm/` | sbatch files (submit from the repo root; job names `AM_<desc>`). |
+| `results/` | Small committed outputs: summaries, CSVs, `proposal_stats.json` (SSOT for every reported number), `mtscore_gate.json`. |
 
-## Outside the repo
-- Data and large outputs: `~/nobackup/archive/amanamt_bench/` (judgment tables, `text/texts.parquet`, `modern_scores/`), raw releases in `~/nobackup/archive/wmt_raw/`, mt-metrics-eval in `~/nobackup/archive/mtme/`.
-- Metric scoring: `~/tools/mtscore` (private `imthomp/mtscore`).
-- Python: `~/projects/amana-mt/amana-mt/.venv/bin/python` for `scripts/`; `~/tools/mtscore/.venv` for scoring.
+Metric scoring runs in a separate tool (`mtscore`, not yet public). Data come from the public WMT releases and Google's mt-metrics-eval; nothing here redistributes raw human judgments.
 
-## Rules that apply everywhere
-- Every number in the proposal or thesis: script → `results/proposal_stats.json` → generated macro. Never typed.
+## Rules
+- Every reported number: script → `results/proposal_stats.json` (or a results CSV) → generated macro or rendered document. Never typed.
 - WMT24–26 human labels stay unopened until the freeze tag.
-- Annotator IDs only as salted hashes; never print or copy raw WorkerIds.
-- No `/tmp`; scratch under `~/nobackup/archive/amanamt_bench/scratch_*`, deleted when done.
-- Slurm: follow `/apps/instructions_for_ai_agents/BYU_ORC_AGENTS.md`. GPU jobs default to `--partition=dw,dwmatrix --qos=matrix --gres=gpu:a100:1 --exclude=dw-2-4`. Before submitting, compare start times with `sbatch --test-only` against `--partition=cs2 --qos=cs --gres=gpu:h100:1` (command-line options override the script) and use whichever starts first. H100/H200 work; B200 does not (torch 2.6+cu124). `m13h`/`eng` H200 need qos `normal` and were days out on 2026-12-04. CPU jobs hold no GPU. Time limits = measured + ≤ 25%.
+- Annotator IDs only as salted hashes; raw WorkerIds are never printed or committed.

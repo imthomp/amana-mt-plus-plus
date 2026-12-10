@@ -1,24 +1,24 @@
-# reportkit (~/tools/reportkit) gates for the AmanaMT++ thesis proposal (proposal/).
+# reportkit (~/tools/reportkit) gates for the AmanaMT++ thesis proposal (private/proposal/).
 # The project's own scripts stay the generator: scripts/*.py -> results/proposal_stats.json
-# -> scripts/render_proposal_macros.py -> proposal/proposal_macros.tex. reportkit only checks.
+# -> scripts/render_proposal_macros.py -> private/proposal/proposal_macros.tex. reportkit only checks.
 #   RK="env PYTHONPATH=$HOME/tools/reportkit/src python3 -m reportkit"; $RK prose; $RK lint; $RK pdf
 mode = "paper"
-files = ["proposal/main.tex"]
-exclude = ["proposal/proposal_macros.tex", "proposal/amanamt_macros.tex"]
+files = ["private/proposal/main.tex"]
+exclude = ["private/proposal/proposal_macros.tex", "private/proposal/amanamt_macros.tex"]
 
 [structure]
-mains = ["proposal/main.tex"]
+mains = ["private/proposal/main.tex"]
 
 [pdf]
 pdftotext = "/home/it238/.conda/envs/poppler/bin/pdftotext"   # poppler from conda-forge (env "poppler"); not on the cluster PATH
 
 [[pdf.documents]]
 name = "proposal"
-pdf = "proposal/main.pdf"
+pdf = "private/proposal/main.pdf"
 
 [ssot.lint]
 profile = "distinctive"
-macros = ["proposal/proposal_macros.tex", "proposal/amanamt_macros.tex"]
+macros = ["private/proposal/proposal_macros.tex", "private/proposal/amanamt_macros.tex"]
 json = ["results/proposal_stats.json"]
 
 [checks]
@@ -52,11 +52,11 @@ reason = "pooling is the RQ3 comparator; the contrast names what the step replac
 
 # Reviewed 2026-11-25: counts fixed by the design or cited from another paper.
 [[ssot.lint.adjudicate]]
-file = "proposal/main.tex"
+file = "private/proposal/main.tex"
 snippet = "in the four languages"
 why = "cited from Taguchi et al. (2025): the four languages that paper examined"
 
 [[ssot.lint.adjudicate]]
-file = "proposal/main.tex"
+file = "private/proposal/main.tex"
 snippet = "tune on the other three"
 why = "leave-one-year-out over the four development years WMT20--23 is the design"
