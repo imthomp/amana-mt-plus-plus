@@ -27,7 +27,7 @@ Per pair (X, G), on the outputs every source labels (so rows are comparable), wi
   severity          on characters both mark, share with the same severity
   span-derived      item-grouped untied pairwise accuracy (amanamt.pairwise) against G's MQM-weighted score of
   score             X's holistic score and of X's span-derived score (-(minor + 5 x major); omissions count as major)
-95% CIs: bootstrap over source segments (mtme lines), 1,000 draws, seed 20261208.
+95% CIs: bootstrap over source segments (mtme lines), 1,000 draws, seed 20261208 (fresh per pair: all rows share the same resamples).
 Writes results/error_level_dev.csv. Development diagnostics; WMT24 en-es only after the final test.
 Usage: python -I scripts/error_level_fidelity.py <esa_spans dir> <mt-metrics-eval-v2 root> [--n-boot 1000]
 """
@@ -170,6 +170,17 @@ def load_mqm(MT: Path):
     return out
 
 
+def run_pairs(src, pairs, n_boot, dups=None):
+    """One row per (x, reference) pair. Each pair gets a fresh RNG with the same seed, so every row uses the same
+    bootstrap resamples and a row's CI does not depend on which other pairs run before it."""
+    rows = []
+    for x, g in pairs:
+        r = dict(x=x, reference=g, **compare(src[x], src[g], np.random.default_rng(SEED), n_boot),
+                 dup_x=(dups or {}).get(x, 0), n_boot=n_boot)
+        rows.append(r); print(r, flush=True)
+    return rows
+
+
 def compare(X, G, rng, n_boot):
     keys = sorted(set(X) & set(G))
     systems = sorted({s for s, _ in keys}); lines = sorted({n for _, n in keys})
@@ -246,15 +257,11 @@ def main():
     common = set.intersection(*(set(v) for v in src.values()))
     src = {k: {o: v[o] for o in common} for k, v in src.items()}
     print("common outputs", len(common), flush=True)
-    rng = np.random.default_rng(SEED)
-    rows = []
     pairs = [(x, "mqm") for x in ("esa1", "esa2", "esaai1", "esaai2", "ai_prefill", "mqm_esa")]
     pairs += [(x, "mqm") for x in ("xcomet_xl", "xcomet_xxl") if x in src]
     pairs += [("esa1", "esa2"), ("esaai1", "esaai2"), ("esa1", "mqm_esa"), ("esaai1", "ai_prefill"),
               ("esaai2", "ai_prefill"), ("esa1", "ai_prefill")]
-    for x, g in pairs:
-        r = dict(x=x, reference=g, **compare(src[x], src[g], rng, a.n_boot), dup_x=dups.get(x, 0), n_boot=a.n_boot)
-        rows.append(r); print(r, flush=True)
+    rows = run_pairs(src, pairs, a.n_boot, dups)
     out = Path(__file__).resolve().parents[1] / "results" / "error_level_dev.csv"
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

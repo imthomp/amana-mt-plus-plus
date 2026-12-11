@@ -53,3 +53,16 @@ def test_trim_drops_leading_space_and_bom_of_xcomet_spans():
     assert ef.trim(h, 0, 8) == (1, 8)                       # BOM
     a, z = ef.trim(h, 13, 27)
     assert h[a:z] == "außerhalb des"
+
+
+def test_run_pairs_ci_independent_of_other_pairs():
+    # regression: one shared RNG made a row's CI shift whenever a pair was added before it (xCOMET-XXL, 12-10)
+    X = {("a", 0): (90.0, [(0, 3, "minor")]), ("b", 0): (40.0, [(0, 5, "major")]),
+         ("a", 1): (100.0, []), ("b", 1): (70.0, [(2, 4, "minor")]), ("a", 2): (60.0, [(1, 6, "major")]),
+         ("b", 2): (80.0, [])}
+    G = {k: (s - 5.0, sp[:1]) for k, (s, sp) in X.items()}
+    H = {k: (s + 3.0, []) for k, (s, sp) in X.items()}
+    src = {"x": X, "g": G, "h": H}
+    alone = ef.run_pairs(src, [("x", "g")], 50)[0]
+    after = ef.run_pairs(src, [("h", "g"), ("x", "h"), ("x", "g")], 50)[-1]
+    assert alone == after

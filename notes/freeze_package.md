@@ -133,12 +133,13 @@ than plain ESA does; AI-assisted ESA agrees better, and so does the AI pre-fill 
 | source | outputs with an error | κ (has error) | span F1 | 95% CI | precision | recall |
 |---|---|---|---|---|---|---|
 | esa1 | .32 | .09 | .13 | [.10, .17] | .66 | .07 |
-| esa2 | .47 | .12 | .23 | [.19, .26] | .53 | .15 |
+| esa2 | .47 | .12 | .23 | [.20, .26] | .53 | .15 |
 | esaai1 | .74 | .27 | .35 | [.32, .38] | .51 | .27 |
 | esaai2 | .69 | .19 | .33 | [.29, .36] | .51 | .24 |
 | ai_prefill | .81 | .25 | .34 | [.30, .37] | .48 | .26 |
 | mqm_esa | .34 | .10 | .19 | [.16, .23] | .55 | .12 |
-| xcomet_xl | .92 | .18 | .37 | [.34, .40] | .31 | .48 |
+| xcomet_xl | .92 | .18 | .37 | [.34, .41] | .31 | .48 |
+| xcomet_xxl | .89 | .23 | .42 | [.38, .45] | .37 | .48 |
 
 How much of the pre-fill annotators kept:
 | annotation vs the AI pre-fill | span F1 | precision | recall |
